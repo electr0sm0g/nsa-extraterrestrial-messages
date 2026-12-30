@@ -180,12 +180,14 @@ VERIFICATION OF THE 30 TRANSMISSIONS   (cipher | plain | check)
 (18) Leibniz's series and the value of pi
    & P D L A M Q C K Q E M Q G K Q I M          π / 4 = 1 - 1/3 + 1/5 - 1/7 + 1/9 - ...
       the statement ends with an operator: the series CONTINUES (the five terms sent sum to 0.83492)
+      the terms sent are the first five of 1 - 1/3 + 1/5 - 1/7 + ...: yes
       1 - 1/3 + 1/5 - 1/7 + ... over 2,000,000 terms = 0.7853980; pi/4 = 0.7853982   ok
    & V CRADAEI                                  π ≈ 3.14159                                ok
 
 (19) the series for e
    $ L A K Q W A * X K Q W B * X K Q W C * X K Q W D * X K
       e = 1 + 1/(1!) + 1/(2!) + 1/(3!) + 1/(4!) + ...
+      the terms sent are the first five of 1 + 1/1! + 1/2! + ...: yes
       1 + 1/1! + 1/2! + 1/3! + 1/4! + ... = 2.7182818; e = 2.7182818   ok
    $ V BRGAHBH                                  e ≈ 2.71828                                ok
 
@@ -218,8 +220,8 @@ VERIFICATION OF THE 30 TRANSMISSIONS   (cipher | plain | check)
    002 always follows a true statement and 003 a false one: ok
 
 (24) word 004
-   numbers called [004]: [2, 3, 5, 7, 11, 13, 17, 101] -> all prime: ok
-   (the first seven primes, then 101)
+   numbers called [004]: [2, 3, 5, 7, 11, 13, 17, 101]
+   the first 7 primes in order, then one more prime, 101: ok
 
 (25)-(26) words 005 to 008: the formulas hold numerically (checked with radius 3)
    ¢ @NNE # L B O & ¢ @A #                      [circumference of the circle] = 2 x π [a]  ok
@@ -245,6 +247,7 @@ VERIFICATION OF THE 30 TRANSMISSIONS   (cipher | plain | check)
    ¢ @C # L A, R GG, M R GG, J P C, &, K, M, ¢ @NNI #
       [c] = 1, 0.77, -0.77, 10 / 3, π, +, -, [etc.]
       -> a variable may be 1, .77, -.77, 10/3, pi, positive, negative, and so on
+      the three lists are the same, and name a number, its negative, both signs and "etc.": ok
 
 (29) the same formulas with another variable, then the rectangle (checked with c = 3, d = 5)
    ¢ @NNE # L B & ¢ @B #                        [circumference of the circle] = 2 π [b]    ok
@@ -260,7 +263,7 @@ VERIFICATION OF THE 30 TRANSMISSIONS   (cipher | plain | check)
       the 2 x 2 grid {perimeter, area} x {circle, rectangle} agrees with (25) and (29): ok
 
 ====================================================================================================
-RESULT: 119 of 119 checks passed; failures: none
+RESULT: 120 of 120 checks passed; failures: none
 ====================================================================================================
 
 SWAP TEST: exchange the meaning of two symbols and recount (transmissions 3 to 17)

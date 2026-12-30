@@ -21,8 +21,8 @@ This repository contains:
 | Message | Form | Result |
 |---|---|---|
 | **Oliver's pictogram** (Callimahos 1966, Figs. 1–2) | 1271 bits = a raster of 41 × 31 cells | Decoded. The printed bit string contains 11 misprinted bits, located here. |
-| **Callimahos's transmissions** (1966, Fig. 3) | 30 transmissions in 32 symbols | 119 of 119 checks pass. The key agrees with the author's on all 32 symbols and 15 code words. A blind search recovers the same key. |
-| **Campaigne's series** (1966 and 1969) | 31 series in 21 letters, 260 statements | 257 statements are true, 3 are false as written. Five points that the author's own key leaves open or gets wrong are settled by counting. |
+| **Callimahos's transmissions** (1966, Fig. 3) | 30 transmissions in 32 symbols | 120 of 120 checks pass. The key agrees with the author's on all 32 symbols and 15 code words. A blind search recovers the same key. |
+| **Campaigne's series** (1966 and 1969) | 31 series in 21 letters, 260 statements | 256 statements are true, three of them once a one-letter garble is corrected; 3 are false as written; 1 cannot be decided. Five points that the author's own key leaves open or gets wrong are settled. |
 
 ![Oliver's pictogram, decoded: 41 columns by 31 rows](results/pictogram.svg)
 
@@ -38,7 +38,7 @@ python -m etdecode campaigne          # the 31 series, statement by statement (a
 python -m etdecode campaigne-blind    # is Campaigne's key forced? (about 15 s)
 python -m etdecode all                # everything
 python -m etdecode.solutions          # the section "The solutions in full" of this README
-python -m unittest discover -s tests  # 21 tests; every number in this README is asserted
+python -m unittest discover -s tests  # asserts the main results quoted here and in docs/ (about a minute)
 ```
 
 ## What the messages say
@@ -66,8 +66,10 @@ Callimahos's article explains the picture, and the program confirms each element
 **New here:** the bit string printed as Fig. 1 does not decode to the drawing printed as
 Fig. 2. Fig. 1 has 261 ones, Fig. 2 has 250 dots. The 11 extra bits all lie beside the
 wavy line and repeat its period of six cells. An independent description of the same
-pictogram (Freitas 1979) counts 250 pulses, so the drawing is right and the bit string is
-misprinted. Details and bit positions: [docs/oliver-pictogram.md](docs/oliver-pictogram.md).
+pictogram (Freitas 1979) counts 250 pulses, and a copy of the message posted on a forum in
+2010 is blank at all 11 places, so the drawing is right and the bit string is misprinted.
+NSA's later reprint of the article repeats the 11 misprints. Details and bit positions:
+[docs/oliver-pictogram.md](docs/oliver-pictogram.md).
 
 ### 2. Callimahos's 30 transmissions
 
@@ -91,7 +93,7 @@ was recovered from the cipher text and afterwards compared with the author's sol
 The two agree on every symbol and every code word.
 
 The author's solution is a one-page key. It does not read the transmissions. The program
-does: it parses and evaluates all of them and passes **119 of 119 checks**. A separate
+does: it reads all of them and passes **120 of 120 checks**. A separate
 program, given no key at all, tries each unknown symbol in 35 roles and each base from
 2 to 16. Twelve keys survive. They differ only where truth cannot decide (`>` against `≥`
 and `≠`, `<` against `≤`, and one way of writing division), and the strongest of them is the
@@ -117,8 +119,9 @@ notation with no separators between words: `LFKAKBC` is `= 6 + 1 + 2 3`, that is
 
 Because nothing separates the words, a statement can have many syntactic readings (up to
 28 here). The program enumerates all of them and model-checks each one. Of the 260
-statements of series 3 to 31, **257 are true** (two of them after correcting a one-letter
-garble) and **3 are false as written**:
+statements of series 3 to 31, **253 are true as printed**, **3 are true once a one-letter
+garble is corrected** (one in series 30, two in series 31), **1 cannot be decided**, because
+its word `KSPV` occurs nowhere else, and **3 are false as written**:
 
 | Series | Statement | Says | Counterexample |
 |---|---|---|---|
@@ -127,7 +130,8 @@ garble) and **3 are false as written**:
 | 26 | `SHUOAVDVOBVCVUPAVBVPACVDV,QLOBVDVN` | cross-multiplying an inequality | a stray `A`; even without it, false for negative denominators |
 
 Campaigne published his own key in 1969. It hesitates on some meanings, and the messages
-contradict it on others. Counting true statements settles each point:
+contradict it on others. Counting true statements settles the first four points, and a
+computation the fifth:
 
 | Question | Answer | Evidence |
 |---|---|---|
@@ -459,7 +463,7 @@ The 11 bits to clear in Fig. 1 as printed (lines of 40 digits, counted from 1): 
 | `JRn V, JOn V, BLn V` | period n, column n, element of atomic number n (n in octal) |
 | `KSPV` | unknown: occurs once |
 
-**The plain text.** Series 1 and 2, then the 260 statements of series 3 to 31; 3 of them are false as written and are marked. Words are shown without their final `V`, so `AV` is a and `CHAV` is CHA. In series 31, `BL`*n* is the element of atomic number *n*, `JR`*n* a period and `JO`*n* a column.
+**The plain text.** Series 1 and 2, then the 260 statements of series 3 to 31: 253 are true as printed, 3 are true once a one-letter garble is corrected, 3 are false as written and 1 cannot be decided. The last three kinds are marked. The statements are shown as printed; the reading of a garbled one is that of its correction. Words are shown without their final `V`, so `AV` is a and `CHAV` is CHA. In series 31, `BL`*n* is the element of atomic number *n*, `JR`*n* a period and `JO`*n* a column.
 
 <details>
 <summary>All 31 series, statement by statement (267 rows)</summary>
@@ -692,7 +696,7 @@ The 11 bits to clear in Fig. 1 as printed (lines of 40 digits, counted from 1): 
 | 30 | `JNVCJAV` | 3 ∈ ℕ |
 | 30 | `JNVABCSTVJAV` | {1, 2, 3} ⊆ ℕ |
 | 30 | `HJNVAVABCDSTVJNVAVJAV` | (a ∈ {1, 2, 3, 4}) ⇒ (a ∈ ℕ) |
-| 30 | `LUVABCDESTVDEFGSTVDESTV` | ({1, 2, 3, 4, 5} ∩ {4, 5, 6, 7}) = {4, 5} |
+| 30 | `LUVABGDESTVDEFGSTVDESTV` | ({1, 2, 3, 4, 5} ∩ {4, 5, 6, 7}) = {4, 5} — *GARBLE: G is printed for C in the first set, which makes the statement false; section 30 of the 1969 key reads "12345", so read ABCDE* |
 | 30 | `LTVABCDESTVDEFGSTVABCDEFGSTV` | ({1, 2, 3, 4, 5} ∪ {4, 5, 6, 7}) = {1, 2, 3, 4, 5, 6, 7} |
 | 31 | `JNVJRAVCHAV` | JR1 ∈ CHA |
 | 31 | `JNVJRBVCHAV` | JR2 ∈ CHA |
@@ -775,14 +779,15 @@ so "new" below means "we found no earlier publication", not "certainly first".
 - A statement-by-statement reading of Callimahos's transmissions, checked by program.
 - The blind searches: both keys are the only ones consistent with the messages, up to the
   weak-relation ambiguity described above.
-- For Campaigne: the counterexample 2⁴ = 4² in series 20; the set words in series 30
+- For Campaigne: the counterexample 2⁴ = 4² in series 20; the `G` printed for `C` in series
+  30; the set words in series 30
   contradicting the 1969 key's reading; the limit 1/e; 0 as a natural number; the fact that
   the corrected statement of series 26 is still false for negative numbers.
 
 ## Errors in the source documents
 
 All are listed with positions in [docs/errata.md](docs/errata.md). In brief: 11 misprinted
-bits in Callimahos's Fig. 1; three false statements and five garbles in Campaigne's
+bits in Callimahos's Fig. 1; three false statements and six garbles in Campaigne's
 messages; the five points of his 1969 key discussed above, and two smaller slips in it.
 
 ## How the checking works
@@ -798,11 +803,13 @@ Finite checking is evidence, not proof; the domains and tolerances are stated in
 ## Limitations
 
 - The messages were transcribed by hand from scans, and the pictogram bits were read from
-  page images. Every statement was re-read against the scan, but a transcription error
-  that happens to produce another true statement would go unnoticed.
+  page images. They were then compared with the scans a second time, with the help of
+  character recognition ([data/README.md](data/README.md#reliability)). A transcription error
+  that happens to produce another true statement could still have escaped both readings.
 - Uniqueness of the keys is relative to the role menus in the code (35 roles for
   Callimahos, 41 for Campaigne).
-- One word, `KSPV` in Campaigne's last series, occurs once and cannot be determined.
+- One word, `KSPV` in Campaigne's last series, occurs once and cannot be determined, so the
+  statement that contains it is counted neither as true nor as false.
   The 1969 key guesses a generalisation of "periodic table".
 - We looked for a second layer (acrostics, counts that spell something) only superficially
   and found nothing.
@@ -813,7 +820,9 @@ Finite checking is evidence, not proof; the domains and tolerances are stated in
 Other messages of the same kind, which this repository does not analyse, are listed in
 [docs/prior-work.md](docs/prior-work.md#related-messages): Drake's 551-bit message (1961),
 Ivan Bell's message (1960), the Cosmic Call primers (1999, 2003), the Busch–Reddick test
-message (2009) and others.
+message (2009) and others. The Busch–Reddick message has a repository of its own, by the same
+author and with the same method:
+[busch-reddick-seti-message](https://github.com/electr0sm0g/busch-reddick-seti-message).
 
 ## Sources
 
@@ -823,7 +832,7 @@ message (2009) and others.
 - H. H. Campaigne, "Extraterrestrial Intelligence", *NSA Technical Journal*, Vol. XI, No. 2
   (Spring 1966), from p. 101.
 - H. H. Campaigne, "Key to the Extraterrestrial Messages", *NSA Technical Journal*,
-  Vol. XIV, No. 1 (Winter 1969).
+  Vol. XIV, No. 1 (Winter 1969), pp. 13–23.
 - R. A. Freitas Jr., *Xenology* (1979), [section 24.2.4](https://www.xenology.info/Xeno/24.2.4.htm).
 - D. Webber, ["A Decoded NSA Extraterrestrial Radio Signal from Outer Space"](https://dream-prophecy.blogspot.com/2013/06/a-decoded-nsa-extraterrestrial-radio.html) (2013).
 - NSA's index of declassified material: [UFO documents](https://www.nsa.gov/news-features/declassified-documents/ufo),

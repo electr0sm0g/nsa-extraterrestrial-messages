@@ -22,22 +22,29 @@ The 32 symbols are `A`–`Z` and `* & $ ¢ # @`. The file is UTF-8 because of `�
 **Campaigne.** In the source, the statements of a series are separated by pauses printed
 as `;` and `.`. Here they are separated by blanks. A comma inside a statement is in the
 source: it occurs in series 2 (strokes, then the digit) and once in series 26 (a
-statement, then its side condition).
+statement, then its side condition). The source prints series 1 several times over ("each
+message except the first is given here only once"); the file gives it once. Garbled
+statements are kept as printed, in series 26, 30 and 31.
 
 ## Reliability
 
-The transcriptions were made by hand from scanned pages and re-read. Known weak points:
+The transcriptions were made by hand from scanned pages, re-read, and compared with the scans
+a second time in December 2026 (see [docs/method.md](../docs/method.md#1-transcription)).
+Known weak points:
 
-- The scan of the 1969 key is poor, and Campaigne's series 30 and 31 exist only in its
-  appendix.
+- Campaigne's series 30 and 31 exist only in the appendix of the 1969 key, so they cannot be
+  compared with a second printing. Two scans of it were read, one clean and one poor.
+- In series 30, `LUVABGDESTVDEFGSTVDESTV` is printed with a `G` where the author's key reads
+  a `C`. The file keeps the `G`; the program corrects it.
 - In transmission 23 of Callimahos, `F Y B L C E` is printed with a gap between `C` and
   `E`. The statement is labelled false and is false whether the right side is read as
   3 × 5 or as 35.
 - Three of Campaigne's statements are false as transcribed. They are false in the source
   too; see [docs/errata.md](../docs/errata.md).
 
-Corrections are welcome. A changed letter will usually make a test fail, which is the
-intended alarm.
+Corrections are welcome. The test suite keeps a fingerprint of each file, without its
+comments, so any changed symbol makes a test fail. After a deliberate correction, update the
+fingerprint in `tests/test_etdecode.py`.
 
 ---
 

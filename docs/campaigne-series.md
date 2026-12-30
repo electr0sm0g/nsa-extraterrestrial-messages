@@ -83,7 +83,7 @@ is 123 in base 8. `AV`, `GOV` and `DDDV` are variables named a, go and ddd.
 | 27 | 3 | equivalence | `HVHVAVBVTVHAVBVHBVAV` | (a ⇔ b) ⇔ ((a ⇒ b) and (b ⇒ a)) |
 | 28 | 7 | ℝ | `HLRGVBMNAQNKVGVJEV` | g² = −1 ⇒ g ∉ ℝ |
 | 29 | 16 | sequences and limits | `LNLVJCVN` | the limit of the sequence 1/n is 0 |
-| 30 | 7 | finite sets | `LUVABCDESTVDEFGSTVDESTV` | {1,2,3,4,5} ∩ {4,5,6,7} = {4,5} |
+| 30 | 7 | finite sets | `LTVABCDESTVDEFGSTVABCDEFGSTV` | {1,2,3,4,5} ∪ {4,5,6,7} = {1,2,3,4,5,6,7} |
 | 31 | 39 | the periodic table | `JNVBLCVJRBV` | element 3 is in period 2 |
 
 Series 3 to 31 contain 260 statements.
@@ -110,7 +110,19 @@ Of the 205 statements of series 3 to 28 and 30, 27 have more than one syntactic 
 (28 at most), and none has more than one true reading. The division into words is therefore
 never in doubt. Series 29 and 31 are handled by dedicated checks described below.
 
-## Result: 257 true, 3 false
+## Result: 256 true, 3 false, 1 undecided
+
+| Statements | |
+|---|---|
+| true as printed | 253 |
+| true once a one-letter garble is corrected | 3: one in series 30, two in series 31 |
+| false as printed | 3: one each in series 20, 21 and 26 |
+| undecided | 1: `JNVCHAVKSPV`, the last of series 31, whose word `KSPV` occurs nowhere else |
+
+A garble is corrected only where the source itself shows what was meant: in series 30 by
+the author's key, in series 31 by the pattern of the neighbouring statements. The three
+false statements are left as they are: no one-letter change makes any of them true for all
+values.
 
 ### Series 20: `HQLAVBVQLRAVBVRBVAV`
 
@@ -138,6 +150,16 @@ in general: a = b = c = −3, d = 1 gives −3 < 9, but 1 < −3 fails. No chang
 letter makes the statement true for all numbers. The side condition should have been
 0 < b × d.
 
+### The garble of series 30: `LUVABGDESTVDEFGSTVDESTV`
+
+The first set is printed `ABGDE`, with a `G`. Read so, the statement says
+{1, 2, 7, 4, 5} ∩ {4, 5, 6, 7} = {4, 5}, which is false: 7 is in both sets. The 1969 key
+reads "12345 or 4567 = 45 as sets" and does not mention the letter, so the author meant
+`ABCDE`, and `G` is a misprint for `C`. The next statement prints the same set correctly:
+`LTVABCDESTVDEFGSTVABCDEFGSTV`. The data file keeps the `G`; the program judges the
+corrected statement and says so. Series 30 is printed only in the appendix of the 1969 key,
+so there is no second printing to compare.
+
 ## Five points about the 1969 key
 
 Campaigne's key was written as a worked solution and records his doubts. The program tests
@@ -157,7 +179,8 @@ equivalent". On the 128 statements of the logical series (15 to 28 and 30):
 **3. The set words.** For series 23 the key reads `JNV X Y` as "X contains Y", `UV` as
 union and `TV` as intersection. Series 23 is symmetric under exchanging the two operations
 and reversing the inclusion, so it cannot tell that reading from its mirror image. Series
-30 can, because it writes sets out: `UV` of {1,2,3,4,5} and {4,5,6,7} is {4,5}. The key
+30 can, because it writes sets out: `UV` of {1,2,3,4,5} and {4,5,6,7} is {4,5} (garble
+corrected), and `TV` of the same two is {1,2,3,4,5,6,7}. The key
 meets this in its section 30 and changes `JNV` to "belongs to", noting the doubt. Counting
 over series 23, 25 and 30:
 
@@ -196,7 +219,8 @@ variable `NV`. Then `NLV` gives the limit.
 | `JBV` again | (1 − 1/2)², (1 − 1/3)³, (1 − 1/4)⁴, (1 − 1/8⁶⁴)^(8⁶⁴) | (1 − 1/n)ⁿ | limit ∈ ℝ | 0.367879 |
 
 The program checks that each numerical term is an instance of the general term and that
-the general term tends to the stated limit.
+the general term tends to the stated limit. The general term itself defines the sequence and
+cannot be false.
 
 ## Series 31: the periodic table
 
@@ -253,7 +277,8 @@ appendix and its own transcription have 39, with the long one twenty-ninth.
 
 The last statement, `JNVCHAVKSPV`, says that the periodic table is contained in `KSPV`.
 The word occurs nowhere else. The key suggests "table", "scientific fact" or "university
-subject". Nothing in the messages decides.
+subject". Nothing in the messages decides, so the program counts this statement as
+undetermined and not as true.
 
 ## Blind search: is the key forced?
 

@@ -173,7 +173,7 @@ def _report_lines(captured, series, statements):
             head, _, tail = token.partition("…")
             if token == statement or (tail and statement.startswith(head) and statement.endswith(tail)):
                 break
-        reading = re.sub(r"\s+(ok|FAILED)\s*$", "", line.strip()[len(token):])
+        reading = re.sub(r"\s+(ok|FAILED|undetermined)\s*$", "", line.strip()[len(token):])
         reading = reading.replace("<- general term", "(the general term)").replace("->", "→")
         notes = []
         while position < len(captured[series]) and captured[series][position].lstrip().startswith("note:"):
@@ -204,7 +204,6 @@ def campaigne_section():
     for statement in text[2]:
         strokes, symbol = statement.split(",")
         rows.append(("2", code(statement), "%d strokes, then the letter for %d" % (len(strokes), len(strokes))))
-    false = 0
     for series in range(3, 32):
         if series in (29, 31):
             for statement, reading, notes in _report_lines(captured, series, text[series]):
@@ -214,14 +213,19 @@ def campaigne_section():
         for statement, tree, outcome in analysis["checked"][series]:
             reading = prose(campaigne.plain(tree, outcome["types"]))
             if not outcome["true"]:
-                false += 1
                 reading += " — **false as written**; counterexample: " + prose(
                     campaigne.show_env(outcome["counterexample"]))
+            if outcome["note"]:
+                reading += " — *" + prose(outcome["note"]) + "*"
             rows.append((str(series), code(statement), reading))
-    lines += ["", "**The plain text.** Series 1 and 2, then the %d statements of series 3 to 31; %d of them are "
-              "false as written and are marked. Words are shown without their final `V`, so `AV` is a and `CHAV` "
-              "is CHA. In series 31, `BL`*n* is the element of atomic number *n*, `JR`*n* a period and `JO`*n* a "
-              "column." % (len(rows) - 1 - len(text[2]), false), ""]
+    counts = campaigne.tally(analysis["checked"])
+    lines += ["", "**The plain text.** Series 1 and 2, then the %d statements of series 3 to 31: %d are true as "
+              "printed, %d are true once a one-letter garble is corrected, %d are false as written and %d cannot be "
+              "decided. The last three kinds are marked. The statements are shown as printed; the reading of a "
+              "garbled one is that of its correction. Words are shown without their final `V`, so `AV` is a and "
+              "`CHAV` is CHA. In series 31, `BL`*n* is the element of atomic number *n*, `JR`*n* a period and "
+              "`JO`*n* a column."
+              % ((sum(counts.values()),) + tuple(counts[status] for status in campaigne.STATUSES)), ""]
     lines += folded("All 31 series, statement by statement (%d rows)" % len(rows),
                     table(("Series", "Statement", "Reading"), rows))
 

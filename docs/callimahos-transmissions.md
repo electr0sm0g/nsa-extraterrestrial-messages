@@ -114,19 +114,19 @@ Notes on the less obvious ones:
 ## Verification
 
 The program parses every statement under the key and evaluates it with exact rational
-arithmetic where possible. It makes 119 checks:
+arithmetic where possible. It makes 120 checks:
 
 | Transmissions | Checks | What is checked |
 |---|---|---|
 | 1–2 | 10 | the alphabet is sent twice identically; n strokes define the digit n |
 | 3–17 | 78 | every statement is true |
-| 18–21 | 9 | the series converge to π/4 and e; the decimal values; the bracket identities; Euler's identity |
-| 22–24 | 5 | each question is followed by its answer; the seven verdicts match; the eight numbers are prime |
+| 18–21 | 9 | the terms sent are the first five of the series for π/4 and e, which converge to them; the decimal values; the bracket identities; Euler's identity |
+| 22–24 | 5 | each question is followed by its answer; the seven verdicts match; the eight numbers are the first seven primes and one more |
 | 25–26, 29 | 10 | the formulas hold with sample values |
-| 27–28 | 6 | "and so on" equals the rest of the series; the announced solutions satisfy the equations |
+| 27–28 | 7 | "and so on" equals the rest of the series; the announced solutions satisfy the equations; the three lists of values are the same |
 | 30 | 1 | the definitions agree with the formulas |
 
-All 119 pass. As a control, exchanging the meanings of two symbols breaks many statements:
+All 120 pass. As a control, exchanging the meanings of two symbols breaks many statements:
 
 | Key | True statements in transmissions 3–17 (the 75 that contain no comma) |
 |---|---|

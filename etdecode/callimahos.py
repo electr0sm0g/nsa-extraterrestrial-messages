@@ -528,11 +528,14 @@ def verify(echo=True):
     say("\n(18) Leibniz's series and the value of pi")
     series, value = statements(text[18])
     _, values, open_ended = evaluate(series)
+    announced, partial = _as_list(values[0])[0], _as_list(values[1])[0]
+    first_five = partial == sum(Fraction((-1) ** k, 2 * k + 1) for k in range(5))
     limit = sum((-1) ** k / (2 * k + 1.0) for k in range(2000000))
     say("   %-44s %s ..." % (series, translate(series)))
     say("      the statement ends with an operator: the series CONTINUES (the five terms sent sum to %.5f)"
-        % float(_as_list(values[1])[0]))
-    ok = report.record(18, series, open_ended and abs(limit - math.pi / 4) < 1e-6)
+        % float(partial))
+    say("      the terms sent are the first five of 1 - 1/3 + 1/5 - 1/7 + ...: %s" % ("yes" if first_five else "NO"))
+    ok = report.record(18, series, open_ended and first_five and abs(limit - announced) < 1e-6)
     say("      1 - 1/3 + 1/5 - 1/7 + ... over 2,000,000 terms = %.7f; pi/4 = %.7f   %s"
         % (limit, math.pi / 4, "ok" if ok else "FAILED"))
     report.statement(18, value)
@@ -540,10 +543,13 @@ def verify(echo=True):
     say("\n(19) the series for e")
     series, value = statements(text[19])
     _, values, open_ended = evaluate(series)
+    announced, partial = _as_list(values[0])[0], _as_list(values[1])[0]
+    first_five = partial == sum(Fraction(1, math.factorial(k)) for k in range(5))
     limit = sum(1.0 / math.factorial(k) for k in range(30))
     say("   %s" % series)
     say("      %s ..." % translate(series))
-    ok = report.record(19, series, open_ended and abs(limit - math.e) < 1e-9)
+    say("      the terms sent are the first five of 1 + 1/1! + 1/2! + ...: %s" % ("yes" if first_five else "NO"))
+    ok = report.record(19, series, open_ended and first_five and abs(limit - announced) < 1e-9)
     say("      1 + 1/1! + 1/2! + 1/3! + 1/4! + ... = %.7f; e = %.7f   %s" % (limit, math.e, "ok" if ok else "FAILED"))
     report.statement(19, value)
 
@@ -577,9 +583,11 @@ def verify(echo=True):
     say("\n(24) word 004")
     bare = re.sub(r"¢ @\w+ #", " ", text[24])
     numbers = [int(tok[1]) for tok in tokenize(bare.replace(".", " ").replace("L", " ").replace(",", " "))]
-    ok = report.record(24, "primes", all(is_prime(n) for n in numbers))
-    say("   numbers called [004]: %s -> all prime: %s" % (numbers, "ok" if ok else "FAILED"))
-    say("   (the first seven primes, then 101)")
+    first_primes = [n for n in range(2, 100) if is_prime(n)][:len(numbers) - 1]
+    ok = report.record(24, "primes", numbers[:-1] == first_primes and is_prime(numbers[-1]))
+    say("   numbers called [004]: %s" % numbers)
+    say("   the first %d primes in order, then one more prime, %d: %s"
+        % (len(first_primes), numbers[-1], "ok" if ok else "FAILED"))
 
     say("\n(25)-(26) words 005 to 008: the formulas hold numerically (checked with radius 3)")
     r = Fraction(3)
@@ -605,7 +613,15 @@ def verify(echo=True):
         report.statement(28, equation, {"A": value}, note="with the announced value [a] = %s" % show_number(value))
     for item in items[6:]:
         say("   %s\n      %s" % (item, translate(item)))
+    lists = [re.match(r"^¢ @(\w) # L (.*)$", item).groups() for item in items[6:]]
+    entries = [entry.strip() for entry in lists[0][1].split(",")]
+    sample = [_as_list(evaluate("%s L %s" % (entry, entry))[1][0])[0] for entry in entries[:5]]
+    ok = report.record(28, "lists", [name for name, _ in lists] == ["A", "B", "C"]
+                       and len(set(body for _, body in lists)) == 1 and sample[2] == -sample[1]
+                       and entries[5:] == ["K", "M", "¢ @NNI #"])
     say("      -> a variable may be 1, .77, -.77, 10/3, pi, positive, negative, and so on")
+    say("      the three lists are the same, and name a number, its negative, both signs and \"etc.\": %s"
+        % ("ok" if ok else "FAILED"))
 
     say("\n(29) the same formulas with another variable, then the rectangle (checked with c = 3, d = 5)")
     env = {"B": r, "NNE": 2 * math.pi * 3, "NNF": math.pi * 9, "C": Fraction(3), "D": Fraction(5),

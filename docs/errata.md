@@ -1,6 +1,7 @@
 # Errata for the source documents
 
-Everything below is reproduced by the programs. "Earlier mention" says whether we found the
+Everything below is reproduced by the programs, except the two comparisons with other copies
+of Fig. 1 at the end of section A. "Earlier mention" says whether we found the
 point in an earlier publication; see [prior-work.md](prior-work.md) for the limits of that
 search.
 
@@ -13,7 +14,13 @@ search.
 | A3 | p. 109, code value 008 | "volume or sphere" for "volume of sphere" | |
 
 With A1 and A2 removed, Fig. 1 decodes exactly to Fig. 2: 250 dots. The 30 transmissions
-of Fig. 3 contain no error: all 119 checks pass.
+of Fig. 3 contain no error: all 120 checks pass.
+
+Two other copies bear on A1 and A2. NSA's later reprint in the *Cryptologic Spectrum*
+([PDF](https://www.nsa.gov/portals/75/documents/news-features/declassified-documents/cryptologic-spectrum/communications_with_extraterrestrial.pdf))
+prints the same string, with the same 11 errors. A [forum post of 2010](https://www.physicsforums.com/threads/deciphering-drakes-message-astronomers-solve-alien-code.380638/)
+gives a version of the message that is blank at all 11 places; neither it nor its replies
+mention the misprints. See [oliver-pictogram.md](oliver-pictogram.md#the-misprint-in-fig-1).
 
 ## B. Campaigne's messages (1966, 1969)
 
@@ -27,6 +34,7 @@ of Fig. 3 contain no error: all 119 checks pass.
 | B6 | 31 | `JNVBLANNBLBNVBLDBVBLFDVBLABDVSTVJOFV` | `BLANN` for `BLANV` (oxygen) | 1969 key; Webber 2013 |
 | B7 | 31 | `JNVTVTVTVTVBLFVBLAFVBLDNVBLFBVBLABBVSTVJODV` | `TV` chain and `STV` used together | none found |
 | B8 | 31 | `HTVUNAVUAVBBTJNVJOAVVCHAV` | the bound 18 is strict, so the rule stops at column 17 | Webber 2013 |
+| B9 | 30 | `LUVABGDESTVDEFGSTVDESTV` | `G` printed for `C`: as printed, {1,2,7,4,5} ∩ {4,5,6,7} = {4,5} is false | none found; the 1969 key and Tarr 2014 read `C` without comment |
 
 ## C. Campaigne, "Key to the Extraterrestrial Messages" (1969)
 

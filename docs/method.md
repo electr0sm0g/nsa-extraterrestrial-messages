@@ -4,7 +4,10 @@ What "deciphered" and "checked" mean in this repository, and how far the checks 
 
 ## 1. Transcription
 
-The sources are scanned journal pages without a text layer.
+The sources are scanned journal pages: a compilation of NSA Technical Journal articles, which
+holds both 1966 articles and the 1969 key, and a separate, poorer scan of the 1969 key. The
+journal pages of the compilation have no text layer. The separate scan has one, too faulty to
+use.
 
 - **Oliver's bit string and raster.** Both figures were read from page images by sampling
   the printed grid, and each was then compared with the image by eye. The two files in
@@ -12,12 +15,21 @@ The sources are scanned journal pages without a text layer.
   them.
 - **Callimahos's Fig. 3 and Campaigne's series.** Typed by hand from the page images and
   re-read line by line. Campaigne's series 1 to 29 were read from the 1966 article.
-  Series 30 and 31 exist only in the appendix of the 1969 key, whose scan is poor.
+  Series 30 and 31 exist only in the appendix of the 1969 key.
+- **Second comparison.** In December 2026 all the files were compared with the scans again.
+  The dots of Fig. 2 and the digits of Fig. 1 were measured on the page image: no cell
+  differs. Callimahos's Fig. 3 was re-read by eye. Campaigne's 267 statements were compared
+  with the output of character recognition on the clean scans of 1966 and 1969; where the two
+  disagreed, the letter was read on an enlargement. This found one difference: in series 30
+  the source prints a `G` where the file had a `C` (see [errata.md](errata.md), B9). The file
+  now follows the source.
 
 The decipherment is itself a check on the transcription. A wrong letter nearly always
-makes a statement false or unparsable, and 376 of 379 checks pass. The three statements
-that fail were re-read against the scans, and the author's 1969 key transcribes each of
-them the same way (see [errata.md](errata.md)).
+makes a statement false or unparsable, and 376 of 380 checks pass. Three fail and one
+statement cannot be decided. The three that fail were re-read against the scans, and the
+author's 1969 key transcribes each of them the same way (see [errata.md](errata.md)). A
+letter that turns one true statement into another is not caught in this way, so the test
+suite also keeps a fingerprint of each transcription.
 
 ## 2. Evaluating a statement
 
@@ -67,6 +79,11 @@ For a false statement the program then searches for a **repair**: every string o
 deletion, substitution or insertion away is parsed and checked. A repair must be true for
 all values and must not be true merely because its premise can never hold.
 
+Three statements are garbled by one letter in the source, and the source also shows what was
+meant (errata B5, B6 and B9). The data file keeps them as printed. The program judges the
+corrected statement, prints the garble beside it and counts it apart. One statement contains
+a word that occurs nowhere else; it is counted as undetermined.
+
 ## 5. Settling an open meaning by counting
 
 Where the author's key hesitates (for example, whether `H` is "implies" or "is implied
@@ -96,9 +113,13 @@ partial sum is within 10 per cent of the other side.
 
 ## 7. Reproducibility
 
-Every figure quoted in the README and in these documents is produced by the programs and
-asserted in `tests/test_etdecode.py`. The programs use the Python standard library only
-and run in about a minute in total. The files in `results/` are their unedited output.
+The results quoted in the README and in these documents are produced by the programs, and the
+main ones are asserted in `tests/test_etdecode.py`. Two things are not produced by the
+programs: running times, and the comparisons with scans and with other copies described in
+section 1 and in [oliver-pictogram.md](oliver-pictogram.md#the-misprint-in-fig-1). The
+programs use the Python standard library only and run in about a minute in total. The files
+in `results/` are their unedited output; that of `pictogram` was made with
+`--svg results/pictogram.svg`.
 The section "The solutions in full" of the README is written by `etdecode/solutions.py`, and
 `tests/test_readme.py` fails if the two ever differ.
 

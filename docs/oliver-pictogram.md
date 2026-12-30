@@ -5,7 +5,9 @@ Journal* XI(1), Winter 1966. Fig. 1 (journal p. 82) prints the message as a stri
 digits; Fig. 2 prints the decoded picture. Callimahos attributes the message to Bernard M.
 Oliver, who made it up after the 1961 conference at Green Bank.
 
-Program: `python -m etdecode pictogram`. Output: [results/pictogram.txt](../results/pictogram.txt).
+Program: `python -m etdecode pictogram --svg results/pictogram.svg`. Output:
+[results/pictogram.txt](../results/pictogram.txt) and
+[results/pictogram.svg](../results/pictogram.svg).
 
 ## From bits to picture
 
@@ -121,7 +123,7 @@ has a 1 where Fig. 2 is blank.
 
 Fig. 1 is printed in lines of 40 digits, so its lines do not coincide with raster rows.
 
-Which figure is wrong? Three observations point to the bit string:
+Which figure is wrong? Four observations point to the bit string:
 
 1. **The extra bits follow the wavy line.** In printed line 11 they fall in columns 1–2,
    7–8, 13–14, 19, 25 and 31: a step of six, the period of the wave. They look like
@@ -132,6 +134,20 @@ Which figure is wrong? Three observations point to the bit string:
 3. **An independent count agrees with the drawing.** R. A. Freitas, in *Xenology* (1979,
    section 24.2.4), describes the same pictogram (1271 bits, 31 × 41, the numerals six
    and eleven) and counts 250 pulses and 1021 pauses. That is the count of Fig. 2.
+4. **An independent copy is blank at all 11 places.** A [forum post of 2010](https://www.physicsforums.com/threads/deciphering-drakes-message-astronomers-solve-alien-code.380638/)
+   gives the message as text, without a source: 1271 digits, 250 of them ones, with a 0 at
+   each of the 11 positions above. It is another version of the picture, not a copy of
+   Fig. 2: 18 other cells differ. The electrons of carbon and oxygen stand in other places
+   (16 cells), with the same counts of 6 and 8, and the marker dot of planet 8 stands one
+   row higher (2 cells). The wavy line is the same in both.
+
+The misprints outlived the first printing. NSA reprinted the article, revised, in its
+*Cryptologic Spectrum* ([PDF](https://www.nsa.gov/portals/75/documents/news-features/declassified-documents/cryptologic-spectrum/communications_with_extraterrestrial.pdf)).
+The string printed there is the same as Fig. 1 in all 1271 digits, so it has the same 11
+errors.
+
+The comparisons with the forum post and with the reprint were made once, in December 2026,
+and are not part of the programs. Neither text is redistributed here.
 
 The file [data/oliver_fig1_bits.txt](../data/oliver_fig1_bits.txt) keeps the string exactly
 as printed, misprints included. [data/oliver_fig2_raster.txt](../data/oliver_fig2_raster.txt)
@@ -139,9 +155,10 @@ is the drawing.
 
 ## Open points
 
-- **No cell-by-cell collation with an independent printing.** Freitas gives the bit
-  string as an image, which we did not process. His count matches; his cells were not
-  compared.
+- **Oliver's original.** Fig. 2 and the forum post draw two atoms differently. Which of the
+  two is closer to what Oliver drew is not known: we have not seen his own figure. Freitas
+  gives the bit string as an image, which we did not process. His count matches; his cells
+  were not compared.
 - **Attribution.** We follow Callimahos, the primary source here, who names Oliver. Other
   accounts say that Frank Drake sent a 551-bit message to the Green Bank participants and
   that Oliver answered with a message of his own. David Darling's online encyclopedia

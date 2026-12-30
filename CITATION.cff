@@ -16,6 +16,8 @@ authors:
 version: "1.0.0"
 date-released: "2026-12-30"
 license: MIT
+repository-code: "https://github.com/electr0sm0g/nsa-extraterrestrial-messages"
+url: "https://github.com/electr0sm0g/nsa-extraterrestrial-messages"
 keywords:
   - cryptanalysis
   - SETI

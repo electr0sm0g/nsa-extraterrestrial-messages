@@ -9,7 +9,10 @@ even the division into words is ambiguous. This module
    types to variables,
 3. keeps the reading that makes the statement true, or reports the statement
    as false with a counterexample and, when one exists, the one-symbol
-   correction that would make it true,
+   correction that would make it true. A statement that the source garbles by
+   one symbol (`GARBLES`, and two in series 31) is judged after correction and
+   counted apart; the one statement whose meaning cannot be known is counted
+   as undetermined, not as true,
 4. settles by counting the meanings that the 1969 key leaves open
    (direction of H, strictness of U, the set words JNV / UV / TV, whether
    zero is a natural number, the number base).
@@ -668,7 +671,7 @@ def _is_instance(general, term):
 
 def series_29(statements, say=print):
     """Each sequence is given by sample terms and a general term; the announced limit is recomputed."""
-    results = []
+    results = []                                      # [statement, verdict]; a term is judged when its limit comes
     terms, general, closed = {}, {}, {}
     for text in statements:
         match = re.match(r"^NKV(.+)(JBV|JCV)$", text)
@@ -679,7 +682,7 @@ def series_29(statements, say=print):
             if closed.get(name):                      # the name is reused for a new sequence
                 terms[name], closed[name] = [], False
                 general.pop(name, None)
-            terms.setdefault(name, []).append(tree)
+            terms.setdefault(name, []).append((len(results), tree))
             if variables(tree):
                 general[name] = tree
                 say("   %-28s %s is in %s   <- general term" % (text, plain(tree), SET_NAME[name]))
@@ -689,12 +692,15 @@ def series_29(statements, say=print):
                 except Skip:
                     value = ""
                 say("   %-28s %s%s is in %s" % (text, plain(tree), value, SET_NAME[name]))
-            results.append((text, True))
+            results.append([text, False])
             continue
         name = re.search(r"NLV(JBV|JCV)", text).group(1)
         formula = general[name]
         closed[name] = True
-        conforming = all(_is_instance(formula, term) for term in terms[name] if not variables(term))
+        conforming = True
+        for index, term in terms[name]:               # the general term defines the sequence; the others must fit it
+            results[index][1] = bool(variables(term)) or _is_instance(formula, term)
+            conforming = conforming and results[index][1]
         samples = [_to_float(formula, {"NV": 10.0 ** k}) for k in (2, 4, 6)]
         if text.startswith("L"):
             announced = symbol_value(text[-1], BASELINE)
@@ -706,8 +712,8 @@ def series_29(statements, say=print):
             say("   %-28s (lim %s) ∈ ℝ   [n = 10^2, 10^4, 10^6: %.6f, %.6f, %.6f -> 1/e = %.6f]   %s"
                 % (text, SET_NAME[name], samples[0], samples[1], samples[2], math.exp(-1), "ok" if ok else "FAILED"))
         say("   %28s   all sample terms are instances of the general term: %s" % ("", "yes" if conforming else "NO"))
-        results.append((text, ok))
-    return results
+        results.append([text, ok])
+    return [tuple(row) for row in results]
 
 
 # ---------------------------------------------------------------------------
@@ -769,19 +775,25 @@ def _indexed_words(text):
 
 
 def series_31(statements, say=print):
-    """Check every statement of series 31 against the real periodic table."""
-    results, placed = [], {}
+    """Check every statement of series 31 against the real periodic table.
+
+    Returns ([(statement, verdict, note), ...], {atomic number: column}). The verdict
+    is None for the one statement whose meaning cannot be determined.
+    """
+    results, placed, twice = [], {}, []
+    size_of = {"JR": len(PERIOD_ENDS), "JO": len(COLUMN_TO_GROUP)}      # 7 periods, 18 columns
     for text in statements:
         ok, reading, note = None, "", ""
         if text == "JNVCHAVKSPV":
-            ok, reading = True, "CHA ∈ KSP   (KSP occurs nowhere else: its meaning cannot be determined)"
+            reading = "CHA ∈ KSP   (KSP occurs nowhere else: its meaning cannot be determined)"
         elif re.match(r"^JNV(JR|JO)[A-GN]+VCHAV$", text):
             match = re.match(r"^JNV(JR|JO)([A-GN]+)VCHAV$", text)
-            ok, reading = True, "%s%d ∈ CHA" % (match.group(1), octal(match.group(2)))
+            ok = 1 <= octal(match.group(2)) <= size_of[match.group(1)]
+            reading = "%s%d ∈ CHA" % (match.group(1), octal(match.group(2)))
         elif text.startswith("JNVJ") and text.endswith("STVCHAV"):
             words, rest, _ = _indexed_words(text[3:-7])
             numbers = [octal(index) for _, index in words]
-            ok = rest == "" and numbers == list(range(1, len(numbers) + 1))
+            ok = rest == "" and numbers == list(range(1, size_of[words[0][0]] + 1))
             reading = "{%s%d ... %s%d} ⊆ CHA   (%d words, numbered 1 to %d without a gap)" % (
                 words[0][0], numbers[0], words[0][0], numbers[-1], len(numbers), numbers[-1])
         elif text.startswith("HTVUNAVUAVBBT"):
@@ -819,20 +831,22 @@ def series_31(statements, say=print):
             if match.group(1) and match.group(3):
                 note = (note + "; " if note else "") + "mixed syntax: both TV...TV and STV are used (redundant)"
             group = COLUMN_TO_GROUP[column]
-            ok = rest == "" and all(group_of(z) == group or (group == 2 and z == 2) for z in corrected)
+            again = [z for z in corrected if z in placed or corrected.count(z) > 1]
+            twice += again
+            ok = rest == "" and not again and all(group_of(z) == group or (group == 2 and z == 2) for z in corrected)
             for z in corrected:
                 placed[z] = column
             reading = "{%s} ⊆ JO%d   [%s]" % (", ".join(ELEMENTS[z - 1] for z in corrected), column,
                                               COLUMN_NAME[column])
-        results.append((text, bool(ok), note))
+        results.append((text, ok if ok is None else bool(ok), note))
         short = text if len(text) <= 44 else text[:20] + "…" + text[-20:]
-        say("   %-45s %s   %s" % (short, reading, "ok" if ok else "FAILED"))
+        say("   %-45s %s   %s" % (short, reading, "undetermined" if ok is None else "ok" if ok else "FAILED"))
         if note:
             say("   %45s   note: %s" % ("", note))
 
     missing = [z for z in range(1, 99) if z not in placed]
-    say("\n   Elements placed in a column: %d of 98; missing: %s; placed twice: none"
-        % (len(placed), missing or "none"))
+    say("\n   Elements placed in a column: %d of 98; missing: %s; placed twice: %s"
+        % (len(placed), missing or "none", sorted(set(twice)) or "none"))
     say("\n   The table rebuilt from the message (rows = periods JR1 to JR7; columns in MESSAGE order):")
     say("        " + "".join("%-4s" % ("JO%d" % column) for column in range(1, 19)))
     for period in range(1, 8):
@@ -861,6 +875,35 @@ TITLES = {
 }
 
 
+# Statements that the source prints with one wrong symbol, where the author's key gives the intended one.
+# {(series, statement as printed): (statement as intended, note)}
+GARBLES = {
+    (30, "LUVABGDESTVDEFGSTVDESTV"): (
+        "LUVABCDESTVDEFGSTVDESTV",
+        "GARBLE: G is printed for C in the first set, which makes the statement false; section 30 of the 1969 key "
+        "reads \"12345\", so read ABCDE"),
+}
+STATUSES = ("true", "corrected", "false", "undetermined")
+
+
+def status_of(verdict, note=""):
+    """One of STATUSES, from a verdict (True, False or None) and the note that goes with it."""
+    if verdict is None:
+        return "undetermined"
+    if not verdict:
+        return "false"
+    return "corrected" if "GARBLE" in note else "true"
+
+
+def tally(checked):
+    """How many statements of `checked` have each status."""
+    counts = dict((status, 0) for status in STATUSES)
+    for rows in checked.values():
+        for _, _, outcome in rows:
+            counts[outcome["status"]] += 1
+    return counts
+
+
 def type_order(series, text):
     """Which type to try first for the variables (it only affects how a statement is displayed)."""
     if series == 23:
@@ -871,43 +914,58 @@ def type_order(series, text):
 
 
 def analyse(say=None, with_series_31=True):
-    """Parse and model-check series 3-31. Returns a dict of results (used by the report and the tests)."""
+    """Parse and model-check series 3-31. Returns a dict of results (used by the report and the tests).
+
+    result["checked"][series] lists (statement as printed, reading, outcome); outcome["status"]
+    is one of STATUSES, and the reading of a garbled statement is that of its correction.
+    """
     say = say or (lambda *a: None)
     text = corpus.campaigne()
     checked, anomalies, ambiguity = {}, [], []
     for series in range(3, 31):
         if series == 29:
             say("\n-- Series 29 -- sequences given by their terms; NLV = \"the limit of\"")
-            checked[29] = [(t, None, {"true": ok}) for t, ok in series_29(text[29], say)]
+            checked[29] = [(t, None, {"true": ok, "status": status_of(ok), "note": ""})
+                           for t, ok in series_29(text[29], say)]
             continue
         say("\n-- Series %d -- %s" % (series, TITLES[series]))
         checked[series] = []
-        for statement in text[series]:
+        for printed in text[series]:
+            statement, note = GARBLES.get((series, printed), (printed, ""))
+            if note:
+                tree, outcome, _ = best_reading(printed, BASELINE, type_order(series, printed))
+                say("   %-34s %-44s %s   %s" % (printed, polish(tree), plain(tree, outcome["types"]),
+                                                "ok" if outcome["true"] else "FALSE as printed"))
+                say("   %34s   note: %s" % ("", note))
             body, _, side = statement.partition(",")
             condition = best_reading(side)[0] if side else None
             tree, outcome, stats = best_reading(body, BASELINE, type_order(series, statement), condition)
-            ambiguity.append((series, statement) + stats)
+            ambiguity.append((series, printed) + stats)
             if tree is None:
                 say("   %-34s NO READING   FAILED" % statement)
                 anomalies.append((series, statement, None, None, condition))
-                checked[series].append((statement, None, {"true": False}))
+                checked[series].append((statement, None, {"true": False, "status": "false", "note": ""}))
                 continue
+            outcome["status"], outcome["note"] = status_of(outcome["true"], note), note
             extra = ""
             core = _core(tree)
             if outcome["true"] and core[0] == "op" and core[1] == "H" and outcome["premise_met"] == 0:
                 extra = "   (premise never met in the tested domain)"
+            if note:
+                extra += "   (after correction)"
             say("   %-34s %-44s %s   %s%s" % (statement, polish(tree), plain(tree, outcome["types"]),
                                               "ok" if outcome["true"] else "FALSE", extra))
             if not outcome["true"]:
                 say("   %34s   counterexample: %s   (true in %d of %d cases)"
                     % ("", show_env(outcome["counterexample"]), outcome["holds"], outcome["evaluated"]))
                 anomalies.append((series, statement, tree, outcome, condition))
-            checked[series].append((statement, tree, outcome))
+            checked[series].append((printed, tree, outcome))
     results_31, placed = ([], {})
     if with_series_31:
         say("\n-- Series 31 -- CHAV: the periodic table (98 elements, H to Cf)")
         results_31, placed = series_31(text[31], say)
-        checked[31] = [(t, None, {"true": ok}) for t, ok, _ in results_31]
+        checked[31] = [(t, None, {"true": bool(ok), "status": status_of(ok, note), "note": note})
+                       for t, ok, note in results_31]
     return {"checked": checked, "anomalies": anomalies, "ambiguity": ambiguity,
             "series_31": results_31, "placed": placed}
 
@@ -1014,9 +1072,11 @@ def report(with_repairs=True):
             print("    one-symbol correction that makes it true for POSITIVE numbers only:")
             print("       %-28s %-34s %s" % (edit, candidate, plain(fixed, outcome_fixed["types"])))
             print("       %28s still false in general, e.g. %s" % ("", show_env(outcome_fixed["counterexample"])))
-    for statement, ok, note in result["series_31"]:
-        if note:
-            print("\n* Series 31: %s\n    %s" % (statement if len(statement) < 60 else statement[:57] + "…", note))
+    for series in sorted(checked):
+        for statement, _, outcome in checked[series]:
+            if outcome["note"]:
+                print("\n* Series %d: %s\n    %s" % (
+                    series, statement if len(statement) < 60 else statement[:57] + "…", outcome["note"]))
 
     # ------------------------------------------------------------------ open points of the 1969 key
     print("\n" + line + "\nPOINTS THE 1969 KEY LEAVES OPEN, SETTLED BY COUNTING TRUE STATEMENTS\n" + line)
@@ -1052,13 +1112,15 @@ def report(with_repairs=True):
     print("    (bases below 8 are excluded outright: the digit G = 7 occurs in numerals)")
 
     # ------------------------------------------------------------------ result
-    total = sum(len(rows) for rows in checked.values())
-    true = sum(1 for rows in checked.values() for _, _, outcome in rows if outcome["true"])
-    repaired = sum(1 for _, ok, note in result["series_31"] if ok and "GARBLE" in note)
+    counts = tally(checked)
     print("\n" + line)
-    print("RESULT: %d statements (series 3 to 31)" % total)
-    print("   %3d verified true, %d of them after correcting a one-symbol garble (series 31)" % (true, repaired))
-    print("   %3d false as written: %s" % (total - true, "; ".join("%d: %s" % (s, t) for s, t, _, _, _ in anomalies)))
+    print("RESULT: %d statements (series 3 to 31)" % sum(counts.values()))
+    print("   %3d true as printed" % counts["true"])
+    for status, label in (("corrected", "true after correcting a one-symbol garble"), ("false", "false as printed"),
+                          ("undetermined", "undetermined, because a word is unknown")):
+        print("   %3d %s: %s" % (counts[status], label, "; ".join(
+            "%d: %s" % (series, statement if len(statement) < 40 else statement[:37] + "…")
+            for series in sorted(checked) for statement, _, outcome in checked[series] if outcome["status"] == status)))
     print(line)
 
 

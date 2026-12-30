@@ -324,7 +324,9 @@ cipher | division into words | plain | verdict (true for every tested value of t
    JNVCJAV                            JNV C JAV                                    3 ∈ ℕ   ok
    JNVABCSTVJAV                       JNV ABC·STV JAV                              {1, 2, 3} ⊆ ℕ   ok
    HJNVAVABCDSTVJNVAVJAV              H JNV AV ABCD·STV JNV AV JAV                 (a ∈ {1, 2, 3, 4}) ⇒ (a ∈ ℕ)   ok
-   LUVABCDESTVDEFGSTVDESTV            L UV ABCDE·STV DEFG·STV DE·STV               ({1, 2, 3, 4, 5} ∩ {4, 5, 6, 7}) = {4, 5}   ok
+   LUVABGDESTVDEFGSTVDESTV            L UV ABGDE·STV DEFG·STV DE·STV               ({1, 2, 7, 4, 5} ∩ {4, 5, 6, 7}) = {4, 5}   FALSE as printed
+                                        note: GARBLE: G is printed for C in the first set, which makes the statement false; section 30 of the 1969 key reads "12345", so read ABCDE
+   LUVABCDESTVDEFGSTVDESTV            L UV ABCDE·STV DEFG·STV DE·STV               ({1, 2, 3, 4, 5} ∩ {4, 5, 6, 7}) = {4, 5}   ok   (after correction)
    LTVABCDESTVDEFGSTVABCDEFGSTV       L TV ABCDE·STV DEFG·STV ABCDEFG·STV          ({1, 2, 3, 4, 5} ∪ {4, 5, 6, 7}) = {1, 2, 3, 4, 5, 6, 7}   ok
 
 -- Series 31 -- CHAV: the periodic table (98 elements, H to Cf)
@@ -370,7 +372,7 @@ cipher | division into words | plain | verdict (true for every tested value of t
    JNVBLCDVBLEFVBLAAFVSTVJOBNV                   {Ni, Pd, Pt} ⊆ JO16   [VIII (Ni)]   ok
    JNVBLCEVBLEGVBLAAGVSTVJOBAV                   {Cu, Ag, Au} ⊆ JO17   [IB]   ok
    JNVBLCFVBLFNVBLABNVSTVJOBBV                   {Zn, Cd, Hg} ⊆ JO18   [IIB]   ok
-   JNVCHAVKSPV                                   CHA ∈ KSP   (KSP occurs nowhere else: its meaning cannot be determined)   ok
+   JNVCHAVKSPV                                   CHA ∈ KSP   (KSP occurs nowhere else: its meaning cannot be determined)   undetermined
 
    Elements placed in a column: 98 of 98; missing: none; placed twice: none
 
@@ -422,6 +424,9 @@ ANOMALIES: statements that are false or garbled
        delete A at position 21      SHUOAVDVOBVCVUPAVBVPCVDV           TRUE: ((a × d) < (b × c)) ⇒ ((a ÷ b) < (c ÷ d))   [given not((b × d) = 0)]
                                     still false in general, e.g. a=-3, b=-3, c=-3, d=1
 
+* Series 30: LUVABGDESTVDEFGSTVDESTV
+    GARBLE: G is printed for C in the first set, which makes the statement false; section 30 of the 1969 key reads "12345", so read ABCDE
+
 * Series 31: HTVUNAVUAVBBTJNVJOAVVCHAV
     strict bound: the rule covers JO1 to JO17; JO18 is asserted separately (JNVJOBBVCHAV)
 
@@ -449,8 +454,8 @@ POINTS THE 1969 KEY LEAVES OPEN, SETTLED BY COUNTING TRUE STATEMENTS
 
 (c) JNV, UV and TV applied to SETS (series 23, 25, 30):
     JNV = ⊆, UV = ∩, TV = ∪                          37 / 37   false: 
-    JNV = ⊇, UV = ∪, TV = ∩   <- the 1969 key, §23   31 / 37   false: 30:JNVAJAV, 30:JNVBJAV, 30:JNVCJAV, 30:JNVABCSTVJAV, 30:LUVABCDESTVDEF, 30:LTVABCDESTVDEF
-    JNV = ⊆, UV = ∪, TV = ∩                          30 / 37   false: 23:JNVUVBAVCAVBAV, 23:JNVBAVTVBAVCAV, 23:JNVUVBAVCAVTVB, 23:HJNVBAVCAVLBAV, 23:HJNVBAVCAVLCAV, 30:LUVABCDESTVDEF
+    JNV = ⊇, UV = ∪, TV = ∩   <- the 1969 key, §23   31 / 37   false: 30:JNVAJAV, 30:JNVBJAV, 30:JNVCJAV, 30:JNVABCSTVJAV, 30:LUVABGDESTVDEF, 30:LTVABCDESTVDEF
+    JNV = ⊆, UV = ∪, TV = ∩                          30 / 37   false: 23:JNVUVBAVCAVBAV, 23:JNVBAVTVBAVCAV, 23:JNVUVBAVCAVTVB, 23:HJNVBAVCAVLBAV, 23:HJNVBAVCAVLCAV, 30:LUVABGDESTVDEF
     JNV = ⊇, UV = ∩, TV = ∪                          28 / 37   false: 23:JNVUVBAVCAVBAV, 23:JNVBAVTVBAVCAV, 23:JNVUVBAVCAVTVB, 23:HJNVBAVCAVLBAV, 23:HJNVBAVCAVLCAV, 30:JNVAJAV
 
 (d) Is zero a member of JAV?
@@ -463,8 +468,10 @@ POINTS THE 1969 KEY LEAVES OPEN, SETTLED BY COUNTING TRUE STATEMENTS
 
 ==============================================================================================================
 RESULT: 260 statements (series 3 to 31)
-   257 verified true, 2 of them after correcting a one-symbol garble (series 31)
-     3 false as written: 20: HQLAVBVQLRAVBVRBVAV; 21: SUVUAVBVUBVAV; 26: SHUOAVDVOBVCVUPAVBVPACVDV,QLOBVDVN
+   253 true as printed
+     3 true after correcting a one-symbol garble: 30: LUVABGDESTVDEFGSTVDESTV; 31: HVTVQAVDETQUFFTAVJNVBLAVVJREV; 31: JNVBLANNBLBNVBLDBVBLFDVBLABDVSTVJOFV
+     3 false as printed: 20: HQLAVBVQLRAVBVRBVAV; 21: SUVUAVBVUBVAV; 26: SHUOAVDVOBVCVUPAVBVPACVDV,QLOBVDVN
+     1 undetermined, because a word is unknown: 31: JNVCHAVKSPV
 ==============================================================================================================
 
 etdecode 1.0.0 -- Etienne Lacoche <etienne.lacoche@pm.me>
