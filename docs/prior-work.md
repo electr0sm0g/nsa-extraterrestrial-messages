@@ -41,16 +41,16 @@ unavailable. Print literature was not searched.
 | The 11 misprinted bits of Fig. 1 | none; Freitas's count of 250 and the forum copy of 2010 are consistent with it |
 | Callimahos's key, code words, and his Fermat and Goldbach questions | Callimahos 1966, p. 109 |
 | A reading of each of the 30 transmissions | the *Spectrum* version covers 3 to 10 in prose; 22 to 30: none |
-| Machine verification; uniqueness of the key | none |
+| Machine verification; uniqueness of Callimahos's key | none |
 | Campaigne's key | Campaigne 1969 |
-| `JR` = period, `JO` = group; `BLANN`; the bound 18; the table ends at 98 | Webber 2013 |
-| Stray `A` in series 26; repeated `N` and omitted `V` in series 31; doubt about `JNV` | Campaigne 1969 |
+| `JR` = period, `JO` = group; the bound 18; the table ends at 98 | Webber 2013 |
+| Stray `A` in series 26; repeated `N` (`BLANN`) and omitted `V` in series 31; doubt about `JNV` | Campaigne 1969 |
 | 2⁴ = 4² refutes the statement of series 20 | none |
 | `G` printed for `C` in series 30 | none; the 1969 key and Tarr 2014 read `C` without comment |
 | `UV` and `TV` on sets are intersection and union | none; Webber reads series 30 that way without comment |
 | The limit in series 29 is 1/e | none |
 | 0 ∈ `JAV` against "positive integers" | none |
-| The corrected statement of series 26 is false for negative numbers | none |
+| The corrected statement of series 26 is false when bd < 0 | none |
 | Exhaustive search over roles for Campaigne's letters and connectives | none |
 
 Our key for Callimahos's transmissions was found before we had seen p. 109, because the
