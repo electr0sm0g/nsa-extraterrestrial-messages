@@ -127,9 +127,10 @@ notation with no separators between words: `LFKAKBC` is `= 6 + 1 + 2 3`, that is
 Because nothing separates the words, a statement can have many syntactic readings (up to
 28 here). The program enumerates all of them, with words of any length, and model-checks each
 one; no statement has two true readings. Series 29 (sequences) and 31 (the periodic table)
-have checks of their own. Of the 260 statements of series 3 to 31, **253 are true as printed**, **3 are true once a one-letter garble is
-corrected** (one in series 30, two in series 31), **1 cannot be decided**, because its word
-`KSPV` occurs nowhere else, and **3 are false as written**:
+have checks of their own. Of the 260 statements of series 3 to 31, **253 are true as
+printed**, **3 are true once a one-letter garble is corrected** (one in series 30, two in
+series 31), **1 cannot be decided**, because its word `KSPV` occurs nowhere else, and **3 are
+false as written**:
 
 | Series | Statement | Says | Counterexample |
 |---|---|---|---|
@@ -143,9 +144,9 @@ computation the fifth:
 
 | Question | Answer | Evidence |
 |---|---|---|
-| `H p q`: "implies", "is a consequence of" or "is equivalent to"? | p implies q | 125 of 128 true, against 110 and 110 |
+| `H p q`: "implies", "is a consequence of" or "is equivalent to"? | p implies q | 125 of 128 true, against 109 and 109 |
 | `U`: `<` or `≤`? | strict `<` | 125 against 124; `QUBB` says "not 2 < 2" |
-| `JNV`, `UV`, `TV` on sets | "is contained in", intersection, union | 37 of 37 true; the 1969 reading ("contains", union, intersection) gives 31 |
+| `JNV`, `UV`, `TV` on sets | "is contained in", intersection, union | 37 of 37 true; the 1969 reading ("contains", union, intersection) gives 30 |
 | Is 0 a member of `JAV`? | yes: `JAV` is {0, 1, 2, …} | `NKVNJAV` states it; the 1969 key says "positive integers" |
 | Last limit of series 29 | 1/e ≈ 0.367879 | the 1969 key says the set "contains the number e" |
 
@@ -809,10 +810,10 @@ Each message is turned into a list of statements. Each statement is parsed under
 that maps symbols to roles, and then evaluated. Closed formulas are computed with exact
 fractions, except where π, e or a root calls for floating point. Formulas with variables are
 tested by substituting every combination of values from small domains (numbers, truth
-values, sets). A statement counts as verified when it is true in every case. The blind
-searches run the same evaluator over the other tables that a menu of roles allows. Finite
-checking is evidence, not proof; the domains and tolerances are stated in
-[docs/method.md](docs/method.md).
+values, sets). A statement counts as verified when it is true in every case that can be
+computed, whatever type of value fits its variables. The blind searches run the same evaluator
+over the other tables that a menu of roles allows. Finite checking is evidence, not proof; the
+domains and tolerances are stated in [docs/method.md](docs/method.md).
 
 ## Limitations
 

@@ -33,7 +33,8 @@ Part 3: the connectives together
 Part 2 varies one connective while the other three keep their published
 meaning. Part 3 drops that assumption: all four vary at once, over the
 statements in which at least one of them joins two statements. The division
-into words and the types of the variables are those of the published reading.
+into words is that of the published reading, and the variables take every type
+that fits it.
 
 Run:  python -m etdecode.campaigne_blind
 
@@ -45,8 +46,8 @@ import itertools
 import sys
 
 from . import corpus, prepare_output
-from .campaigne import (AND, BASELINE, DOMAIN, FIXED_DIGITS, IFF, IMPLIES, NUMERIC, OR, ORDER, SMALL, Skip,
-                        TypeMismatch, UNARY_LOGIC, analyse, evaluate, readings, variables, verify)
+from .campaigne import (AND, BASELINE, FIXED_DIGITS, IFF, IMPLIES, NUMERIC, OR, ORDER, Skip, TypeMismatch,
+                        UNARY_LOGIC, analyse, domain_of, evaluate, readings, variables, verify)
 
 VALUES = (0, 8, 9, 10, 12, 16)
 TRUTH_TABLES = tuple("".join(bits) for bits in itertools.product("TF", repeat=4))
@@ -216,8 +217,9 @@ def joint_scores(checked):
             if not any(_contains(body, token) for token in CONNECTIVES):
                 continue
             names, used, true, seen = variables(tree), set(), EVERY, set()
-            domain = SMALL if len(names) > 4 else DOMAIN
-            for values in itertools.product(*[domain[outcome["types"][name]] for name in names]):
+            domain = domain_of(tree)
+            for values in itertools.chain.from_iterable(
+                    itertools.product(*[domain[types[name]] for name in names]) for types in outcome["typings"]):
                 env = dict(zip(names, values))
                 try:
                     if condition is None or evaluate(condition, env):

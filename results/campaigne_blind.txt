@@ -28,23 +28,23 @@ PART 2. H, UV, TV and HV as each of the 16 binary truth functions
    H   in 44 statements, of which 44 are true under some functions and false under others
         42 / 44   TTTT  always true            (excluded by Part 1: series 16 needs H false for a true p and a false q)
         42 / 44   TFTT  p implies q            <- campaigne.BASELINE
-        27 / 44   TTFT  q implies p            (excluded by Part 1: series 16 needs H false for a true p and a false q)
-        27 / 44   TFFT  p if and only if q  
+        26 / 44   TTFT  q implies p            (excluded by Part 1: series 16 needs H false for a true p and a false q)
+        26 / 44   TFFT  p if and only if q  
          4 / 44   TTTF  p or q                 (excluded by Part 1: series 16 needs H false for a true p and a false q)
        best of the 4 admissible functions: p implies q; unique: yes; it is the meaning in BASELINE: yes
 
-   UV  in 15 statements, of which 8 are true under some functions and false under others
+   UV  in 15 statements, of which 11 are true under some functions and false under others
         14 / 15   TTTF  p or q                 <- campaigne.BASELINE
-        13 / 15   TTTT  always true         
-        12 / 15   FTTF  exclusive or        
-        11 / 15   FTTT  not both            
+        12 / 15   TTTT  always true         
+        11 / 15   FTTF  exclusive or        
          9 / 15   TTFF  p (ignores q)       
+         9 / 15   TFTF  q (ignores p)       
        best of the 16 admissible functions: p or q; unique: yes; it is the meaning in BASELINE: yes
 
-   TV  in 27 statements, of which 12 are true under some functions and false under others
+   TV  in 27 statements, of which 15 are true under some functions and false under others
         27 / 27   TFFF  p and q                <- campaigne.BASELINE
-        23 / 27   FFFF  always false        
-        21 / 27   TFFT  p if and only if q  
+        22 / 27   FFFF  always false        
+        20 / 27   TFFT  p if and only if q  
         18 / 27   TTTT  always true         
         18 / 27   TTTF  p or q              
        best of the 16 admissible functions: p and q; unique: yes; it is the meaning in BASELINE: yes

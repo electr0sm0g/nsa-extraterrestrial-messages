@@ -73,14 +73,16 @@ A statement with variables is a universal claim. The program tests it on finite 
 
 The three members of the sets are a natural number, a rational one and an irrational one, so that
 a set variable is not contained in ℕ or ℚ by accident. Sets that a statement writes out, such
-as {1, 2, 3, 4, 5}, are not limited to these members.
+as {1, 2, 3, 4, 5}, are not limited to these members, and each of them is added to the values
+of the set variables of that statement.
 
-Each variable is tried with each type, and every combination of values is substituted. A
-reading counts as **true** when it is well-typed and holds in every case that can be
-evaluated. The cases left out are those that would mix two different roots (√2 + √3), raise a
-number to a power that is not an integer, raise a root to a negative power, order imaginary
-numbers or compare an undefined value. Statements with five variables use a smaller number
-domain.
+Each variable is tried with each type, and every combination of values is substituted. A type
+fits when the statement makes sense with it: in "a ∈ {1, 2, 3, 4} ⇒ a ∈ ℕ", `a` can be a number
+or a set. A reading counts as **true** when at least one type fits and, for all the types that
+fit, it holds in every case that can be evaluated. The cases left out are those that would mix
+two different roots (√2 + √3), raise a number to a power that is not an integer, raise a root to
+a negative power, order imaginary numbers or compare an undefined value. Statements with five
+variables use a smaller number domain.
 
 This is model checking on small domains. A statement that it calls false is false: each of the
 three comes with a concrete counterexample. A statement that it calls true has met no

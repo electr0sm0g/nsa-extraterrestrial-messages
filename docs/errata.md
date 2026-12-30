@@ -42,9 +42,9 @@ mention the misprints. See [oliver-pictogram.md](oliver-pictogram.md#the-misprin
 
 | # | Section | The key says | The messages say | Earlier mention |
 |---|---|---|---|---|
-| C1 | 17 | `H`: "implies", "is a consequence of" or "equivalent" | implies (125 of 128 true, against 110 and 110) | none found |
+| C1 | 17 | `H`: "implies", "is a consequence of" or "equivalent" | implies (125 of 128 true, against 109 and 109) | none found |
 | C2 | 21–22 | `U` means ≤ (21); "U is used here for <, not ≤. Either there is a mistake, or the usage varies" (22) | strict <; the mistake is statement B2 | the author's own section 22; Webber 2013 doubts the ≤ reading |
-| C3 | 23, 30 | `JNV` "contains", `UV` union, `TV` intersection; later `JNV` "belongs to", with doubt | "is contained in", intersection, union: 37 of 37 true, against 31 | the doubt about `JNV` is the author's own; Webber 2013 suggests swapped operands; the `UV`/`TV` point: none found |
+| C3 | 23, 30 | `JNV` "contains", `UV` union, `TV` intersection; later `JNV` "belongs to", with doubt | "is contained in", intersection, union: 37 of 37 true, against 30 | the doubt about `JNV` is the author's own; Webber 2013 suggests swapped operands; the `UV`/`TV` point: none found |
 | C4 | 24–25 | `JAV` is "the set of positive integers" | 0 ∈ `JAV` (`NKVNJAV`, series 25) | none found |
 | C5 | 29 | the limit shows that `JEV` "contains the number e" | the limit of (1 − 1/n)ⁿ is 1/e | none found |
 | C6 | 31 | 41 messages, the thirtieth long | 39 statements, the twenty-ninth long | none found |

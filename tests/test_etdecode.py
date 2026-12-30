@@ -297,18 +297,29 @@ class CampaigneTest(unittest.TestCase):
             self.assertFalse(campaigne.best_reading(false)[1]["true"], false)
         self.assertTrue(campaigne.best_reading("HNKVAVJEVNKVKAVAJEV")[1]["true"])
 
+    def test_a_statement_must_hold_for_every_type_that_fits(self):
+        """"a ∈ {1, 2, 3, 4} ⇒ a ∈ ℕ" is true, its converse is not, although small sets would satisfy it."""
+        tree, outcome, _ = campaigne.best_reading("HJNVAVABCDSTVJNVAVJAV")
+        self.assertTrue(outcome["true"])
+        self.assertEqual([types["AV"] for types in outcome["typings"]], ["num", "set"])
+        converse = campaigne.verify(tree, dict(campaigne.BASELINE, H=campaigne.CONVERSE))
+        self.assertEqual((converse["true"], converse["types"]), (False, {"AV": "num"}))
+        # "contains", as in the 1969 key: {1, 2, 3, 4} itself, which the statement writes out, refutes it
+        contains = campaigne.verify(tree, dict(campaigne.BASELINE, sets=("superset", "union", "intersection")))
+        self.assertEqual((contains["true"], contains["counterexample"]), (False, {"AV": frozenset([1, 2, 3, 4])}))
+
     def test_open_points(self):
         score = lambda **change: campaigne.score(self.checked, dict(campaigne.BASELINE, **change),
                                                  campaigne.LOGIC_SERIES)[:2]
         self.assertEqual(score(), (125, 128))
-        self.assertEqual(score(H=campaigne.CONVERSE), (110, 128))
-        self.assertEqual(score(H=campaigne.IFF), (110, 128))
+        self.assertEqual(score(H=campaigne.CONVERSE), (109, 128))
+        self.assertEqual(score(H=campaigne.IFF), (109, 128))
         self.assertEqual(score(U="le"), (124, 128))
         sets = lambda triple: campaigne.score(self.checked, dict(campaigne.BASELINE, sets=triple), [23, 25, 30])[:2]
         self.assertEqual(sets(("subset", "intersection", "union")), (37, 37))
-        self.assertEqual(sets(("superset", "union", "intersection")), (31, 37))
+        self.assertEqual(sets(("superset", "union", "intersection")), (30, 37))
         self.assertEqual(sets(("subset", "union", "intersection")), (30, 37))
-        self.assertEqual(sets(("superset", "intersection", "union")), (28, 37))
+        self.assertEqual(sets(("superset", "intersection", "union")), (27, 37))
         zero = lambda flag: campaigne.score(self.checked, dict(campaigne.BASELINE, zero_is_natural=flag),
                                             [24, 25, 26, 30])[:2]
         self.assertEqual(zero(True), (49, 50))
@@ -379,7 +390,7 @@ class CampaigneBlindTest(unittest.TestCase):
     def test_connectives(self):
         checked = campaigne.analyse(with_series_31=False)["checked"]
         for token, published, statements, best, second, dependent in (
-                ("UV", campaigne.OR, 15, 14, 13, 8), ("TV", campaigne.AND, 27, 27, 23, 12),
+                ("UV", campaigne.OR, 15, 14, 12, 11), ("TV", campaigne.AND, 27, 27, 22, 15),
                 ("HV", campaigne.IFF, 3, 3, 2, 3)):
             total, scores, depend = campaigne_blind.connective_scores(checked, token)
             self.assertEqual(scores[0][1], published)
@@ -387,7 +398,7 @@ class CampaigneBlindTest(unittest.TestCase):
         total, scores, _ = campaigne_blind.connective_scores(checked, "H")
         by_table = dict((table, true) for true, table in scores)
         self.assertEqual((by_table[campaigne.IMPLIES], total), (42, 44))
-        self.assertEqual(by_table[campaigne.IFF], 27)
+        self.assertEqual(by_table[campaigne.IFF], 26)
         for table in (campaigne.AND, "TFTF"):
             self.assertLess(by_table[table], by_table[campaigne.IFF])
 

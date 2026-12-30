@@ -176,8 +176,8 @@ equivalent". On the 128 statements of the logical series (15 to 28 and 30):
 | `H p q` | True statements |
 |---|---|
 | p implies q | 125 |
-| q implies p | 110 |
-| p if and only if q | 110 |
+| q implies p | 109 |
+| p if and only if q | 109 |
 
 **2. `U`.** Strict <: 125 of 128. With ≤: 124 (see series 21 above). The key hesitates
 between the two; its section 22 already leans to <.
@@ -194,9 +194,9 @@ over series 23, 25 and 30:
 | `JNV`, `UV`, `TV` | True statements |
 |---|---|
 | is contained in, intersection, union | 37 of 37 |
-| contains, union, intersection (the key, section 23) | 31 |
+| contains, union, intersection (the key, section 23) | 30 |
 | is contained in, union, intersection | 30 |
-| contains, intersection, union | 28 |
+| contains, intersection, union | 27 |
 
 On truth values `UV` is "or" and `TV` is "and", so the set usage is the opposite of the
 usual correspondence (or with union, and with intersection). Whether the author intended
@@ -316,14 +316,14 @@ others:
 
 | Symbol | Statements | That depend on the choice | Best | Runner-up |
 |---|---|---|---|---|
-| `H` | 44 | 44 | implies: 42 | if and only if: 27 (among the four that series 16–17 allow) |
-| `UV` | 15 | 8 | or: 14 | always true: 13 |
-| `TV` | 27 | 12 | and: 27 | always false: 23 |
+| `H` | 44 | 44 | implies: 42 | if and only if: 26 (among the four that series 16–17 allow) |
+| `UV` | 15 | 11 | or: 14 | always true: 12 |
+| `TV` | 27 | 15 | and: 27 | always false: 22 |
 | `HV` | 3 | 3 | if and only if: 3 | two functions with 2 |
 
 The two statements that keep `H` from 44 and the one that keeps `UV` from 15 are the three
-false statements described above. `UV` is decided by a margin of one statement, and `HV` rests
-on only three, all in series 27.
+false statements described above. `UV` is decided by a margin of two statements, and `HV` by
+one: it rests on only three statements, all in series 27.
 
 **The connectives together.** In that table each symbol is tried while the other three keep
 their published meaning. The last search drops this assumption and varies all four at once,

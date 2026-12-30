@@ -6,7 +6,7 @@ even the division into words is ambiguous. This module
 1. enumerates EVERY syntactic reading of each statement,
 2. model-checks each reading: exact rationals, a few square roots, booleans
    and small sets are substituted for the variables, under every assignment
-   of types to variables,
+   of types to variables; a true reading holds under all those that fit,
 3. keeps the reading that makes the statement true, or reports the statement
    as false with a counterexample and, when one exists, the one-symbol
    correction that would make it true. A statement that the source garbles by
@@ -302,6 +302,8 @@ def evaluate(node, env, sem=BASELINE):
         if isinstance(a, bool):
             return not a
         if isinstance(a, frozenset) and not isinstance(a, Listing):
+            if not a <= UNIVERSE:
+                raise Skip()
             return UNIVERSE - a
         raise TypeMismatch()
     if role == "id":
@@ -461,16 +463,34 @@ def _evaluate_statement(tree, env, sem):
     return evaluate(tree, env, sem)
 
 
+def written_sets(node):
+    """The sets of numbers that a reading writes out, such as {1, 2, 3}."""
+    if node[0] == "set" and not variables(node):
+        return [evaluate(node, {})]
+    children = node[2:] if node[0] == "op" else node[1:] if node[0] == "given" else ()
+    return [found for child in children for found in written_sets(child)]
+
+
+def domain_of(tree, domain=None):
+    """The values tried for the variables of a reading."""
+    if domain is None:                                # keep five-variable statements tractable
+        domain = SMALL if len(variables(tree)) > 4 else DOMAIN
+    written = [found for found in dict.fromkeys(written_sets(tree)) if found not in domain["set"]]
+    return dict(domain, set=domain["set"] + written) if written else domain
+
+
 def verify(tree, sem=BASELINE, domain=None, order=TYPE_ORDER):
-    """Model-check one reading. Returns a dict for the best typing of its variables:
-    valid, true, evaluated, holds, counterexample, types, premise_met."""
-    domain = domain or DOMAIN
+    """Model-check one reading. It is true if it holds for every type of value that fits its variables.
+
+    Returns a dict: valid, true, evaluated, holds, counterexample, types, premise_met, typings. The
+    figures are those of the first typing that fits or, if some typing refutes the reading, of the
+    one that comes closest to holding; `typings` lists every typing that fits.
+    """
+    domain = domain_of(tree, domain)
     names = variables(tree)
-    if len(names) > 4 and domain is DOMAIN:
-        domain = SMALL                                # keep five-variable statements tractable
     core = _core(tree)
     implication = core[0] == "op" and core[1] == "H"
-    best = None
+    outcomes = []
     for types in itertools.product(order, repeat=len(names)):
         evaluated = holds = premise_met = 0
         counterexample = None
@@ -497,18 +517,17 @@ def verify(tree, sem=BASELINE, domain=None, order=TYPE_ORDER):
                     premise_met += evaluate(core[2], env, sem) is True
                 except (Skip, TypeMismatch):
                     pass
-        if not well_typed or evaluated == 0:
-            continue
-        outcome = dict(valid=True, true=(holds == evaluated), evaluated=evaluated, holds=holds,
-                       counterexample=counterexample, types=dict(zip(names, types)), premise_met=premise_met)
-        better_ratio = best is not None and (outcome["holds"] * best["evaluated"]
-                                             > best["holds"] * outcome["evaluated"])
-        if best is None or (outcome["true"] and not best["true"]) or \
-                (outcome["true"] == best["true"] and better_ratio):
-            best = outcome
-        if outcome["true"]:
-            break
-    return best or dict(valid=False, true=False, evaluated=0, holds=0, counterexample=None, types={}, premise_met=0)
+        if well_typed and evaluated:
+            outcomes.append(dict(valid=True, true=(holds == evaluated), evaluated=evaluated, holds=holds,
+                                 counterexample=counterexample, types=dict(zip(names, types)),
+                                 premise_met=premise_met))
+    if not outcomes:
+        return dict(valid=False, true=False, evaluated=0, holds=0, counterexample=None, types={}, premise_met=0,
+                    typings=[])
+    refuted = [outcome for outcome in outcomes if not outcome["true"]]
+    shown = max(refuted, key=lambda outcome: Fraction(outcome["holds"], outcome["evaluated"])) \
+        if refuted else outcomes[0]
+    return dict(shown, typings=[outcome["types"] for outcome in outcomes])
 
 
 def best_reading(text, sem=BASELINE, order=TYPE_ORDER, condition=None):
