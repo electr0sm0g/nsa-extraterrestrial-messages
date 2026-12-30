@@ -1,0 +1,372 @@
+====================================================================================================
+KEY TO THE 32 SYMBOLS
+====================================================================================================
+   A   1
+   B   2
+   C   3
+   D   4
+   E   5
+   F   6
+   G   7
+   H   8
+   I   9
+   J   10 as a single symbol (also written AN)
+   K   +  (plus; positive sign)
+   L   =
+   M   -  (minus; negative sign)
+   N   0
+   O   x  (times)
+   P   /  (divided by)
+   Q   1/...  (reciprocal)
+   R   .  (decimal point)
+   S   not equal
+   T   >
+   U   <
+   V   approximately equal
+   W   (
+   X   )
+   Y   ^  (power)
+   Z   root  (x Z n = n-th root of x)
+   *   !  (factorial)
+   &   pi
+   $   e
+   ¢   [
+   #   ]
+   @   word indicator: @ + digits = dictionary word, @ + letter = variable
+
+DICTIONARY (words are numbered with the message's own digits: NNA = 001)
+   @NNA   word 001   ?   (the unknown: "what is the answer?")
+   @NNB   word 002   TRUE
+   @NNC   word 003   FALSE
+   @NND   word 004   prime number
+   @NNE   word 005   circumference of the circle
+   @NNF   word 006   area of the circle
+   @NNG   word 007   radius
+   @NNH   word 008   volume of the sphere
+   @NNI   word 009   etc.   ("and so on": the rest of a series or of a list)
+   @NAN   word 010   perimeter of the rectangle
+   @NAA   word 011   area of the rectangle
+   @NAB   word 012   perimeter   (length of the outline, of any figure)
+   @NAC   word 013   circle
+   @NAD   word 014   area   (surface, of any figure)
+   @NAE   word 015   rectangle
+
+====================================================================================================
+VERIFICATION OF THE 30 TRANSMISSIONS   (cipher | plain | check)
+====================================================================================================
+
+(1) the 32 symbols, sent twice
+   32 distinct symbols, the sequence repeated identically: ok
+
+(2) the integers defined by counting: n strokes, then the symbol
+   A A, B                    2 strokes -> B = 2   ok
+   A A A, C                  3 strokes -> C = 3   ok
+   A A A A, D                4 strokes -> D = 4   ok
+   A A A A A, E              5 strokes -> E = 5   ok
+   A A A A A A, F            6 strokes -> F = 6   ok
+   A A A A A A A, G          7 strokes -> G = 7   ok
+   A A A A A A A A, H        8 strokes -> H = 8   ok
+   A A A A A A A A A, I      9 strokes -> I = 9   ok
+   A A A A A A A A A A, J   10 strokes -> J = 10   ok
+
+(3) addition and equality
+   A K A L B                                    1 + 1 = 2                                  ok
+   A K A K A L C                                1 + 1 + 1 = 3                              ok
+   A K A K A K A L D                            1 + 1 + 1 + 1 = 4                          ok
+   A K A L B                                    1 + 1 = 2                                  ok
+   B K A L C                                    2 + 1 = 3                                  ok
+   C K A L D                                    3 + 1 = 4                                  ok
+   B K C L E                                    2 + 3 = 5                                  ok
+   E L B K C                                    5 = 2 + 3                                  ok
+   F K D L J                                    6 + 4 = 10                                 ok
+   J L D K F                                    10 = 4 + 6                                 ok
+   E L K E                                      5 = + 5                                    ok
+   K E L E                                      + 5 = 5                                    ok
+
+(4) subtraction, negative numbers
+   C M A L B                                    3 - 1 = 2                                  ok
+   D M A L C                                    4 - 1 = 3                                  ok
+   G M E L B                                    7 - 5 = 2                                  ok
+   E M G L M B                                  5 - 7 = -2                                 ok
+
+(5) zero
+   D K N L D                                    4 + 0 = 4                                  ok
+   G K N L G                                    7 + 0 = 7                                  ok
+   F M F L N                                    6 - 6 = 0                                  ok
+   E M E L N                                    5 - 5 = 0                                  ok
+
+(6) decimal positional notation
+   J L AN                                       10 = 10                                    ok
+   J K A L AA                                   10 + 1 = 11                                ok
+   J K B L AB                                   10 + 2 = 12                                ok
+   AA K A L AB                                  11 + 1 = 12                                ok
+   J K J L BN                                   10 + 10 = 20                               ok
+   J K J K J L CN                               10 + 10 + 10 = 30                          ok
+   IN K C L IC                                  90 + 3 = 93                                ok
+
+(7) multiplication
+   B O C L F                                    2 x 3 = 6                                  ok
+   D O B L H                                    4 x 2 = 8                                  ok
+   E O B L AN                                   5 x 2 = 10                                 ok
+   D O AN L DN                                  4 x 10 = 40                                ok
+
+(8) division
+   F P C L B                                    6 / 3 = 2                                  ok
+   H P B L D                                    8 / 2 = 4                                  ok
+   J P B L E                                    10 / 2 = 5                                 ok
+   J P E L B                                    10 / 5 = 2                                 ok
+
+(9) reciprocal
+   A P J L Q J                                  1 / 10 = 1/10                              ok
+   A P ANN L Q ANN                              1 / 100 = 1/100                            ok
+   Q J, P J L Q ANN                             1/10, / 10 = 1/100                         ok
+
+(10) decimal fractions
+   Q J L R A                                    1/10 = 0.1                                 ok
+   Q J O B L R B                                1/10 x 2 = 0.2                             ok
+   A R E M A L R E L E O Q J                    1.5 - 1 = 0.5 = 5 x 1/10                   ok
+   Q ANN L R NA                                 1/100 = 0.01                               ok
+   Q ANN O B L R NB                             1/100 x 2 = 0.02                           ok
+
+(11) inequality
+   H L H                                        8 = 8                                      ok
+   G S C                                        7 ≠ 3                                      ok
+   C S G                                        3 ≠ 7                                      ok
+   D K A L C K B                                4 + 1 = 3 + 2                              ok
+   D K C S E K A                                4 + 3 ≠ 5 + 1                              ok
+   E K A S D K C                                5 + 1 ≠ 4 + 3                              ok
+
+(12) greater than, less than
+   D T A                                        4 > 1                                      ok
+   D T B                                        4 > 2                                      ok
+   D T C                                        4 > 3                                      ok
+   D L D                                        4 = 4                                      ok
+   D U E                                        4 < 5                                      ok
+   D U F                                        4 < 6                                      ok
+   D U G                                        4 < 7                                      ok
+   J T I                                        10 > 9                                     ok
+   J U AA                                       10 < 11                                    ok
+
+(13) approximately equal
+   FIRII V GN                                   69.99 ≈ 70                                 ok
+   ANNN K C V ANNN                              1000 + 3 ≈ 1000                            ok
+   AN P C V CRC                                 10 / 3 ≈ 3.3                               ok
+
+(14) parentheses, distributivity
+   W E K A X L E K A                            (5 + 1) = 5 + 1                            ok
+   B W E K A X L W B O E X K W B O A X L B O F  2 (5 + 1) = (2 x 5) + (2 x 1) = 2 x 6      ok
+
+(15) powers
+   C Y B L I                                    3 ^ 2 = 9                                  ok
+   E Y B L BE                                   5 ^ 2 = 25                                 ok
+   B Y E L CB                                   2 ^ 5 = 32                                 ok
+   W D K A X Y B L BE                           (4 + 1) ^ 2 = 25                           ok
+
+(16) roots, both signs
+   BE Z B L E                                   25 root 2 = 5                              ok
+   FD Z B L H                                   64 root 2 = 8                              ok
+   BG Z C L C                                   27 root 3 = 3                              ok
+   ABE Z C L E                                  125 root 3 = 5                             ok
+   W AI K F X Z B L E                           (19 + 6) root 2 = 5                        ok
+   BE Z B L M E                                 25 root 2 = -5                             ok
+   M ABE Z C L M E                              -125 root 3 = -5                           ok
+   BE Z B L KM E                                25 root 2 = ±5                             ok
+
+(17) factorial
+   D * L D O C O B O A L BD                     4! = 4 x 3 x 2 x 1 = 24                    ok
+   E * L E O D O C O B O A L ABN                5! = 5 x 4 x 3 x 2 x 1 = 120               ok
+   H * L DNCBN                                  8! = 40320                                 ok
+
+(18) Leibniz's series and the value of pi
+   & P D L A M Q C K Q E M Q G K Q I M          π / 4 = 1 - 1/3 + 1/5 - 1/7 + 1/9 - ...
+      the statement ends with an operator: the series CONTINUES (the five terms sent sum to 0.83492)
+      1 - 1/3 + 1/5 - 1/7 + ... over 2,000,000 terms = 0.7853980; pi/4 = 0.7853982   ok
+   & V CRADAEI                                  π ≈ 3.14159                                ok
+
+(19) the series for e
+   $ L A K Q W A * X K Q W B * X K Q W C * X K Q W D * X K
+      e = 1 + 1/(1!) + 1/(2!) + 1/(3!) + 1/(4!) + ...
+      1 + 1/1! + 1/2! + 1/3! + 1/4! + ... = 2.7182818; e = 2.7182818   ok
+   $ V BRGAHBH                                  e ≈ 2.71828                                ok
+
+(20) a second pair of brackets, ¢ ... #
+   ¢ E K A # L W E K A X                        [5 + 1] = (5 + 1)                          ok
+   B ¢ E K A # L B W E K A X                    2 [5 + 1] = 2 (5 + 1)                      ok
+   B ¢ E K W D K C X # L B W E K G X            2 [5 + (4 + 3)] = 2 (5 + 7)                ok
+   ¢ B # ¢ D # L W B X W D X L B O D            [2] [4] = (2) (4) = 2 x 4                  ok
+
+(21) Euler's identity
+   $ Y ¢ & O W M A X Z B # K A L N              e ^ [π x (-1) root 2] + 1 = 0              ok
+      e^[pi x (-1 root 2)] + 1 evaluates to 1.2246467991473532e-16j: zero to machine precision
+
+(22) word 001, the unknown: each question "X = [001]" is followed by its answer
+   B K C L ¢ @NNA #                             2 + 3 = [?]
+   B K C L E                                    2 + 3 = 5                                  ok   -> here [001] stands for 5
+   C O D L ¢ @NNA #                             3 x 4 = [?]
+   C O D L AB                                   3 x 4 = 12                                 ok   -> here [001] stands for 12
+   D Y B L ¢ @NNA #                             4 ^ 2 = [?]
+   D Y B L AF                                   4 ^ 2 = 16                                 ok   -> here [001] stands for 16
+
+(23) words 002 and 003: each statement is followed by a verdict
+   B K C L E                  2 + 3 = 5                    computed: True    message says: [TRUE]
+   B K D L E                  2 + 4 = 5                    computed: False   message says: [FALSE]
+   E Y B L BE                 5 ^ 2 = 25                   computed: True    message says: [TRUE]
+   F Y B L C E                6 ^ 2 = 3 5                  computed: False   message says: [FALSE]
+   I T E                      9 > 5                        computed: True    message says: [TRUE]
+   H U C                      8 < 3                        computed: False   message says: [FALSE]
+   & V BRGAHBH                π ≈ 2.71828                  computed: False   message says: [FALSE]
+   002 always follows a true statement and 003 a false one: ok
+
+(24) word 004
+   numbers called [004]: [2, 3, 5, 7, 11, 13, 17, 101] -> all prime: ok
+   (the first seven primes, then 101)
+
+(25)-(26) words 005 to 008: the formulas hold numerically (checked with radius 3)
+   ¢ @NNE # L B O & ¢ @A #                      [circumference of the circle] = 2 x π [a]  ok
+   ¢ @NNF # L & ¢ @A # Y B                      [area of the circle] = π [a] ^ 2           ok
+   ¢ @A # L ¢ @NNG #                            [a] = [radius]                             ok
+   ¢ @NNE # L B & ¢ @NNG #                      [circumference of the circle] = 2 π [radius] ok
+   ¢ @NNF # L & ¢ @NNG # Y B                    [area of the circle] = π [radius] ^ 2      ok
+   ¢ @NNH # L D O Q C O & ¢ @NNG # Y C          [volume of the sphere] = 4 x 1/3 x π [radius] ^ 3 ok
+
+(27) word 009
+   Q B K Q D K Q H K Q AF K Q CB V A            1/2 + 1/4 + 1/8 + 1/16 + 1/32 ≈ 1          ok   (the five terms sum to 31/32)
+   Q B K Q D K Q H K Q AF K Q CB K ¢ @NNI # L A 1/2 + 1/4 + 1/8 + 1/16 + 1/32 + [etc.] = 1 ok   -> [009] must equal 1/32
+      and 1/64 + 1/128 + ... = 1/32 exactly: [009] is "the rest of the series"   ok
+
+(28) @A, @B, @C: variables
+   C K ¢ @A # L G                               3 + [a] = 7                                ok   with the announced value [a] = 4
+   I K ¢ @A # L AB                              9 + [a] = 12                               ok   with the announced value [a] = 3
+   FD Z ¢ @A # L H                              64 root [a] = 8                            ok   with the announced value [a] = 2
+   ¢ @A # L A, R GG, M R GG, J P C, &, K, M, ¢ @NNI #
+      [a] = 1, 0.77, -0.77, 10 / 3, π, +, -, [etc.]
+   ¢ @B # L A, R GG, M R GG, J P C, &, K, M, ¢ @NNI #
+      [b] = 1, 0.77, -0.77, 10 / 3, π, +, -, [etc.]
+   ¢ @C # L A, R GG, M R GG, J P C, &, K, M, ¢ @NNI #
+      [c] = 1, 0.77, -0.77, 10 / 3, π, +, -, [etc.]
+      -> a variable may be 1, .77, -.77, 10/3, pi, positive, negative, and so on
+
+(29) the same formulas with another variable, then the rectangle (checked with c = 3, d = 5)
+   ¢ @NNE # L B & ¢ @B #                        [circumference of the circle] = 2 π [b]    ok
+   ¢ @NNF # L & ¢ @B # Y B                      [area of the circle] = π [b] ^ 2           ok
+   ¢ @NAN # L B ¢ @C # K B ¢ @D #               [perimeter of the rectangle] = 2 [c] + 2 [d] ok
+   ¢ @NAA # L ¢ @C # O ¢ @D #                   [area of the rectangle] = [c] x [d]        ok
+
+(30) definitions in words: genus, species
+   ¢ @NNE # L ¢ @NAB #, ¢ @NAC #                [circumference of the circle] = [perimeter], [circle]
+   ¢ @NNF # L ¢ @NAD #, ¢ @NAC #                [area of the circle] = [area], [circle]
+   ¢ @NAN # L ¢ @NAB #, ¢ @NAE #                [perimeter of the rectangle] = [perimeter], [rectangle]
+   ¢ @NAA # L ¢ @NAD #, ¢ @NAE #                [area of the rectangle] = [area], [rectangle]
+      the 2 x 2 grid {perimeter, area} x {circle, rectangle} agrees with (25) and (29): ok
+
+====================================================================================================
+RESULT: 119 of 119 checks passed; failures: none
+====================================================================================================
+
+SWAP TEST: exchange the meaning of two symbols and recount (transmissions 3 to 17)
+   the key                                       75 / 75 statements true
+   K <-> M  (+ and - exchanged)                  46 / 75 statements true
+   K <-> O  (+ and x exchanged)                  40 / 75 statements true
+   O <-> P  (x and / exchanged)                  58 / 75 statements true
+   T <-> U  (> and < exchanged)                  67 / 75 statements true
+   L <-> S  (= and ≠ exchanged)                  11 / 75 statements true
+   Y <-> Z  (^ and root exchanged)               63 / 75 statements true
+   L <-> V  (= and ≈ exchanged)                  71 / 75 statements true
+
+====================================================================================================
+COMPARISON WITH THE AUTHOR'S SOLUTION (journal p. 109)
+====================================================================================================
+The key above was recovered from the cipher text before p. 109 was consulted.
+   symbol   this key          p. 109
+   A        1                 1                 same
+   B        2                 2                 same
+   C        3                 3                 same
+   D        4                 4                 same
+   E        5                 5                 same
+   F        6                 6                 same
+   G        7                 7                 same
+   H        8                 8                 same
+   I        9                 9                 same
+   J        10                10                same
+   K        +                 +                 same
+   L        =                 =                 same
+   M        −                 −                 same
+   N        ø                 ø                 same
+   O        ×                 ×                 same
+   P        ÷                 ÷                 same
+   Q        reciprocal        reciprocal        same
+   R        decimal point     decimal point     same
+   S        ≠                 ≠                 same
+   T        >                 >                 same
+   U        <                 <                 same
+   V        ≈                 ≈                 same
+   W        (                 (                 same
+   X        )                 )                 same
+   Y        power             power             same
+   Z        root              root              same
+   *        factorial         factorial         same
+   &        π                 π                 same
+   $        e                 e                 same
+   ¢        [                 [                 same
+   #        ]                 ]                 same
+   @        code              code              same
+   symbols in agreement: 32 of 32
+
+   word     this key                      p. 109
+   001      ?                             question
+   002      TRUE                          true
+   003      FALSE                         false
+   004      prime number                  prime
+   005      circumference of the circle   circum. of circle
+   006      area of the circle            area of circle
+   007      radius                        radius
+   008      volume of the sphere          volume or sphere
+   009      etc.                          . . . (ellipsis)
+   010      perimeter of the rectangle    perimeter of rect.
+   011      area of the rectangle         area of rectangle
+   012      perimeter                     perimeter
+   013      circle                        circle
+   014      area                          area
+   015      rectangle                     rectangle
+   (p. 109 prints "volume or sphere" for 008, and adds: code values 1, 2, 3 ... 99 are
+   unknowns or variables, which is how @A, @B, @C behave in transmission 28)
+
+====================================================================================================
+FOOTNOTE 5 OF THE ARTICLE: two questions "for transmission to them"
+====================================================================================================
+A. The author's formulations
+
+Fermat's Last Theorem, as printed on p. 109:
+   ¢ @A # Y ¢ @D # K ¢ @B # Y ¢ @D # L ¢ @C # Y ¢ @D #. ¢ @D # L B; ¢ @NNB #. ¢ @D # L C, D, E, ¢ @NNI #; ¢ @NNB NNA #.
+      [a] ^ [d] + [b] ^ [d] = [c] ^ [d] ; [d] = 2 ; [TRUE] ; [d] = 3, 4, 5, [etc.] ; [TRUE ?]
+Goldbach's conjecture, as printed on p. 109:
+   B ¢ @A #. B ¢ @A # L ¢ @B #; ¢ @B # T B. ¢ @B # L ¢ @C # K ¢ @D #; ¢ @C # L ¢ @NND #, ¢ @D # L ¢ @NND #. ¢ @NNB NNA #.
+      2 [a] ; 2 [a] = [b] ; [b] > 2 ; [b] = [c] + [d] ; [c] = [prime number], [d] = [prime number] ; [TRUE ?]
+   check: with [d] = 2 the equation holds at (3, 4, 5), as the verdict [TRUE] says: yes;
+          for [d] = 3..6 it has 0 solutions with a <= b <= 24, c <= 39 (the open question)
+   check: for [a] = 2..2000 the three equations hold with primes [c], [d]; exceptions: none
+
+B. Ours, written before p. 109 was consulted. They use only idioms taught by the message:
+a variable's range as a list ending in "etc." (transmission 28), "X = [004]" for
+"X is prime" (24), and a final [001] asking for the answer (22-23).
+
+Fermat's Last Theorem, as a question:
+   ¢ @A # L A, B, C, ¢ @NNI #. ¢ @B # L A, B, C, ¢ @NNI #. ¢ @C # L A, B, C, ¢ @NNI #. ¢ @D # L C, D, E, ¢ @NNI #.
+   ¢ @A # Y ¢ @D # K ¢ @B # Y ¢ @D # S ¢ @C # Y ¢ @D #; ¢ @NNA #.
+      [a] = 1, 2, 3, [etc.]
+      [b] = 1, 2, 3, [etc.]
+      [c] = 1, 2, 3, [etc.]
+      [d] = 3, 4, 5, [etc.]
+      [a] ^ [d] + [b] ^ [d] ≠ [c] ^ [d] ; [?]
+   finite sanity check, not a proof: the coded statement, evaluated by this program, is true in
+   46800 of 46800 cases (a <= b <= 24, c <= 39, d = 3..6) and false for d = 2 at (3, 4, 5): ok
+
+Goldbach's conjecture, as a question:
+   ¢ @A # L B, C, D, ¢ @NNI #.
+   B O ¢ @A # L ¢ @B # K ¢ @C #; ¢ @B # L ¢ @NND #; ¢ @C # L ¢ @NND #; ¢ @NNA #.
+      [a] = 2, 3, 4, [etc.]
+      2 x [a] = [b] + [c] ; [b] = [prime number] ; [c] = [prime number] ; [?]
+   finite sanity check: for a = 2..2000 the coded equation has a solution in primes b, c;
+   exceptions: none
+
+etdecode 1.0.0 -- Etienne Lacoche <etienne.lacoche@pm.me>

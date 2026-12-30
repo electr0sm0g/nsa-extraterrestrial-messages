@@ -1,0 +1,23 @@
+# Author and contact: Etienne Lacoche <etienne.lacoche@pm.me>
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "The NSA \"extraterrestrial\" practice messages, deciphered and machine-checked"
+abstract: >-
+  Machine-checked decipherment of the practice messages published in the
+  NSA Technical Journal by L. D. Callimahos (1966) and H. H. Campaigne
+  (1966, 1969): Oliver's 1271-bit pictogram, Callimahos's 30 transmissions
+  and Campaigne's 31 message series, with exhaustive searches for the
+  uniqueness of the keys and a list of errors in the source documents.
+authors:
+  - family-names: "Lacoche"
+    given-names: "Etienne"
+    email: "etienne.lacoche@pm.me"
+version: "1.0.0"
+date-released: "2026-12-30"
+license: MIT
+keywords:
+  - cryptanalysis
+  - SETI
+  - NSA Technical Journal
+  - Lincos

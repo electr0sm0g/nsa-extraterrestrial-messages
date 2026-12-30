@@ -1,0 +1,41 @@
+BLIND SEARCH FOR THE CALLIMAHOS KEY
+menu: 34 roles per unknown symbol, plus the digit 0; bases 2 to 16
+
+given by counting in (2): A=1, B=2, C=3, D=4, E=5, F=6, G=7, H=8, I=9, J=10
+unknowns, in order of first appearance: K L M N base O P Q R S T U V W X Y Z * & $ ¢ #
+constraints: 90 word-free statements that must be true, 7 statements labelled NNB or NNC
+
+symbol    tried  checked  survivors   values still possible for this symbol
+TRUE          2        0          2   NNB, NNC
+K            70        0         70   0, abs, add, approx, close, div, e, eq, fact, ge, gt, i, le, lt, max, min, mod, mul, ne, neg, open, phi, pi, point, pow, rdiv, recip, root, rpow, rroot, rsub, sqrt, sqrt2, square, sub
+L          2448       18          3   approx, eq, le
+M           105        4          5   0, neg, sub
+N           174        4          4   0
+base         60        7         16   10, 11, 12, 13, 14, 15, 16
+O           544        5        242   abs, add, div, max, min, mod, mul, ne, neg, point, rdiv, recip, root, rroot, rsub, sqrt, sub
+P          8228        4       1912   div, mod, neg, rdiv, recip, root, rroot, rsub
+Q         65008        3      11262   abs, add, e, phi, pi, recip, sqrt, sqrt2
+R        382908        5        494   abs, add, e, phi, pi, point, recip, sqrt, sqrt2
+S         16796        3        494   ne
+T         16796        5       1482   ge, gt, ne
+U         50388        5       2964   le, lt
+V        100776        4        456   approx, ne
+W         15504        0      15504   abs, add, approx, close, div, e, eq, fact, ge, gt, i, le, lt, max, min, mod, mul, ne, neg, open, phi, pi, point, pow, rdiv, recip, root, rpow, rroot, rsub, sqrt, sqrt2, square, sub
+X        527136        2       4896   add, close, e, fact, max, min, phi, pi, rsub, sqrt2, square, sub
+Y        166464        7       6456   pow, sqrt2
+Z        219504        8         48   root
+*          1632        3         48   fact
+&          1632        3         24   pi
+$           816        2         24   e
+¢           816        0        816   abs, add, approx, close, div, e, eq, fact, ge, gt, i, le, lt, max, min, mod, mul, ne, neg, open, phi, pi, point, pow, rdiv, recip, root, rpow, rroot, rsub, sqrt, sqrt2, square, sub
+#         27744        5         12   close
+
+Keys consistent with every statement and every verdict: 12
+They differ only in: P in {div, recip}; T in {ge, gt, ne}; U in {le, lt}
+Notational variants set aside: 6  (a prefix reciprocal sign after an operand: "x times 1/y" is "x / y")
+Keys with distinct meanings: 6
+Keys at least as strong as all the others: 1
+   base 10; the word meaning "true" is NNB
+   identical to callimahos.KEY, and so to the author's key (p. 109), on all 31 symbols: yes
+
+etdecode 1.0.0 -- Etienne Lacoche <etienne.lacoche@pm.me>

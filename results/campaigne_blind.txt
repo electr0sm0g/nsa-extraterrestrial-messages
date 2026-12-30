@@ -1,0 +1,60 @@
+BLIND SEARCH FOR THE CAMPAIGNE KEY
+
+PART 1. The twelve letters of series 3 to 17
+statements: 100 (series 3 to 17); unknown letters: L K M N O R J P U Q H S; roles tried for each: 41
+
+letter    tried  checked  survivors   roles still possible for this letter
+L            41        7          3   <=; =; >=
+K           123       20          7   max; min; x + y; x - y; y / x
+O           287       11         27   max; min; x * y; x - y; x / y
+M          1107       10        106   max; x * y; x + y; x - y; x ^ y; x mod y; y - x; y / x
+N          4346       10        436   0; 10; 12; 16; 8; 9
+R         17876       11         59   x * y; x + y; x ^ y; y ^ x
+Q          2419        6          1   not
+U            41        5          2   <; not equal
+J            82        8          1   8
+S            41        5          1   it is true that
+P            41        4          1   x / y
+H            41        3          5   =; p and q; p if and only if q; p implies q; q (ignores p)
+
+consistent keys: 5
+letters with a single possible role (11): J = 8, K = x + y, L = =, M = x - y, N = 0, O = x * y, P = x / y, Q = not, R = x ^ y, S = it is true that, U = <
+still open: H in {=; p and q; p if and only if q; p implies q; q (ignores p)}
+the forced roles are those of campaigne.BASELINE: yes
+
+PART 2. H, UV, TV and HV as each of the 16 binary truth functions
+(statements of series 3 to 28 and 30 that contain the symbol; true statements out of the total)
+
+   H   in 44 statements
+        42 / 44   TTTT  always true            (excluded by Part 1: series 16 needs H false for a true p and a false q)
+        42 / 44   TFTT  p implies q            <- campaigne.BASELINE
+        29 / 44   TTFT  q implies p            (excluded by Part 1: series 16 needs H false for a true p and a false q)
+        29 / 44   TFFT  p if and only if q  
+         7 / 44   TTTF  p or q                 (excluded by Part 1: series 16 needs H false for a true p and a false q)
+       best of the 4 admissible functions: p implies q; unique: yes; it is the meaning in BASELINE: yes
+
+   UV  in 15 statements
+        14 / 15   TTTF  p or q                 <- campaigne.BASELINE
+        13 / 15   TTTT  always true         
+        12 / 15   FTTF  exclusive or        
+        11 / 15   FTTT  not both            
+         9 / 15   TTFF  p (ignores q)       
+       best of the 16 admissible functions: p or q; unique: yes; it is the meaning in BASELINE: yes
+
+   TV  in 27 statements
+        27 / 27   TFFF  p and q                <- campaigne.BASELINE
+        23 / 27   FFFF  always false        
+        22 / 27   TFFT  p if and only if q  
+        19 / 27   TFTT  p implies q         
+        19 / 27   TFTF  q (ignores p)       
+       best of the 16 admissible functions: p and q; unique: yes; it is the meaning in BASELINE: yes
+
+   HV  in 3 statements
+         3 / 3    TFFT  p if and only if q     <- campaigne.BASELINE
+         2 / 3    TTTT  always true         
+         2 / 3    TTFT  q implies p         
+         1 / 3    TTTF  p or q              
+         1 / 3    TFTT  p implies q         
+       best of the 16 admissible functions: p if and only if q; unique: yes; it is the meaning in BASELINE: yes
+
+etdecode 1.0.0 -- Etienne Lacoche <etienne.lacoche@pm.me>

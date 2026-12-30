@@ -1,0 +1,470 @@
+==============================================================================================================
+KEY
+==============================================================================================================
+   A B C D E F G        the digits 1 to 7
+   N                    0
+   J                    8, a number outside the digit set
+   L x y                x = y (also: equivalent statements, equal sets)
+   K x y                x + y
+   M x y                x - y
+   O x y                x * y
+   P x y                x / y
+   R x y                x to the power y
+   U x y                x < y (strict)
+   Q p                  not p; on a set, its complement
+   S p                  it is true that p
+   H p q                p implies q
+   digits + T           a numeral in base 8
+   letters + V          a word: variable or name
+   UV p q               p or q; on sets, the INTERSECTION
+   TV p q               p and q; on sets, the UNION; on numbers, "x and y" named together
+   HV p q               p if and only if q
+   NKV x s              x is a member of s (also: s contains the number set x)
+   JNV x s              x is contained in s (subset; member when x is a single object)
+   JAV, JOV, JEV        the natural numbers (0 included), the rationals, the reals
+   JBV, JCV             names of sequences
+   NLV s                the limit of the sequence s
+   digits + STV         the set whose members are those digits
+   CHAV                 the periodic table
+   JRn V, JOn V, BLn V  period n, column n, element of atomic number n (n in octal)
+   KSPV                 unknown: occurs once
+
+==============================================================================================================
+VERIFICATION OF THE 31 SERIES
+cipher | division into words | plain | verdict (true for every tested value of the variables)
+==============================================================================================================
+
+-- Series 1 -- the alphabet: 21 symbols, in the order ABCDEFGHJKLMNOPQRSTUV
+
+-- Series 2 -- counting: n strokes, then the digit
+   AA,B         2 strokes -> B = 2   ok
+   AAA,C        3 strokes -> C = 3   ok
+   AAAA,D       4 strokes -> D = 4   ok
+   AAAAA,E      5 strokes -> E = 5   ok
+   AAAAAA,F     6 strokes -> F = 6   ok
+   AAAAAAA,G    7 strokes -> G = 7   ok
+
+-- Series 3 -- L = "is equal to"
+   LAA                                L A A                                        1 = 1   ok
+   LBB                                L B B                                        2 = 2   ok
+   LCC                                L C C                                        3 = 3   ok
+   LDD                                L D D                                        4 = 4   ok
+   LEE                                L E E                                        5 = 5   ok
+   LFF                                L F F                                        6 = 6   ok
+   LGG                                L G G                                        7 = 7   ok
+
+-- Series 4 -- K = addition
+   LBKAA                              L B K A A                                    2 = (1 + 1)   ok
+   LCKBA                              L C K B A                                    3 = (2 + 1)   ok
+   LCKAB                              L C K A B                                    3 = (1 + 2)   ok
+   LDKCA                              L D K C A                                    4 = (3 + 1)   ok
+   LDKBB                              L D K B B                                    4 = (2 + 2)   ok
+   LDKAC                              L D K A C                                    4 = (1 + 3)   ok
+   LEKDA                              L E K D A                                    5 = (4 + 1)   ok
+   LEKCB                              L E K C B                                    5 = (3 + 2)   ok
+   LEKBC                              L E K B C                                    5 = (2 + 3)   ok
+   LEKAD                              L E K A D                                    5 = (1 + 4)   ok
+   LFKEA                              L F K E A                                    6 = (5 + 1)   ok
+   LFKDB                              L F K D B                                    6 = (4 + 2)   ok
+   LFKCC                              L F K C C                                    6 = (3 + 3)   ok
+   LFKBD                              L F K B D                                    6 = (2 + 4)   ok
+   LFKAE                              L F K A E                                    6 = (1 + 5)   ok
+
+-- Series 5 -- associativity of +
+   LFKAKBC                            L F K A K B C                                6 = (1 + (2 + 3))   ok
+   LFKCKBA                            L F K C K B A                                6 = (3 + (2 + 1))   ok
+   LGKAKBD                            L G K A K B D                                7 = (1 + (2 + 4))   ok
+   LGKCKAC                            L G K C K A C                                7 = (3 + (1 + 3))   ok
+   LKAKBCKKABC                        L K A K B C K K A B C                        (1 + (2 + 3)) = ((1 + 2) + 3)   ok
+
+-- Series 6 -- M = subtraction
+   LAMBA                              L A M B A                                    1 = (2 − 1)   ok
+   LBMCA                              L B M C A                                    2 = (3 − 1)   ok
+   LAMCB                              L A M C B                                    1 = (3 − 2)   ok
+   LCMDA                              L C M D A                                    3 = (4 − 1)   ok
+   LBMDB                              L B M D B                                    2 = (4 − 2)   ok
+   LAMDC                              L A M D C                                    1 = (4 − 3)   ok
+   LDMEA                              L D M E A                                    4 = (5 − 1)   ok
+   LCMEB                              L C M E B                                    3 = (5 − 2)   ok
+   LBMEC                              L B M E C                                    2 = (5 − 3)   ok
+   LAMED                              L A M E D                                    1 = (5 − 4)   ok
+
+-- Series 7 -- N = zero
+   LNMAA                              L N M A A                                    0 = (1 − 1)   ok
+   LNMBB                              L N M B B                                    0 = (2 − 2)   ok
+   LNMCC                              L N M C C                                    0 = (3 − 3)   ok
+   LNMDD                              L N M D D                                    0 = (4 − 4)   ok
+   LNMEE                              L N M E E                                    0 = (5 − 5)   ok
+   LNMFF                              L N M F F                                    0 = (6 − 6)   ok
+   LNMGG                              L N M G G                                    0 = (7 − 7)   ok
+
+-- Series 8 -- O = multiplication
+   LAOAA                              L A O A A                                    1 = (1 × 1)   ok
+   LNONA                              L N O N A                                    0 = (0 × 1)   ok
+   LBOAB                              L B O A B                                    2 = (1 × 2)   ok
+   LBOBA                              L B O B A                                    2 = (2 × 1)   ok
+   LNONB                              L N O N B                                    0 = (0 × 2)   ok
+   LNOBN                              L N O B N                                    0 = (2 × 0)   ok
+   LDOBB                              L D O B B                                    4 = (2 × 2)   ok
+   LDOAD                              L D O A D                                    4 = (1 × 4)   ok
+   LFOAF                              L F O A F                                    6 = (1 × 6)   ok
+   LFOBC                              L F O B C                                    6 = (2 × 3)   ok
+
+-- Series 9 -- associativity of ×
+   LFOAOBC                            L F O A O B C                                6 = (1 × (2 × 3))   ok
+   LFOCOBA                            L F O C O B A                                6 = (3 × (2 × 1))   ok
+   LFOBOCA                            L F O B O C A                                6 = (2 × (3 × 1))   ok
+   LODOEFOODEF                        L O D O E F O O D E F                        (4 × (5 × 6)) = ((4 × 5) × 6)   ok
+
+-- Series 10 -- R = power
+   LDRBB                              L D R B B                                    4 = (2^2)   ok
+   LBRBA                              L B R B A                                    2 = (2^1)   ok
+   LARBN                              L A R B N                                    1 = (2^0)   ok
+   LCRCA                              L C R C A                                    3 = (3^1)   ok
+   LARCN                              L A R C N                                    1 = (3^0)   ok
+
+-- Series 11 -- checks
+   LRBCKDD                            L R B C K D D                                (2^3) = (4 + 4)   ok
+   LRBCKAG                            L R B C K A G                                (2^3) = (1 + 7)   ok
+   LRBCOBD                            L R B C O B D                                (2^3) = (2 × 4)   ok
+   LRBBD                              L R B B D                                    (2^2) = 4   ok
+
+-- Series 12 -- checks
+   LRCBKDE                            L R C B K D E                                (3^2) = (4 + 5)   ok
+   LRCBOCC                            L R C B O C C                                (3^2) = (3 × 3)   ok
+
+-- Series 13 -- J = 8, a number outside the digit set
+   LJRBC                              L J R B C                                    8 = (2^3)   ok
+   LJKAG                              L J K A G                                    8 = (1 + 7)   ok
+   LKJAOCC                            L K J A O C C                                (8 + 1) = (3 × 3)   ok
+   LKJARCB                            L K J A R C B                                (8 + 1) = (3^2)   ok
+
+-- Series 14 -- P = division
+   LBPJD                              L B P J D                                    2 = (8 ÷ 4)   ok
+   LDPJB                              L D P J B                                    4 = (8 ÷ 2)   ok
+   LAPCC                              L A P C C                                    1 = (3 ÷ 3)   ok
+   LCPFB                              L C P F B                                    3 = (6 ÷ 2)   ok
+
+-- Series 15 -- U = "is less than"
+   UAB                                U A B                                        1 < 2   ok
+   UBC                                U B C                                        2 < 3   ok
+   UCD                                U C D                                        3 < 4   ok
+   UEJ                                U E J                                        5 < 8   ok
+   UFJ                                U F J                                        6 < 8   ok
+   UGJ                                U G J                                        7 < 8   ok
+   URBCRCB                            U R B C R C B                                (2^3) < (3^2)   ok
+
+-- Series 16 -- Q = "it is false that"
+   QLNA                               Q L N A                                      not(0 = 1)   ok
+   QLAC                               Q L A C                                      not(1 = 3)   ok
+   QLAKAA                             Q L A K A A                                  not(1 = (1 + 1))   ok
+   QLNOAA                             Q L N O A A                                  not(0 = (1 × 1))   ok
+   QLRBBB                             Q L R B B B                                  not((2^2) = 2)   ok
+   QUBB                               Q U B B                                      not(2 < 2)   ok
+   QHLAALAB                           Q H L A A L A B                              not((1 = 1) ⇒ (1 = 2))   ok
+   QQLCC                              Q Q L C C                                    not(not(3 = 3))   ok
+   QUJG                               Q U J G                                      not(8 < 7)   ok
+
+-- Series 17 -- S = "it is true that"; H = implication
+   SLAA                               S L A A                                      TRUE: 1 = 1   ok
+   SUAB                               S U A B                                      TRUE: 1 < 2   ok
+   SLBKAA                             S L B K A A                                  TRUE: 2 = (1 + 1)   ok
+   SLAOAA                             S L A O A A                                  TRUE: 1 = (1 × 1)   ok
+   SLNMAA                             S L N M A A                                  TRUE: 0 = (1 − 1)   ok
+   SHLFOAFLAPFF                       S H L F O A F L A P F F                      TRUE: (6 = (1 × 6)) ⇒ (1 = (6 ÷ 6))   ok
+   SHLAALBB                           S H L A A L B B                              TRUE: (1 = 1) ⇒ (2 = 2)   ok
+
+-- Series 18 -- T = end of a numeral in base 8
+   LATA                               L AT A                                       1 = 1   ok
+   LBTKATA                            L BT K AT A                                  2 = (1 + 1)   ok
+   LETKBTCT                           L ET K BT CT                                 5 = (2 + 3)   ok
+   LFTOCTBT                           L FT O CT BT                                 6 = (3 × 2)   ok
+   LGTG                               L GT G                                       7 = 7   ok
+   LANTJ                              L ANT J                                      8 = 8   ok
+
+-- Series 19 -- octal positional notation
+   LABCTKOARJBKOBRJAC                 L ABCT K O A R J B K O B R J A C             83 = ((1 × (8^2)) + ((2 × (8^1)) + 3))   ok
+   LCBATKOCRJBKOBRJAOARJN             L CBAT K O C R J B K O B R J A O A R J N     209 = ((3 × (8^2)) + ((2 × (8^1)) + (1 × (8^0))))   ok
+   LDEFGTKKODRJCOERJBKOFRJAOGRJN      L DEFGT K K O D R J C O E R J B K O F R J A O G R J N 2423 = (((4 × (8^3)) + (5 × (8^2))) + ((6 × (8^1)) + (7 × (8^0))))   ok
+
+-- Series 20 -- V = end of a word; variables; algebra
+   HLJKAAVLGAV                        H L J K A AV L G AV                          (8 = (1 + a)) ⇒ (7 = a)   ok
+   HLAATRCAVLBAV                      H L AAT R C AV L B AV                        (9 = (3^a)) ⇒ (2 = a)   ok
+   HLCAVLAATRAVB                      H L C AV L AAT R AV B                        (3 = a) ⇒ (9 = (a^2))   ok
+   HLEAVLFKAAV                        H L E AV L F K A AV                          (5 = a) ⇒ (6 = (1 + a))   ok
+   HLCKAGOVLBGOV                      H L C K A GOV L B GOV                        (3 = (1 + go)) ⇒ (2 = go)   ok
+   HLFOBSOVLCSOV                      H L F O B SOV L C SOV                        (6 = (2 × so)) ⇒ (3 = so)   ok
+   HLCDOVLAATRDOVB                    H L C DOV L AAT R DOV B                      (3 = do) ⇒ (9 = (do^2))   ok
+   SLKAVPVKPVAV                       S L K AV PV K PV AV                          TRUE: (a + p) = (p + a)   ok
+   SLOAVPVOPVAV                       S L O AV PV O PV AV                          TRUE: (a × p) = (p × a)   ok
+   SLKAVKPVTVKKAVPVTV                 S L K AV K PV TV K K AV PV TV                TRUE: (a + (p + t)) = ((a + p) + t)   ok
+   SLOAVOPVSVOOAVPVSV                 S L O AV O PV SV O O AV PV SV                TRUE: (a × (p × s)) = ((a × p) × s)   ok
+   HQLAVBVQLMAVBVMBVAV                H Q L AV BV Q L M AV BV M BV AV              not(a = b) ⇒ not((a − b) = (b − a))   ok
+   HQLAVBVQLRAVBVRBVAV                H Q L AV BV Q L R AV BV R BV AV              not(a = b) ⇒ not((a^b) = (b^a))   FALSE
+                                        counterexample: a=2, b=4   (true in 161 of 163 cases)
+
+-- Series 21 -- UV = "or"
+   HLNKBMRDDDVBODDDVCUVLADDDVLBDDDV   H L N K B M R DDDV B O DDDV C UV L A DDDV L B DDDV (0 = (2 + ((ddd^2) − (ddd × 3)))) ⇒ ((1 = ddd) or (2 = ddd))   ok
+   HUVLADVLMNADVLARDVB                H UV L A DV L M N A DV L A R DV B            ((1 = d) or ((0 − 1) = d)) ⇒ (1 = (d^2))   ok
+   HUVLABVLNBVLNMBVRBVB               H UV L A BV L N BV L N M BV R BV B           ((1 = b) or (0 = b)) ⇒ (0 = (b − (b^2)))   ok
+   SUVLAVBVQLAVBV                     S UV L AV BV Q L AV BV                       TRUE: (a = b) or not(a = b)   ok
+   SUVUAVBVUBVAV                      S UV U AV BV U BV AV                         TRUE: (a < b) or (b < a)   FALSE
+                                        counterexample: a=-3, b=-3   (true in 210 of 225 cases)
+
+-- Series 22 -- TV = "and"
+   QTVUAVBVUBVAV                      Q TV U AV BV U BV AV                         not((a < b) and (b < a))   ok
+   QTVLAVBVQLAVBV                     Q TV L AV BV Q L AV BV                       not((a = b) and not(a = b))   ok
+   HTVLRAVBDUNAVLAVB                  H TV L R AV B D U N AV L AV B                (((a^2) = 4) and (0 < a)) ⇒ (a = 2)   ok
+   HQUAVBVUVUBVAVLBVAV                H Q U AV BV UV U BV AV L BV AV               not(a < b) ⇒ ((b < a) or (b = a))   ok
+   SHQTVGVHVUVQGVQHV                  S H Q TV GV HV UV Q GV Q HV                  TRUE: not(g and h) ⇒ (not(g) or not(h))   ok
+   SHQUVGVHVTVQGVQHV                  S H Q UV GV HV TV Q GV Q HV                  TRUE: not(g or h) ⇒ (not(g) and not(h))   ok
+   LUVAVUVBVCVUVUVAVBVCV              L UV AV UV BV CV UV UV AV BV CV              (a or (b or c)) ⇔ ((a or b) or c)   ok
+   LTVAVTVBVCVTVTVAVBVCV              L TV AV TV BV CV TV TV AV BV CV              (a and (b and c)) ⇔ ((a and b) and c)   ok
+   LTVAVUVBVCVUVTVAVBVTVAVCV          L TV AV UV BV CV UV TV AV BV TV AV CV        (a and (b or c)) ⇔ ((a and b) or (a and c))   ok
+   LUVAVTVBVCVTVUVAVBVUVAVCV          L UV AV TV BV CV TV UV AV BV UV AV CV        (a or (b and c)) ⇔ ((a or b) and (a or c))   ok
+
+-- Series 23 -- sets: JNV, UV, TV
+   JNVUVBAVCAVBAV                     JNV UV BAV CAV BAV                           (ba ∩ ca) ⊆ ba   ok
+   JNVBAVTVBAVCAV                     JNV BAV TV BAV CAV                           ba ⊆ (ba ∪ ca)   ok
+   JNVUVBAVCAVTVBAVCAV                JNV UV BAV CAV TV BAV CAV                    (ba ∩ ca) ⊆ (ba ∪ ca)   ok
+   HJNVBAVCAVLBAVUVBAVCAV             H JNV BAV CAV L BAV UV BAV CAV               (ba ⊆ ca) ⇒ (ba = (ba ∩ ca))   ok
+   HJNVBAVCAVLCAVTVBAVCAV             H JNV BAV CAV L CAV TV BAV CAV               (ba ⊆ ca) ⇒ (ca = (ba ∪ ca))   ok
+   HTVJNVBAVCAVJNVCAVBAVLBAVCAV       H TV JNV BAV CAV JNV CAV BAV L BAV CAV       ((ba ⊆ ca) and (ca ⊆ ba)) ⇒ (ba = ca)   ok
+   HJNVBAVCAVJNVQCAVQBAV              H JNV BAV CAV JNV Q CAV Q BAV                (ba ⊆ ca) ⇒ (∁ca ⊆ ∁ba)   ok
+   SHTVJNVBAVCAVJNVCAVDAVJNVBAVDAV    S H TV JNV BAV CAV JNV CAV DAV JNV BAV DAV   TRUE: ((ba ⊆ ca) and (ca ⊆ da)) ⇒ (ba ⊆ da)   ok
+
+-- Series 24 -- NKV = membership; JAV = the natural numbers
+   NKVAJAV                            NKV A JAV                                    1 ∈ ℕ   ok
+   NKVBJAV                            NKV B JAV                                    2 ∈ ℕ   ok
+   NKVCJAV                            NKV C JAV                                    3 ∈ ℕ   ok
+   NKVDJAV                            NKV D JAV                                    4 ∈ ℕ   ok
+   NKVEJAV                            NKV E JAV                                    5 ∈ ℕ   ok
+   NKVFJAV                            NKV F JAV                                    6 ∈ ℕ   ok
+   NKVGJAV                            NKV G JAV                                    7 ∈ ℕ   ok
+   NKVAATJAV                          NKV AAT JAV                                  9 ∈ ℕ   ok
+   NKVABTJAV                          NKV ABT JAV                                  10 ∈ ℕ   ok
+   HNKVAVJAVNKVKAVAJAV                H NKV AV JAV NKV K AV A JAV                  (a ∈ ℕ) ⇒ ((a + 1) ∈ ℕ)   ok
+
+-- Series 25 -- properties of ℕ
+   NKVTVABJAV                         NKV TV A B JAV                               (1 and 2) ∈ ℕ   ok
+   NKVTVTVABCJAV                      NKV TV TV A B C JAV                          (1 and 2 and 3) ∈ ℕ   ok
+   NKVTVADTAGTJAV                     NKV TV ADT AGT JAV                           (12 and 15) ∈ ℕ   ok
+   NKVTVTVGGTANNTANATJAV              NKV TV TV GGT ANNT ANAT JAV                  (63 and 64 and 65) ∈ ℕ   ok
+   HTVJNVAVNMVJNVBVNMVJNVTVAVBVNMV    H TV JNV AV NMV JNV BV NMV JNV TV AV BV NMV  ((a ∈ nm) and (b ∈ nm)) ⇒ ((a and b) ∈ nm)   ok
+   NKVNJAV                            NKV N JAV                                    0 ∈ ℕ   ok
+   NKVJJAV                            NKV J JAV                                    8 ∈ ℕ   ok
+   NKVRJBJAV                          NKV R J B JAV                                (8^2) ∈ ℕ   ok
+   NKVRJCJAV                          NKV R J C JAV                                (8^3) ∈ ℕ   ok
+   NKVRJDJAV                          NKV R J D JAV                                (8^4) ∈ ℕ   ok
+   NKVRJJJAV                          NKV R J J JAV                                (8^8) ∈ ℕ   ok
+   NKVRJANTJAV                        NKV R J ANT JAV                              (8^8) ∈ ℕ   ok
+   NKVRJANNTJAV                       NKV R J ANNT JAV                             (8^64) ∈ ℕ   ok
+   NKVRJANNNTJAV                      NKV R J ANNNT JAV                            (8^512) ∈ ℕ   ok
+   HNKVBVJAVNKVRJBVJAV                H NKV BV JAV NKV R J BV JAV                  (b ∈ ℕ) ⇒ ((8^b) ∈ ℕ)   ok
+   HNKVTVBVCVJAVNKVKBVCVJAV           H NKV TV BV CV JAV NKV K BV CV JAV           ((b and c) ∈ ℕ) ⇒ ((b + c) ∈ ℕ)   ok
+   HNKVTVBVCVJAVNKVOBVCVJAV           H NKV TV BV CV JAV NKV O BV CV JAV           ((b and c) ∈ ℕ) ⇒ ((b × c) ∈ ℕ)   ok
+   HNKVTVBVCVJAVNKVRBVCVJAV           H NKV TV BV CV JAV NKV R BV CV JAV           ((b and c) ∈ ℕ) ⇒ ((b^c) ∈ ℕ)   ok
+   QNKVPABJAV                         Q NKV P A B JAV                              not((1 ÷ 2) ∈ ℕ)   ok
+   QNKVMABJAV                         Q NKV M A B JAV                              not((1 − 2) ∈ ℕ)   ok
+   QNKVMNCJAV                         Q NKV M N C JAV                              not((0 − 3) ∈ ℕ)   ok
+   QNKVPGFJAV                         Q NKV P G F JAV                              not((7 ÷ 6) ∈ ℕ)   ok
+
+-- Series 26 -- JOV = the rationals
+   NKVJAVJOV                          NKV JAV JOV                                  ℕ ⊂ ℚ   ok
+   NKVMNAJOV                          NKV M N A JOV                                (0 − 1) ∈ ℚ   ok
+   HNKVMNBVJAVNKVBVJOV                H NKV M N BV JAV NKV BV JOV                  ((0 − b) ∈ ℕ) ⇒ (b ∈ ℚ)   ok
+   NKVPABJOV                          NKV P A B JOV                                (1 ÷ 2) ∈ ℚ   ok
+   HNKVTVAVBVJOVNKVMAVBVJOV           H NKV TV AV BV JOV NKV M AV BV JOV           ((a and b) ∈ ℚ) ⇒ ((a − b) ∈ ℚ)   ok
+   HTVNKVTVAVBVJOVQLNBVNKVPAVBVJOV    H TV NKV TV AV BV JOV Q L N BV NKV P AV BV JOV (((a and b) ∈ ℚ) and not(0 = b)) ⇒ ((a ÷ b) ∈ ℚ)   ok
+   QNKVPANJAV                         Q NKV P A N JAV                              not((1 ÷ 0) ∈ ℕ)   ok
+   QNKVPANJOV                         Q NKV P A N JOV                              not((1 ÷ 0) ∈ ℚ)   ok
+   SLOPAVBVPCVDVPOAVCVOBVDV           S L O P AV BV P CV DV P O AV CV O BV DV      TRUE: ((a ÷ b) × (c ÷ d)) = ((a × c) ÷ (b × d))   ok
+   SHUOAVDVOBVCVUPAVBVPACVDV,QLOBVDVN S H U O AV DV O BV CV U P AV BV P ACV DV , Q L O BV DV N TRUE: ((a × d) < (b × c)) ⇒ ((a ÷ b) < (ac ÷ d))   [given not((b × d) = 0)]   FALSE
+                                        counterexample: ac=-1, a=-1, b=-2, c=-2, d=-2   (true in 19051 of 25088 cases)
+   HNKVAVJAVUMNAAV                    H NKV AV JAV U M N A AV                      (a ∈ ℕ) ⇒ ((0 − 1) < a)   ok
+
+-- Series 27 -- HV = logical equivalence
+   HTVHAVBVHBVAVHVAVBV                H TV H AV BV H BV AV HV AV BV                ((a ⇒ b) and (b ⇒ a)) ⇒ (a ⇔ b)   ok
+   HHVAVBVTVHAVBVHBVAV                H HV AV BV TV H AV BV H BV AV                (a ⇔ b) ⇒ ((a ⇒ b) and (b ⇒ a))   ok
+   HVHVAVBVTVHAVBVHBVAV               HV HV AV BV TV H AV BV H BV AV               (a ⇔ b) ⇔ ((a ⇒ b) and (b ⇒ a))   ok
+
+-- Series 28 -- JEV = the reals (irrationals; no imaginary numbers)
+   HLRGVBCQNKVGVJOV                   H L R GV B C Q NKV GV JOV                    ((g^2) = 3) ⇒ not(g ∈ ℚ)   ok
+   HLRGVBBQNKVGVJOV                   H L R GV B B Q NKV GV JOV                    ((g^2) = 2) ⇒ not(g ∈ ℚ)   ok
+   HLRGVBEQNKVGVJOV                   H L R GV B E Q NKV GV JOV                    ((g^2) = 5) ⇒ not(g ∈ ℚ)   ok
+   HLRGVBENKVGVJEV                    H L R GV B E NKV GV JEV                      ((g^2) = 5) ⇒ (g ∈ ℝ)   ok
+   NKVJOVJEV                          NKV JOV JEV                                  ℚ ⊂ ℝ   ok
+   NKVJAVJEV                          NKV JAV JEV                                  ℕ ⊂ ℝ   ok
+   HLRGVBMNAQNKVGVJEV                 H L R GV B M N A Q NKV GV JEV                ((g^2) = (0 − 1)) ⇒ not(g ∈ ℝ)   ok
+
+-- Series 29 -- sequences given by their terms; NLV = "the limit of"
+   NKVMARBMNAJBV                1 − (2^(0 − 1)) = 1/2 is in sequence JB
+   NKVMARCMNAJBV                1 − (3^(0 − 1)) = 2/3 is in sequence JB
+   NKVMARDMNAJBV                1 − (4^(0 − 1)) = 3/4 is in sequence JB
+   NKVMARNVMNAJBV               1 − (n^(0 − 1)) is in sequence JB   <- general term
+   LNLVJBVA                     lim sequence JB = 1   [general term at n = 10^2, 10^4, 10^6: 0.990000, 0.999900, 0.999999]   ok
+                                  all sample terms are instances of the general term: yes
+   NKVPAAJCV                    1 ÷ 1 = 1 is in sequence JC
+   NKVPABJCV                    1 ÷ 2 = 1/2 is in sequence JC
+   NKVPACJCV                    1 ÷ 3 = 1/3 is in sequence JC
+   NKVPANVJCV                   1 ÷ n is in sequence JC   <- general term
+   LNLVJCVN                     lim sequence JC = 0   [general term at n = 10^2, 10^4, 10^6: 0.010000, 0.000100, 0.000001]   ok
+                                  all sample terms are instances of the general term: yes
+   NKVRMAPABBJBV                (1 − (1 ÷ 2))^2 = 1/4 is in sequence JB
+   NKVRMAPACCJBV                (1 − (1 ÷ 3))^3 = 8/27 is in sequence JB
+   NKVRMAPADDJBV                (1 − (1 ÷ 4))^4 = 81/256 is in sequence JB
+   NKVRMAPARJANNTRJANNTJBV      (1 − (1 ÷ (8^64)))^(8^64) is in sequence JB
+   NKVRMAPANVNVJBV              (1 − (1 ÷ n))^n is in sequence JB   <- general term
+   NKVNLVJBVJEV                 (lim sequence JB) ∈ ℝ   [n = 10^2, 10^4, 10^6: 0.366032, 0.367861, 0.367879 -> 1/e = 0.367879]   ok
+                                  all sample terms are instances of the general term: yes
+
+-- Series 30 -- STV = "the set of"
+   JNVAJAV                            JNV A JAV                                    1 ∈ ℕ   ok
+   JNVBJAV                            JNV B JAV                                    2 ∈ ℕ   ok
+   JNVCJAV                            JNV C JAV                                    3 ∈ ℕ   ok
+   JNVABCSTVJAV                       JNV ABC·STV JAV                              {1, 2, 3} ⊆ ℕ   ok
+   HJNVAVABCDSTVJNVAVJAV              H JNV AV ABCD·STV JNV AV JAV                 (a ∈ {1, 2, 3, 4}) ⇒ (a ∈ ℕ)   ok
+   LUVABCDESTVDEFGSTVDESTV            L UV ABCDE·STV DEFG·STV DE·STV               ({1, 2, 3, 4, 5} ∩ {4, 5, 6, 7}) = {4, 5}   ok
+   LTVABCDESTVDEFGSTVABCDEFGSTV       L TV ABCDE·STV DEFG·STV ABCDEFG·STV          ({1, 2, 3, 4, 5} ∪ {4, 5, 6, 7}) = {1, 2, 3, 4, 5, 6, 7}   ok
+
+-- Series 31 -- CHAV: the periodic table (98 elements, H to Cf)
+   JNVJRAVCHAV                                   JR1 ∈ CHA   ok
+   JNVJRBVCHAV                                   JR2 ∈ CHA   ok
+   JNVJRGVCHAV                                   JR7 ∈ CHA   ok
+   JNVJRAVJRBVJRCVJRDVJREVJRFVJRGVSTVCHAV        {JR1 ... JR7} ⊆ CHA   (7 words, numbered 1 to 7 without a gap)   ok
+   JNVJOAVCHAV                                   JO1 ∈ CHA   ok
+   JNVJOBVCHAV                                   JO2 ∈ CHA   ok
+   JNVJOBBVCHAV                                  JO18 ∈ CHA   ok
+   JNVJOAVJOBVJOCVJODVJ…BNVJOBAVJOBBVSTVCHAV     {JO1 ... JO18} ⊆ CHA   (18 words, numbered 1 to 18 without a gap)   ok
+   HTVUNAVUAVBBTJNVJOAVVCHAV                     (0 < a and a < 18) ⇒ JO[a] ∈ CHA   (a variable index inside a word: JO·AV·V)   ok
+                                                   note: strict bound: the rule covers JO1 to JO17; JO18 is asserted separately (JNVJOBBVCHAV)
+   JNVBLAVJRAV                                   BL1 ∈ JR1   [H, Z = 1, period 1]   ok
+   JNVBLBVJRAV                                   BL2 ∈ JR1   [He, Z = 2, period 1]   ok
+   JNVBLCVJRBV                                   BL3 ∈ JR2   [Li, Z = 3, period 2]   ok
+   JNVBLDVJRBV                                   BL4 ∈ JR2   [Be, Z = 4, period 2]   ok
+   JNVBLABVJRBV                                  BL10 ∈ JR2   [Ne, Z = 10, period 2]   ok
+   HVTVQUAVCQUABTAVJNVBLAVVJRBV                  (not(a < 3) and not(10 < a)) ⇔ BL[a] ∈ JR2   [period 2 really is Z = 3 to 10]   ok
+   HVTVQUAVACTQUBBTAVJNVBLAVVJRCV                (not(a < 11) and not(18 < a)) ⇔ BL[a] ∈ JR3   [period 3 really is Z = 11 to 18]   ok
+   HVTVQUAVBCTQUDDTAVJNVBLAVVJRDV                (not(a < 19) and not(36 < a)) ⇔ BL[a] ∈ JR4   [period 4 really is Z = 19 to 36]   ok
+   HVTVQAVDETQUFFTAVJNVBLAVVJREV                 (not(a < 37) and not(54 < a)) ⇔ BL[a] ∈ JR5   [period 5 really is Z = 37 to 54]   ok
+                                                   note: GARBLE: a U is missing (QAV... instead of QUAV...)
+   HVTVQUAVFGTQUABFTAVJNVBLAVVJRFV               (not(a < 55) and not(86 < a)) ⇔ BL[a] ∈ JR6   [period 6 really is Z = 55 to 86]   ok
+   HVTVQUAVABGTQUADBTAVJNVBLAVVJRGV              (not(a < 87) and not(98 < a)) ⇔ BL[a] ∈ JR7   [period 7 really is Z = 87 to 98]   ok
+   JNVBLAVBLCVBLACVBLBCVBLDEVBLFGVBLABGVSTVJOAV  {H, Li, Na, K, Rb, Cs, Fr} ⊆ JO1   [IA: H and the alkali metals]   ok
+   JNVBLBVBLDVBLADVBLBDVBLDFVBLGNVBLACNVSTVJOBV  {He, Be, Mg, Ca, Sr, Ba, Ra} ⊆ JO2   [IIA: He and the alkaline earths]   ok
+   JNVBLEVBLAEVBLCGVBLFAVBLABAVSTVJOCV           {B, Al, Ga, In, Tl} ⊆ JO3   [IIIA]   ok
+   JNVTVTVTVTVBLFVBLAFVBLDNVBLFBVBLABBVSTVJODV   {C, Si, Ge, Sn, Pb} ⊆ JO4   [IVA]   ok
+                                                   note: mixed syntax: both TV...TV and STV are used (redundant)
+   JNVBLGVBLAGVBLDAVBLFCVBLABCVSTVJOEV           {N, P, As, Sb, Bi} ⊆ JO5   [VA]   ok
+   JNVBLANNBLBNVBLDBVBLFDVBLABDVSTVJOFV          {O, S, Se, Te, Po} ⊆ JO6   [VIA]   ok
+                                                   note: GARBLE: BLANN has no final V (its last symbol was keyed instead of V); as it stands it is BL64 = Gd, already in JO9; read BLANV = BL8 = O
+   JNVBLAAVBLBAVBLDCVBLFEVBLABEVSTVJOGV          {F, Cl, Br, I, At} ⊆ JO7   [VIIA: halogens]   ok
+   JNVBLABVBLBBVBLDDVBLFFVBLABFVSTVJOANV         {Ne, Ar, Kr, Xe, Rn} ⊆ JO8   [noble gases Ne to Rn]   ok
+   JNVBLBEVBLDGVBLGAVBL…BLADAVBLADBVSTVJOAAV     {Sc, Y, La, Ce, Pr, Nd, Pm, Sm, Eu, Gd, Tb, Dy, Ho, Er, Tm, Yb, Lu, Ac, Th, Pa, U, Np, Pu, Am, Cm, Bk, Cf} ⊆ JO9   [IIIB with the lanthanides and actinides]   ok
+   JNVTVTVBLBFVBLENVBLAANVJOABV                  {Ti, Zr, Hf} ⊆ JO10   [IVB]   ok
+   JNVBLBGVBLEAVBLAAAVSTVJOACV                   {V, Nb, Ta} ⊆ JO11   [VB]   ok
+   JNVBLCNVBLEBVBLAABVSTVJOADV                   {Cr, Mo, W} ⊆ JO12   [VIB]   ok
+   JNVBLCAVBLECVBLAACVSTVJOAEV                   {Mn, Tc, Re} ⊆ JO13   [VIIB]   ok
+   JNVBLCBVBLEDVBLAADVSTVJOAFV                   {Fe, Ru, Os} ⊆ JO14   [VIII (Fe)]   ok
+   JNVBLCCVBLEEVBLAAEVSTVJOAGV                   {Co, Rh, Ir} ⊆ JO15   [VIII (Co)]   ok
+   JNVBLCDVBLEFVBLAAFVSTVJOBNV                   {Ni, Pd, Pt} ⊆ JO16   [VIII (Ni)]   ok
+   JNVBLCEVBLEGVBLAAGVSTVJOBAV                   {Cu, Ag, Au} ⊆ JO17   [IB]   ok
+   JNVBLCFVBLFNVBLABNVSTVJOBBV                   {Zn, Cd, Hg} ⊆ JO18   [IIB]   ok
+   JNVCHAVKSPV                                   CHA ∈ KSP   (KSP occurs nowhere else: its meaning cannot be determined)   ok
+
+   Elements placed in a column: 98 of 98; missing: none; placed twice: none
+
+   The table rebuilt from the message (rows = periods JR1 to JR7; columns in MESSAGE order):
+        JO1 JO2 JO3 JO4 JO5 JO6 JO7 JO8 JO9 JO10JO11JO12JO13JO14JO15JO16JO17JO18
+   JR1  H   He  ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   
+   JR2  Li  Be  B   C   N   O   F   Ne  ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   
+   JR3  Na  Mg  Al  Si  P   S   Cl  Ar  ·   ·   ·   ·   ·   ·   ·   ·   ·   ·   
+   JR4  K   Ca  Ga  Ge  As  Se  Br  Kr  Sc  Ti  V   Cr  Mn  Fe  Co  Ni  Cu  Zn  
+   JR5  Rb  Sr  In  Sn  Sb  Te  I   Xe  Y   Zr  Nb  Mo  Tc  Ru  Rh  Pd  Ag  Cd  
+   JR6  Cs  Ba  Tl  Pb  Bi  Po  At  Rn  La… Hf  Ta  W   Re  Os  Ir  Pt  Au  Hg  
+   JR7  Fr  Ra  ·   ·   ·   ·   ·   ·   Ac… ·   ·   ·   ·   ·   ·   ·   ·   ·   
+   (JO9, periods 6 and 7: La to Lu, Z = 57-71, and Ac to Cf, Z = 89-98, share one cell each)
+
+==============================================================================================================
+SYNTACTIC AMBIGUITY (series 3-28 and 30)
+==============================================================================================================
+   statements: 205; with more than one syntactic reading: 27; with more than one TRUE reading: 0
+   largest number of readings for one statement: 28
+
+==============================================================================================================
+ANOMALIES: statements that are false or garbled
+==============================================================================================================
+
+* Series 20: HQLAVBVQLRAVBVRBVAV
+    as written:      not(a = b) ⇒ not((a^b) = (b^a))
+    counterexample:  a=2, b=4   (true in 161 of 163 cases)
+    restricted to integers >= 1: still false, e.g. a=2, b=4
+    restricted to numbers > 0:   still false, e.g. a=2, b=4
+    no one-symbol correction makes it true for all values
+    one-symbol correction that makes it true for POSITIVE numbers only:
+       R -> K at position 10        HQLAVBVQLKAVBVRBVAV                not(a = b) ⇒ not((a + b) = (b^a))
+                                    still false in general, e.g. a=0, b=1
+
+* Series 21: SUVUAVBVUBVAV
+    as written:      TRUE: (a < b) or (b < a)
+    counterexample:  a=-3, b=-3   (true in 210 of 225 cases)
+    restricted to integers >= 1: still false, e.g. a=1, b=1
+    restricted to numbers > 0:   still false, e.g. a=1, b=1
+    no one-symbol correction makes it true for all values
+
+* Series 26: SHUOAVDVOBVCVUPAVBVPACVDV,QLOBVDVN
+    as written:      TRUE: ((a × d) < (b × c)) ⇒ ((a ÷ b) < (ac ÷ d))   [given not((b × d) = 0)]
+    counterexample:  ac=-1, a=-1, b=-2, c=-2, d=-2   (true in 19051 of 25088 cases)
+    restricted to integers >= 1: still false, e.g. ac=1, a=1, b=1, c=2, d=1
+    restricted to numbers > 0:   still false, e.g. ac=1, a=1, b=1, c=2, d=1
+    no one-symbol correction makes it true for all values
+    one-symbol correction that makes it true for POSITIVE numbers only:
+       delete A at position 21      SHUOAVDVOBVCVUPAVBVPCVDV           TRUE: ((a × d) < (b × c)) ⇒ ((a ÷ b) < (c ÷ d))   [given not((b × d) = 0)]
+                                    still false in general, e.g. a=-3, b=-3, c=-3, d=1
+
+* Series 31: HTVUNAVUAVBBTJNVJOAVVCHAV
+    strict bound: the rule covers JO1 to JO17; JO18 is asserted separately (JNVJOBBVCHAV)
+
+* Series 31: HVTVQAVDETQUFFTAVJNVBLAVVJREV
+    GARBLE: a U is missing (QAV... instead of QUAV...)
+
+* Series 31: JNVTVTVTVTVBLFVBLAFVBLDNVBLFBVBLABBVSTVJODV
+    mixed syntax: both TV...TV and STV are used (redundant)
+
+* Series 31: JNVBLANNBLBNVBLDBVBLFDVBLABDVSTVJOFV
+    GARBLE: BLANN has no final V (its last symbol was keyed instead of V); as it stands it is BL64 = Gd, already in JO9; read BLANV = BL8 = O
+
+==============================================================================================================
+POINTS THE 1969 KEY LEAVES OPEN, SETTLED BY COUNTING TRUE STATEMENTS
+==============================================================================================================
+
+(a) H p q: "p implies q", "p is a consequence of q", or "p is equivalent to q"?
+    p ⇒ q    125 / 128 true   false: 20:HQLAVBVQLRAVBVRBVAV, 21:SUVUAVBVUBVAV, 26:SHUOAVDVOBVCVUPAVBVPACVDV,QLOBVDVN
+    q ⇒ p    112 / 128 true   false: 16:QHLAALAB, 20:HLCAVLAATRAVB, 20:HLCDOVLAATRDOVB, 21:SUVUAVBVUBVAV, 23:SHTVJNVBAVCAVJNVCAVDAVJNVBAVDAV, 24:HNKVAVJAVNKVKAVAJAV …
+    p ⇔ q    112 / 128 true   false: 20:HLCAVLAATRAVB, 20:HLCDOVLAATRDOVB, 20:HQLAVBVQLRAVBVRBVAV, 21:SUVUAVBVUBVAV, 23:SHTVJNVBAVCAVJNVCAVDAVJNVBAVDAV, 24:HNKVAVJAVNKVKAVAJAV …
+
+(b) U x y: strict "x < y" or "x ≤ y"?
+    x < y    125 / 128 true   false: 20:HQLAVBVQLRAVBVRBVAV, 21:SUVUAVBVUBVAV, 26:SHUOAVDVOBVCVUPAVBVPACVDV,QLOBVDVN
+    x ≤ y    124 / 128 true   false: 16:QUBB, 20:HQLAVBVQLRAVBVRBVAV, 22:QTVUAVBVUBVAV, 26:SHUOAVDVOBVCVUPAVBVPACVDV,QLOBVDVN
+
+(c) JNV, UV and TV applied to SETS (series 23, 25, 30):
+    JNV = ⊆, UV = ∩, TV = ∪                          37 / 37   false: 
+    JNV = ⊇, UV = ∪, TV = ∩   <- the 1969 key, §23   31 / 37   false: 30:JNVAJAV, 30:JNVBJAV, 30:JNVCJAV, 30:JNVABCSTVJAV, 30:LUVABCDESTVDEF, 30:LTVABCDESTVDEF
+    JNV = ⊆, UV = ∪, TV = ∩                          30 / 37   false: 23:JNVUVBAVCAVBAV, 23:JNVBAVTVBAVCAV, 23:JNVUVBAVCAVTVB, 23:HJNVBAVCAVLBAV, 23:HJNVBAVCAVLCAV, 30:LUVABCDESTVDEF
+    JNV = ⊇, UV = ∩, TV = ∪                          28 / 37   false: 23:JNVUVBAVCAVBAV, 23:JNVBAVTVBAVCAV, 23:JNVUVBAVCAVTVB, 23:HJNVBAVCAVLBAV, 23:HJNVBAVCAVLCAV, 30:JNVAJAV
+
+(d) Is zero a member of JAV?
+    ℕ = {0, 1, 2, …}   49 / 50   false: 26:SHUOAVDVOBVCVUPAVBVPACVDV,QLOBVDVN
+    ℕ = {1, 2, 3, …}   48 / 50   false: 25:NKVNJAV, 26:SHUOAVDVOBVCVUPAVBVPACVDV,QLOBVDVN
+
+(e) The base of numerals ending in T (statements of series 18-20, 24, 25 that contain one):
+    base 8: 26/26   base 9: 20/26   base 10: 20/26   base 11: 20/26   base 12: 20/26   base 13: 20/26   base 14: 20/26   base 15: 20/26   base 16: 20/26
+    (bases below 8 are excluded outright: the digit G = 7 occurs in numerals)
+
+==============================================================================================================
+RESULT: 260 statements (series 3 to 31)
+   257 verified true, 2 of them after correcting a one-symbol garble (series 31)
+     3 false as written: 20: HQLAVBVQLRAVBVRBVAV; 21: SUVUAVBVUBVAV; 26: SHUOAVDVOBVCVUPAVBVPACVDV,QLOBVDVN
+==============================================================================================================
+
+etdecode 1.0.0 -- Etienne Lacoche <etienne.lacoche@pm.me>

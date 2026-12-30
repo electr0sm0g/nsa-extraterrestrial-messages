@@ -1,0 +1,85 @@
+OLIVER'S 1271-BIT MESSAGE (Callimahos 1966, Figs. 1-2)
+==============================================================================
+Length: 1271 bits; factor pairs: [(31, 41), (41, 31)]
+
+Which of the two rasters?
+                           41 columns   31 columns
+  corner dots                  4 of 4       3 of 4
+  dots in first row                 2            1
+  touching dot pairs              208          163
+  isolated dots                    24           39
+  -> 41 columns x 31 rows: framed by four corner dots, first row empty in between.
+
+Fig. 1 (bit string) against Fig. 2 (drawing):
+  1-bits in Fig. 1: 261; dots in Fig. 2: 250; independent count (Freitas 1979): 250
+  cells that differ: 11 of 1271
+    bit  344   Fig. 1 line  9, column 25   raster row  8, column 16   Fig. 1 = 1, Fig. 2 = 0
+    bit  345   Fig. 1 line  9, column 26   raster row  8, column 17   Fig. 1 = 1, Fig. 2 = 0
+    bit  400   Fig. 1 line 11, column  1   raster row  9, column 31   Fig. 1 = 1, Fig. 2 = 0
+    bit  401   Fig. 1 line 11, column  2   raster row  9, column 32   Fig. 1 = 1, Fig. 2 = 0
+    bit  406   Fig. 1 line 11, column  7   raster row  9, column 37   Fig. 1 = 1, Fig. 2 = 0
+    bit  407   Fig. 1 line 11, column  8   raster row  9, column 38   Fig. 1 = 1, Fig. 2 = 0
+    bit  412   Fig. 1 line 11, column 13   raster row 10, column  2   Fig. 1 = 1, Fig. 2 = 0
+    bit  413   Fig. 1 line 11, column 14   raster row 10, column  3   Fig. 1 = 1, Fig. 2 = 0
+    bit  418   Fig. 1 line 11, column 19   raster row 10, column  8   Fig. 1 = 1, Fig. 2 = 0
+    bit  424   Fig. 1 line 11, column 25   raster row 10, column 14   Fig. 1 = 1, Fig. 2 = 0
+    bit  430   Fig. 1 line 11, column 31   raster row 10, column 20   Fig. 1 = 1, Fig. 2 = 0
+  -> every difference is a 1 in Fig. 1 that is blank in Fig. 2; the drawing matches the
+     independent count, so these 11 bits are misprints in Fig. 1.
+
+The pictogram (Fig. 2; equal to Fig. 1 with the 11 misprints removed):
+
+█·······································█
+····███··········█·····█······█·····█····
+···█···█·································
+···█···█····█······█············█········
+···█···█·····█······█········█···█···█···
+····███··············█············█······
+·········································
+·················█·····█······█·····█····
+██···█···································
+··········██····██····██····██····██····█
+·········█··█··█··█··█··█··█··█··█··█··█·
+█·█··█··█····██····██····██····██····██··
+·······█···········█████·█···············
+······█···········█·····█···········█·██·
+███··█·············█████·█···············
+·············█·················█···█··███
+············█·█···············█·█··█····█
+█··█·█·███··█·█···············█·█··█····█
+··········█··█·················█··█·····█
+···········█████·············█████······█
+██·█·█······█·█·█···········█·█·█·······█
+···········█···█·█·········█·█···█·······
+···········█···█··█···█···█··██·██··███·█
+█·██·█·····█···█···█·█·█·█···█···█·······
+···········█···█···█··█··█···█···█······█
+············███·····█████·····███·······█
+████·█·····█·█·█·····█·█·····█···█······█
+··········█·····█····███····█·····█·····█
+··········█·····█···█···█···█·····█·····█
+█···██····█·····█···█···█···█·····█·····█
+█········██·····██·██···██·██·····██··███
+
+Numerals in the picture (marker dot, then binary digits, least significant first):
+  row  8: 1000 -> 1   planet dot in column 5: yes
+  row 11: 0100 -> 2   planet dot in column 5: yes
+  row 14: 1100 -> 3   planet dot in column 5: yes
+  row 17: 0010 -> 4   planet dot in column 5: yes
+  row 20: 1010 -> 5   planet dot in column 5: yes
+  row 23: 0110 -> 6   planet dot in column 5: yes
+  row 26: 1110 -> 7   planet dot in column 5: yes
+  row 29: 0001 -> 8   planet dot in column 5: yes
+  row 13, column 36: 011 -> 6   (above the raised hand of the right-hand figure)
+  row 22, column 36: 1101 -> 11   (in the middle of the bracket on the right)
+  bracket: rows 15 to 30, the full height of the tallest figure
+  the left-hand figure's arm lies on row 17, the row of planet 4: yes
+
+Atoms along the top:
+  left   nucleus with 1 electron -> hydrogen
+  middle nucleus with 6 electrons -> carbon
+  right  nucleus with 8 electrons -> oxygen
+
+SVG written to results/pictogram.svg
+
+etdecode 1.0.0 -- Etienne Lacoche <etienne.lacoche@pm.me>
