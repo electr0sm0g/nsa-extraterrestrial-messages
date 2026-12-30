@@ -209,7 +209,7 @@ cipher | division into words | plain | verdict (true for every tested value of t
    HUVLABVLNBVLNMBVRBVB               H UV L A BV L N BV L N M BV R BV B           ((1 = b) or (0 = b)) ⇒ (0 = (b − (b^2)))   ok
    SUVLAVBVQLAVBV                     S UV L AV BV Q L AV BV                       TRUE: (a = b) or not(a = b)   ok
    SUVUAVBVUBVAV                      S UV U AV BV U BV AV                         TRUE: (a < b) or (b < a)   FALSE
-                                        counterexample: a=-3, b=-3   (true in 210 of 225 cases)
+                                        counterexample: a=-3, b=-3   (true in 300 of 319 cases)
 
 -- Series 22 -- TV = "and"
    QTVUAVBVUBVAV                      Q TV U AV BV U BV AV                         not((a < b) and (b < a))   ok
@@ -390,7 +390,7 @@ cipher | division into words | plain | verdict (true for every tested value of t
 ==============================================================================================================
 SYNTACTIC AMBIGUITY (series 3-28 and 30)
 ==============================================================================================================
-   statements: 205; with more than one syntactic reading: 27; with more than one TRUE reading: 0
+   statements: 205; with more than one syntactic reading: 38; with more than one TRUE reading: 0
    largest number of readings for one statement: 28
 
 ==============================================================================================================
@@ -409,7 +409,7 @@ ANOMALIES: statements that are false or garbled
 
 * Series 21: SUVUAVBVUBVAV
     as written:      TRUE: (a < b) or (b < a)
-    counterexample:  a=-3, b=-3   (true in 210 of 225 cases)
+    counterexample:  a=-3, b=-3   (true in 300 of 319 cases)
     restricted to integers >= 1: still false, e.g. a=1, b=1
     restricted to numbers > 0:   still false, e.g. a=1, b=1
     no one-symbol correction makes it true for all values
@@ -445,8 +445,8 @@ POINTS THE 1969 KEY LEAVES OPEN, SETTLED BY COUNTING TRUE STATEMENTS
 
 (a) H p q: "p implies q", "p is a consequence of q", or "p is equivalent to q"?
     p ⇒ q    125 / 128 true   false: 20:HQLAVBVQLRAVBVRBVAV, 21:SUVUAVBVUBVAV, 26:SHUOAVDVOBVCVUPAVBVPACVDV,QLOBVDVN
-    q ⇒ p    112 / 128 true   false: 16:QHLAALAB, 20:HLCAVLAATRAVB, 20:HLCDOVLAATRDOVB, 21:SUVUAVBVUBVAV, 23:SHTVJNVBAVCAVJNVCAVDAVJNVBAVDAV, 24:HNKVAVJAVNKVKAVAJAV …
-    p ⇔ q    112 / 128 true   false: 20:HLCAVLAATRAVB, 20:HLCDOVLAATRDOVB, 20:HQLAVBVQLRAVBVRBVAV, 21:SUVUAVBVUBVAV, 23:SHTVJNVBAVCAVJNVCAVDAVJNVBAVDAV, 24:HNKVAVJAVNKVKAVAJAV …
+    q ⇒ p    110 / 128 true   false: 16:QHLAALAB, 20:HLCAVLAATRAVB, 20:HLCDOVLAATRDOVB, 21:SUVUAVBVUBVAV, 23:SHTVJNVBAVCAVJNVCAVDAVJNVBAVDAV, 24:HNKVAVJAVNKVKAVAJAV …
+    p ⇔ q    110 / 128 true   false: 20:HLCAVLAATRAVB, 20:HLCDOVLAATRDOVB, 20:HQLAVBVQLRAVBVRBVAV, 21:SUVUAVBVUBVAV, 23:SHTVJNVBAVCAVJNVCAVDAVJNVBAVDAV, 24:HNKVAVJAVNKVKAVAJAV …
 
 (b) U x y: strict "x < y" or "x ≤ y"?
     x < y    125 / 128 true   false: 20:HQLAVBVQLRAVBVRBVAV, 21:SUVUAVBVUBVAV, 26:SHUOAVDVOBVCVUPAVBVPACVDV,QLOBVDVN
@@ -463,7 +463,7 @@ POINTS THE 1969 KEY LEAVES OPEN, SETTLED BY COUNTING TRUE STATEMENTS
     ℕ = {1, 2, 3, …}   48 / 50   false: 25:NKVNJAV, 26:SHUOAVDVOBVCVUPAVBVPACVDV,QLOBVDVN
 
 (e) The base of numerals ending in T (statements of series 18-20, 24, 25 that contain one):
-    base 8: 26/26   base 9: 20/26   base 10: 20/26   base 11: 20/26   base 12: 20/26   base 13: 20/26   base 14: 20/26   base 15: 20/26   base 16: 20/26
+    base 8: 19/19   base 9: 13/19   base 10: 13/19   base 11: 13/19   base 12: 13/19   base 13: 13/19   base 14: 13/19   base 15: 13/19   base 16: 13/19
     (bases below 8 are excluded outright: the digit G = 7 occurs in numerals)
 
 ==============================================================================================================

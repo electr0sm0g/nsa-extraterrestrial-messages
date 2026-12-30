@@ -8,12 +8,14 @@ judged and corrected.
 
 - **NSA's own copies.** The Technical Journal printing of Callimahos's article
   ([PDF](https://www.nsa.gov/portals/75/documents/news-features/declassified-documents/ufo/communication_with_et.pdf),
-  nine pages) ends with journal p. 109, printed upside down under the title "Solution to
-  Mr. Callimahos' Space Communication". We read that page. A later, revised version of the
-  article in NSA's *Cryptologic Spectrum*
+  nine pages) ends with journal p. 109, printed upside down under the title "Solution to Mr.
+  Callimahos' Space Communication". We read that page. A later, revised version of the article
+  in NSA's *Cryptologic Spectrum*
   ([PDF](https://www.nsa.gov/portals/75/documents/news-features/declassified-documents/cryptologic-spectrum/communications_with_extraterrestrial.pdf))
-  walks through transmissions 3 to 10 in prose and names Euler's identity for transmission
-  21, without a key. It reprints the bit string of Fig. 1 with the same 11 misprints.
+  walks through transmissions 1 to 10 in prose, sums up 11 to 20 by topic, names Euler's
+  identity for transmission 21 and says of the rest that they introduce words. It prints no
+  table of symbols and no list of code words. It reprints the bit string of Fig. 1 with the same
+  11 misprints.
 - **Freitas, *Xenology* (1979), section 24.2.4**
   ([page](https://www.xenology.info/Xeno/24.2.4.htm)): describes the 1271-bit pictogram,
   gives the count of 250 pulses, names no author, and prints the bits as an image.
@@ -37,20 +39,21 @@ unavailable. Print literature was not searched.
 
 | Finding | Earliest publication found |
 |---|---|
-| Interpretation of Oliver's picture | Callimahos 1966, in the article |
+| Interpretation of Oliver's picture | Callimahos 1966, in the article; books and magazines that may describe the picture earlier were not searched |
 | The 11 misprinted bits of Fig. 1 | none; Freitas's count of 250 and the forum copy of 2010 are consistent with it |
 | Callimahos's key, code words, and his Fermat and Goldbach questions | Callimahos 1966, p. 109 |
-| A reading of each of the 30 transmissions | the *Spectrum* version covers 3 to 10 in prose; 22 to 30: none |
+| A reading of each of the 30 transmissions | the *Spectrum* version covers 1 to 10 in prose and 11 to 21 by topic; 22 to 30: none |
 | Machine verification; uniqueness of Callimahos's key | none |
 | Campaigne's key | Campaigne 1969 |
 | `JR` = period, `JO` = group; the bound 18; the table ends at 98 | Webber 2013 |
-| Stray `A` in series 26; repeated `N` (`BLANN`) and omitted `V` in series 31; doubt about `JNV` | Campaigne 1969 |
+| Stray `A` in series 26; repeated `N` (`BLANN`) in series 31; doubt about `JNV`; `U` read as < in section 22 | Campaigne 1969 |
 | 2⁴ = 4² refutes the statement of series 20 | none |
 | `G` printed for `C` in series 30 | none; the 1969 key and Tarr 2014 read `C` without comment |
 | `UV` and `TV` on sets are intersection and union | none; Webber reads series 30 that way without comment |
 | The limit in series 29 is 1/e | none |
 | 0 ∈ `JAV` against "positive integers" | none |
 | The corrected statement of series 26 is false when bd < 0 | none |
+| The slips of copying in the 1969 key (errata C8 to C10) | none |
 | Exhaustive search over roles for Campaigne's letters and connectives | none |
 
 Our key for Callimahos's transmissions was found before we had seen p. 109, because the

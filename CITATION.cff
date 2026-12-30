@@ -7,8 +7,8 @@ abstract: >-
   Machine-checked decipherment of the practice messages published in the
   NSA Technical Journal by L. D. Callimahos (1966) and H. H. Campaigne
   (1966, 1969): Oliver's 1271-bit pictogram, Callimahos's 30 transmissions
-  and Campaigne's 31 message series, with exhaustive searches for the
-  uniqueness of the keys and a list of errors in the source documents.
+  and Campaigne's 31 message series, with exhaustive searches that test
+  whether the keys are unique and a list of errors in the source documents.
 authors:
   - family-names: "Lacoche"
     given-names: "Etienne"

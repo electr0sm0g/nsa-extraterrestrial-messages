@@ -16,15 +16,17 @@ disagree in 11 cells: `oliver_fig1_bits.txt` reproduces the misprints of Fig. 1.
 `oliver_fig2_raster.txt` for the correct picture.
 
 **Callimahos.** The printed figure shows pauses of five lengths. Adjacent symbols form one
-group; a space, a comma, a semicolon and a full stop are pauses of 2, 4, 8 and 16 units.
+group; a space, a comma, a semicolon and a full stop are pauses of 2, 4, 8 and 16 units, and
+32 units separate two transmissions. The comma in `Q J, P J L Q ANN` (transmission 9) is in the
+source; it separates nothing that we can see, and the program ignores it.
 The 32 symbols are `A`–`Z` and `* & $ ¢ # @`. The file is UTF-8 because of `¢`.
 
-**Campaigne.** In the source, the statements of a series are separated by pauses printed
-as `;` and `.`. Here they are separated by blanks. A comma inside a statement is in the
-source: it occurs in series 2 (strokes, then the digit) and once in series 26 (a
-statement, then its side condition). The source prints series 1 several times over ("each
-message except the first is given here only once"); the file gives it once. Garbled
-statements are kept as printed, in series 26, 30 and 31.
+**Campaigne.** In the source, the statements of a series are separated by pauses printed as `;`
+and `.`, and once by a comma (`LBB, LCC` in series 3). Here they are separated by blanks. A
+comma inside a statement is in the source: it occurs in series 2 (strokes, then the digit) and
+once in series 26 (a statement, then its side condition). The source prints series 1 several
+times over ("each message except the first is given here only once"); the file gives it once.
+Garbled statements are kept as printed, in series 26, 30 and 31.
 
 ## Reliability
 

@@ -4,9 +4,13 @@ Author:  Etienne Lacoche
 Contact: etienne.lacoche@pm.me
 """
 import io
+import os
+import sys
 import unittest
 
-from etdecode import solutions
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+
+from etdecode import solutions  # noqa: E402
 
 
 class ReadmeSolutionsTest(unittest.TestCase):

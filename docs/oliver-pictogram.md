@@ -18,11 +18,11 @@ picture has two rasters to try. The program compares them:
 |---|---|---|
 | dots in the four corners | 4 of 4 | 3 of 4 |
 | dots in the first row | 2 (the corners) | 1 |
-| pairs of touching dots | 208 | 163 |
+| pairs of dots touching across two consecutive rows | 208 | 163 |
 | isolated dots | 24 | 39 |
 
-The 41-column raster is framed by its corner dots and has more connected structure. It is
-the picture:
+The counts are those of the string as printed, misprints included. The 41-column raster is
+framed by its corner dots and has more connected structure. It is the picture:
 
 ```
 █·······································█
@@ -62,8 +62,8 @@ Rows and columns are numbered from 0 below.
 
 ## Reading the picture
 
-The interpretation is Callimahos's. The program checks the parts that can be checked on the
-raster.
+The interpretation is the one that Callimahos gives; we did not look for earlier ones in print.
+The program checks the parts that can be checked on the raster.
 
 **Numerals.** A number is written as a marker dot followed by binary digits, least
 significant digit first. The left edge carries eight such numerals, each beside a planet
@@ -86,17 +86,18 @@ The same rule reads `011` = 6 in row 13 (columns 36–39) and `1101` = 11 in row
 **The scene.**
 
 - Top left: a circle, the star. Below it, eight planets numbered 1 to 8.
-- Top row: three atoms with 1, 6 and 8 electrons: hydrogen, carbon and oxygen, the
-  chemistry of the senders.
+- At the top (rows 1 to 7): three atoms with 1, 6 and 8 electrons: hydrogen, carbon and oxygen,
+  the chemistry of the senders.
 - From the dot of planet 3 a diagonal rises to a wavy line that crosses the picture
   (rows 9 to 11). A fish-like shape lies under it (rows 12 to 14). The third planet has
-  water and marine life, and the senders know it.
+  water and marine life, and the senders know it; Callimahos concludes that they have been
+  there and have space travel.
 - Three figures stand at the bottom: two adults and a smaller one between them. The arm
   of the left-hand figure lies on row 17, the row of planet 4: the senders live on the
   fourth planet.
-- The numeral 6 stands above the raised hand of the right-hand figure. Callimahos reads it
-  as six fingers and infers a base-12 number system.
-- A bracket on the right edge spans rows 15 to 30, the full height of the tallest figure,
+- The numeral 6 stands above the raised hand of the right-hand figure. Callimahos takes it as
+  "perhaps implying" six fingers on each hand, and so "probably" a base-12 number system.
+- A bracket on the right edge spans rows 15 to 30, the full height of the two adult figures,
   with the numeral 11 in its middle. The only length both parties share is the wavelength
   of the transmission. With the 21 cm hydrogen line, 11 units are about 2.3 m, which
   Callimahos rounds to seven and a half feet.
@@ -128,9 +129,9 @@ Which figure is wrong? Four observations point to the bit string:
 1. **The extra bits follow the wavy line.** In printed line 11 they fall in columns 1–2,
    7–8, 13–14, 19, 25 and 31: a step of six, the period of the wave. They look like
    fragments of the wave pattern set a second time, one line off.
-2. **They damage the picture.** With them, stray dots appear above one crest of the wave,
-   between two others, and in the left margin beside the planet numerals. Without them,
-   every element is clean.
+2. **They damage the picture.** With them, stray dots appear above one crest of the wave (row
+   8), in two gaps between its crests (row 9), beside it (row 10) and in the left margin near
+   the planet numerals (row 10). Without them, every element is clean.
 3. **An independent count agrees with the drawing.** R. A. Freitas, in *Xenology* (1979,
    section 24.2.4), describes the same pictogram (1271 bits, 31 × 41, the numerals six
    and eleven) and counts 250 pulses and 1021 pauses. That is the count of Fig. 2.

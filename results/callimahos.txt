@@ -182,14 +182,14 @@ VERIFICATION OF THE 30 TRANSMISSIONS   (cipher | plain | check)
       the statement ends with an operator: the series CONTINUES (the five terms sent sum to 0.83492)
       the terms sent are the first five of 1 - 1/3 + 1/5 - 1/7 + ...: yes
       1 - 1/3 + 1/5 - 1/7 + ... over 2,000,000 terms = 0.7853980; pi/4 = 0.7853982   ok
-   & V CRADAEI                                  π ≈ 3.14159                                ok
+   & V CRADAEI                                  π ≈ 3.14159                                ok   (π to the last digit printed)
 
 (19) the series for e
    $ L A K Q W A * X K Q W B * X K Q W C * X K Q W D * X K
       e = 1 + 1/(1!) + 1/(2!) + 1/(3!) + 1/(4!) + ...
       the terms sent are the first five of 1 + 1/1! + 1/2! + ...: yes
       1 + 1/1! + 1/2! + 1/3! + 1/4! + ... = 2.7182818; e = 2.7182818   ok
-   $ V BRGAHBH                                  e ≈ 2.71828                                ok
+   $ V BRGAHBH                                  e ≈ 2.71828                                ok   (e to the last digit printed)
 
 (20) a second pair of brackets, ¢ ... #
    ¢ E K A # L W E K A X                        [5 + 1] = (5 + 1)                          ok
@@ -223,7 +223,7 @@ VERIFICATION OF THE 30 TRANSMISSIONS   (cipher | plain | check)
    numbers called [004]: [2, 3, 5, 7, 11, 13, 17, 101]
    the first 7 primes in order, then one more prime, 101: ok
 
-(25)-(26) words 005 to 008: the formulas hold numerically (checked with radius 3)
+(25)-(26) words 005 to 008: the formulas hold numerically (checked with radius 7/3 and 11/5)
    ¢ @NNE # L B O & ¢ @A #                      [circumference of the circle] = 2 x π [a]  ok
    ¢ @NNF # L & ¢ @A # Y B                      [area of the circle] = π [a] ^ 2           ok
    ¢ @A # L ¢ @NNG #                            [a] = [radius]                             ok
@@ -247,9 +247,9 @@ VERIFICATION OF THE 30 TRANSMISSIONS   (cipher | plain | check)
    ¢ @C # L A, R GG, M R GG, J P C, &, K, M, ¢ @NNI #
       [c] = 1, 0.77, -0.77, 10 / 3, π, +, -, [etc.]
       -> a variable may be 1, .77, -.77, 10/3, pi, positive, negative, and so on
-      the three lists are the same, and name a number, its negative, both signs and "etc.": ok
+      the three lists are the same, and name exactly these values, both signs and "etc.": ok
 
-(29) the same formulas with another variable, then the rectangle (checked with c = 3, d = 5)
+(29) the same formulas with another variable, then the rectangle (checked with two sets of values)
    ¢ @NNE # L B & ¢ @B #                        [circumference of the circle] = 2 π [b]    ok
    ¢ @NNF # L & ¢ @B # Y B                      [area of the circle] = π [b] ^ 2           ok
    ¢ @NAN # L B ¢ @C # K B ¢ @D #               [perimeter of the rectangle] = 2 [c] + 2 [d] ok

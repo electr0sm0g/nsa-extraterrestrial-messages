@@ -6,7 +6,7 @@ Which of the two rasters?
                            41 columns   31 columns
   corner dots                  4 of 4       3 of 4
   dots in first row                 2            1
-  touching dot pairs              208          163
+  touching, row to row            208          163
   isolated dots                    24           39
   -> 41 columns x 31 rows: framed by four corner dots, first row empty in between.
 
@@ -72,7 +72,7 @@ Numerals in the picture (marker dot, then binary digits, least significant first
   row 29: 0001 -> 8   planet dot in column 5: yes
   row 13, column 36: 011 -> 6   (above the raised hand of the right-hand figure)
   row 22, column 36: 1101 -> 11   (in the middle of the bracket on the right)
-  bracket: rows 15 to 30, the full height of the tallest figure
+  bracket: rows 15 to 30, the full height of the two adult figures
   the left-hand figure's arm lies on row 17, the row of planet 4: yes
 
 Atoms along the top:

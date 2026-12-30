@@ -118,12 +118,12 @@ arithmetic where possible. It makes 120 checks:
 
 | Transmissions | Checks | What is checked |
 |---|---|---|
-| 1–2 | 10 | the alphabet is sent twice identically; n strokes define the digit n |
+| 1–2 | 10 | the alphabet is sent twice identically; n identical strokes define the digit n |
 | 3–17 | 78 | every statement is true |
-| 18–21 | 9 | the terms sent are the first five of the series for π/4 and e, which converge to them; the decimal values; the bracket identities; Euler's identity |
-| 22–24 | 5 | each question is followed by its answer; the seven verdicts match; the eight numbers are the first seven primes and one more |
-| 25–26, 29 | 10 | the formulas hold with sample values |
-| 27–28 | 7 | "and so on" equals the rest of the series; the announced solutions satisfy the equations; the three lists of values are the same |
+| 18–21 | 9 | the terms sent are the first five of the series for π/4 and e, which converge to them; the decimal values, to the last digit printed; the bracket identities; Euler's identity |
+| 22–24 | 5 | each question is followed by the same expression with its value; the seven verdicts match; the eight numbers labelled 004 are the first seven primes and one more |
+| 25–26, 29 | 10 | the formulas hold with two sets of sample values |
+| 27–28 | 7 | "and so on" equals the rest of the series; the announced solutions satisfy the equations; the three lists of values are the same and read as given above |
 | 30 | 1 | the definitions agree with the formulas |
 
 All 120 pass. As a control, exchanging the meanings of two symbols breaks many statements:
@@ -144,7 +144,7 @@ All 120 pass. As a control, exchanging the meanings of two symbols breaks many s
 `callimahos_blind` is given the cipher text, the digits defined by counting in transmission
 2, and a menu of roles. It is not given the key.
 
-- **Menu.** Each of the 22 unknown symbols may be the digit 0 or one of 34 roles: five
+- **Menu.** Each of the 21 unknown symbols may be the digit 0 or one of 34 roles: five
   additive operators (+, −, reversed −, max, min), four multiplicative ones (×, ÷, reversed
   ÷, mod), four power operators, seven relations (=, ≠, <, >, ≤, ≥, ≈), four prefix and
   two postfix functions, five constants (π, e, φ, √2, i), two brackets and the decimal
@@ -176,7 +176,7 @@ Survivors after each symbol:
 | `¢`, `#` | **12** | brackets |
 
 Twelve keys are consistent with everything. They agree on base 10, on which label means
-"true", and on 19 of the 22 symbols. They differ in three places:
+"true", and on 18 of the 21 symbols. They differ in three places:
 
 1. **`P`.** The division sign can also be parsed as a prefix reciprocal, because "x times
    the reciprocal of y" is x ÷ y. This is one operation written two ways. Setting the
@@ -197,9 +197,11 @@ The search also shows how much rests on the false examples of transmission 23:
 - `U` cannot be ≠, because 8 < 3 is labelled false.
 - `T` has no false example, so it keeps all three readings.
 - `L` could be ≤ or ≈ in every equation but one: `BE Z B L M E`, "the square root of 25
-  is −5". The program rejects it for an order relation because it compares principal
-  values. Under a looser convention those two readings of `L` would join the family, and
-  the preference for the strongest relation would still select "=".
+  is −5". There the program rejects both, because an order relation and ≈ compare the
+  principal value of the root, which is 5. The result rests on that convention: without this
+  one statement the same search returns 11,172 keys, and none of them is at least as strong as
+  all the others. (To repeat it, call `callimahos_blind.search(without=["BE Z B L M E"])`; it
+  takes about two minutes.)
 
 ## Footnote 5: two questions to send back
 

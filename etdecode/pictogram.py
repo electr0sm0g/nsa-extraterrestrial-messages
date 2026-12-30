@@ -22,7 +22,7 @@ Contact: etienne.lacoche@pm.me
 import argparse
 import io
 
-from . import __author__, __email__, corpus
+from . import __author__, __email__, corpus, prepare_output
 
 WIDTH, HEIGHT = 41, 31
 INDEPENDENT_PULSE_COUNT = 250          # Freitas (1979): "250 pulses and 1021 pauses"
@@ -159,9 +159,10 @@ def write_svg(raster, path, cell=14):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser = argparse.ArgumentParser(prog="python -m etdecode pictogram", description=__doc__.split("\n")[0])
     parser.add_argument("--svg", metavar="PATH", help="also write the corrected raster as an SVG file")
     args = parser.parse_args(argv)
+    prepare_output()
 
     facts = analyse()
     raster = corpus.oliver_raster()
@@ -173,7 +174,7 @@ def main(argv=None):
     print("  %-22s %12s %12s" % ("corner dots", "%d of 4" % sum(facts["corners"][41]),
                                  "%d of 4" % sum(facts["corners"][31])))
     print("  %-22s %12d %12d" % ("dots in first row", facts["first_row_ones"][41], facts["first_row_ones"][31]))
-    print("  %-22s %12d %12d" % ("touching dot pairs", facts["links"][41], facts["links"][31]))
+    print("  %-22s %12d %12d" % ("touching, row to row", facts["links"][41], facts["links"][31]))
     print("  %-22s %12d %12d" % ("isolated dots", facts["isolated"][41], facts["isolated"][31]))
     print("  -> 41 columns x 31 rows: framed by four corner dots, first row empty in between.")
 
@@ -198,7 +199,7 @@ def main(argv=None):
     print("  row 13, column 36: %s -> %d   (above the raised hand of the right-hand figure)" % (field, value))
     value, field = facts["height_numeral"]
     print("  row 22, column 36: %s -> %d   (in the middle of the bracket on the right)" % (field, value))
-    print("  bracket: rows %d to %d, the full height of the tallest figure" % facts["bracket_rows"])
+    print("  bracket: rows %d to %d, the full height of the two adult figures" % facts["bracket_rows"])
     print("  the left-hand figure's arm lies on row 17, the row of planet 4: %s"
           % ("yes" if facts["pointing_arm"] else "NO"))
     print("\nAtoms along the top:")

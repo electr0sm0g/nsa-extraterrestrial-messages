@@ -7,14 +7,20 @@ Run from the repository root:  python -m unittest discover -s tests -v
 Author:  Etienne Lacoche
 Contact: etienne.lacoche@pm.me
 """
+import contextlib
 import hashlib
+import io
 import os
+import subprocess
 import sys
 import unittest
+from fractions import Fraction
 from unittest import mock
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
 
+from etdecode import __main__ as command_line  # noqa: E402
 from etdecode import callimahos, callimahos_blind, campaigne, campaigne_blind, corpus, pictogram  # noqa: E402
 
 
@@ -26,6 +32,32 @@ def fingerprint(corpus_part):
     else:
         lines = list(corpus_part)
     return hashlib.sha256("\n".join(lines).encode("utf-8")).hexdigest()
+
+
+class CommandLineTest(unittest.TestCase):
+    def test_output_is_utf8_whatever_the_locale(self):
+        environment = dict(os.environ, PYTHONIOENCODING="cp1252", PYTHONUTF8="0")
+        for command in (["etdecode", "pictogram"], ["etdecode", "callimahos"]):
+            run = subprocess.run([sys.executable, "-m"] + command, cwd=ROOT, env=environment,
+                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            self.assertIn("Etienne Lacoche", run.stdout.decode("utf-8"))
+
+    def test_wrong_command_lines_are_refused(self):
+        for arguments in (["callimahos", "--bogus"], ["callimahos-blind", "--bogus"], ["campaigne", "--bogus"],
+                          ["campaigne-blind", "--bogus"], ["pictogram", "--bogus"], ["all", "--bogus"], ["nonsense"]):
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                try:
+                    status = command_line.main(arguments)
+                except SystemExit as error:
+                    status = error.code
+            self.assertEqual(status, 2, arguments)
+
+    def test_exit_status_tells_a_failure(self):
+        changed = dict(corpus.callimahos())
+        changed[3] = changed[3].replace("A K A L B", "A K A L C", 1)
+        with mock.patch.object(corpus, "callimahos", lambda: changed), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(command_line.main(["callimahos"]), 1)
 
 
 class CorpusTest(unittest.TestCase):
@@ -119,7 +151,16 @@ class CallimahosTest(unittest.TestCase):
     def test_a_wrong_term_is_noticed(self):
         """Changes that leave each transmission well formed but make it say something else."""
         text = corpus.callimahos()
-        for number, right, wrong in ((18, "Q C", "Q D"), (18, "M Q G", "K Q G"), (18, "& P D", "& P C"),
+        for number, right, wrong in ((2, "A A A A, D", "A B C D, D"), (2, "A A A A, D", "B B B B, D"),
+                                     (16, "KM E", "KM D"),
+                                     (18, "CRADAEI", "CRADAEH"), (19, "BRGAHBH", "BRGAHBG"),
+                                     (23, "¢ @NNB #", "$ @NNB #"), (22, "B K C L ¢", "B K D L ¢"), (22, "@NNA", "@NNB"),
+                                     (24, "@NND", "@NNC"), (25, "Y B", "O C"),
+                                     (25, "¢ @A #; ¢", "¢ @A X; ¢"), (14, "L B O F", "L B Q F"),
+                                     (26, "D O Q C O & ¢ @NNG # Y C", "D O & ¢ @NNG # Y B"),
+                                     (28, "¢ @A # L D", "¢ @B # L D"), (28, "J P C, &", "J P C, $"),
+                                     (29, "K B ¢ @D #", "O B ¢ @D #"), (30, "@NAB #, ¢", "@NAB # K ¢"),
+                                     (18, "Q C", "Q D"), (18, "M Q G", "K Q G"), (18, "& P D", "& P C"),
                                      (19, "W C *", "W E *"), (19, "Q W D * X", "Q W E * X"),
                                      (24, "AC", "AI"), (24, "ANA", "ANB"),
                                      (28, "M R GG", "M R GF"), (28, "J P C, &", "J P B, &"),
@@ -147,6 +188,12 @@ class CallimahosTest(unittest.TestCase):
         self.assertTrue(all(agree for _, _, _, agree in symbols))
         self.assertEqual([number for number, _, _ in words], list(range(1, 16)))
         self.assertTrue(callimahos.author_formulations(echo=False))
+
+    def test_equality_of_roots(self):
+        """"±5" states both roots; a single number states that it is one of them."""
+        true = lambda statement: callimahos.evaluate(statement)[0]
+        self.assertTrue(true("BE Z B L E") and true("BE Z B L M E") and true("BE Z B L KM E"))
+        self.assertFalse(true("BE Z B L KM D") or true("BE Z B L D"))
 
     def test_euler_identity(self):
         truth, _, _ = callimahos.evaluate("$ Y ¢ & O W M A X Z B # K A L N")
@@ -177,6 +224,14 @@ class CallimahosBlindTest(unittest.TestCase):
         for symbol, role in callimahos.KEY.items():
             if symbol != "@":
                 self.assertEqual(best[0][symbol], role, symbol)
+
+    def test_what_separates_equality_from_weaker_relations(self):
+        """L as "<=" or "approximately equal" fails at one statement only, "the square root of 25 is -5"."""
+        key = dict((symbol, role) for symbol, role in callimahos.KEY.items() if symbol != "@")
+        self.assertEqual(callimahos_blind.violations(key), [])
+        for weaker in ("le", "approx"):
+            self.assertEqual(callimahos_blind.violations(dict(key, L=weaker)), ["BE Z B L M E"], weaker)
+        self.assertEqual(callimahos_blind.violations(dict(key, L="ge")), ["B K D L E", "F Y B L C E"])
 
 
 class CampaigneTest(unittest.TestCase):
@@ -211,16 +266,43 @@ class CampaigneTest(unittest.TestCase):
         rows = self.result["ambiguity"]
         self.assertEqual([row for row in rows if row[4] > 1], [])
         self.assertEqual(len(rows), 205)
-        self.assertEqual(sum(1 for row in rows if row[2] > 1), 27)
+        self.assertEqual(sum(1 for row in rows if row[2] > 1), 38)
         self.assertEqual(max(row[2] for row in rows), 28)
-        self.assertEqual(len(campaigne.readings("HUVLADVLMNADVLARDVB")), 20)
+        self.assertEqual(len(campaigne.readings("HUVLADVLMNADVLARDVB")), 26)
+
+    def test_words_of_any_length_are_tried(self):
+        """"a ∈ {1, 2, 3}" can also be cut into JNV, the long word ABCSTV and JAV; that reading is false."""
+        verdicts = dict((campaigne.polish(tree), campaigne.verify(tree)["true"])
+                        for tree in campaigne.readings("JNVABCSTVJAV"))
+        self.assertEqual(verdicts, {"JNV ABC·STV JAV": True, "JNV ABCSTV JAV": False})
+
+    def test_arithmetic_with_square_roots(self):
+        root, half = campaigne.Surd(2), Fraction(1, 2)
+        compute = campaigne.arithmetic
+        self.assertEqual(compute("mul", root, root), 2)
+        self.assertEqual(compute("pow", campaigne.Surd(-1), Fraction(2)), -1)
+        self.assertEqual(compute("sub", compute("add", root, half), root), half)
+        self.assertEqual(compute("mul", compute("div", Fraction(1), compute("add", root, half)),
+                                 compute("add", root, half)), 1)
+        for lower, higher in ((1, root), (root, Fraction(3, 2)), (campaigne.Surd(2, -1), -1),
+                              (campaigne.Surd(2, -1, 1), 0), (0, campaigne.Surd(2, 1, -1))):
+            self.assertTrue(campaigne.compare("lt", *[x if isinstance(x, campaigne.Surd) else Fraction(x)
+                                                      for x in (lower, higher)]))
+        self.assertRaises(campaigne.Skip, compute, "add", root, campaigne.Surd(3))
+        self.assertRaises(campaigne.Skip, campaigne.compare, "lt", campaigne.Surd(-1), Fraction(1))
+
+    def test_false_statements_about_number_sets_are_refuted(self):
+        """a + b is not always rational: an irrational value must reach the test of membership."""
+        for false in ("NKVKAVAJOV", "HTVNKVTVAVBVJOVQLNBVNKVPSVBVJOV", "NKVOAVBVJOV", "NKVKAVAJEV"):
+            self.assertFalse(campaigne.best_reading(false)[1]["true"], false)
+        self.assertTrue(campaigne.best_reading("HNKVAVJEVNKVKAVAJEV")[1]["true"])
 
     def test_open_points(self):
         score = lambda **change: campaigne.score(self.checked, dict(campaigne.BASELINE, **change),
                                                  campaigne.LOGIC_SERIES)[:2]
         self.assertEqual(score(), (125, 128))
-        self.assertEqual(score(H=campaigne.CONVERSE), (112, 128))
-        self.assertEqual(score(H=campaigne.IFF), (112, 128))
+        self.assertEqual(score(H=campaigne.CONVERSE), (110, 128))
+        self.assertEqual(score(H=campaigne.IFF), (110, 128))
         self.assertEqual(score(U="le"), (124, 128))
         sets = lambda triple: campaigne.score(self.checked, dict(campaigne.BASELINE, sets=triple), [23, 25, 30])[:2]
         self.assertEqual(sets(("subset", "intersection", "union")), (37, 37))
@@ -233,9 +315,10 @@ class CampaigneTest(unittest.TestCase):
         self.assertEqual(zero(False), (48, 50))
 
     def test_base(self):
-        self.assertEqual(campaigne.base_test(8), (26, 26))
+        self.assertEqual(campaigne.base_test(8), (19, 19))
         for base in range(9, 17):
-            self.assertEqual(campaigne.base_test(base), (20, 26), base)
+            self.assertEqual(campaigne.base_test(base), (13, 19), base)
+        self.assertFalse(campaigne.has_numeral(campaigne.best_reading("NKVTVABJAV")[0]))     # TV, not a numeral
 
     def test_limits(self):
         self.assertEqual([outcome["true"] for _, _, outcome in self.checked[29]], [True] * 16)
@@ -244,6 +327,22 @@ class CampaigneTest(unittest.TestCase):
         terms = ["NKVPABJCV", "NKVPACBTJCV", "NKVPBCJCV", "NKVPANVJCV", "LNLVJCVN"]
         self.assertEqual([ok for _, ok in campaigne.series_29(terms, lambda *a: None)],
                          [True, True, False, True, False])
+
+    def test_limit_of_the_other_sequence(self):
+        """The message only says that the limit is a real number; that it is 1/e is computed, not assumed."""
+        for old, new, name in (("", "", "1/e = 0.367879"), ("RMA", "RKA", "not identified")):
+            lines = []
+            statements = [text.replace(old, new) for text in corpus.campaigne()[29] if "JBV" in text]
+            campaigne.series_29(statements, lambda *a: lines.append(" ".join(a)))
+            self.assertTrue(any("∈ ℝ" in line and name in line for line in lines), lines)
+
+    def test_rule_for_the_columns(self):
+        """(0 < a and a < 18) ⇒ JO[a] ∈ CHA is judged by computing it, not by comparing strings."""
+        silent = lambda *a: None
+        for text, expected in (("HTVUNAVUAVBBTJNVJOAVVCHAV", True), ("HTVUNAVUAVBATJNVJOAVVCHAV", True),
+                               ("HTVUNAVUAVBETJNVJOAVVCHAV", False)):
+            (_, ok, _), = campaigne.series_31([text], silent)[0]
+            self.assertIs(ok, expected, text)
 
     def test_periodic_table(self):
         placed = self.result["placed"]
@@ -279,17 +378,26 @@ class CampaigneBlindTest(unittest.TestCase):
 
     def test_connectives(self):
         checked = campaigne.analyse(with_series_31=False)["checked"]
-        for token, published, statements, best, second in (
-                ("UV", campaigne.OR, 15, 14, 13), ("TV", campaigne.AND, 27, 27, 23), ("HV", campaigne.IFF, 3, 3, 2)):
-            total, scores = campaigne_blind.connective_scores(checked, token)
+        for token, published, statements, best, second, dependent in (
+                ("UV", campaigne.OR, 15, 14, 13, 8), ("TV", campaigne.AND, 27, 27, 23, 12),
+                ("HV", campaigne.IFF, 3, 3, 2, 3)):
+            total, scores, depend = campaigne_blind.connective_scores(checked, token)
             self.assertEqual(scores[0][1], published)
-            self.assertEqual((total, scores[0][0], scores[1][0]), (statements, best, second), token)
-        total, scores = campaigne_blind.connective_scores(checked, "H")
+            self.assertEqual((total, scores[0][0], scores[1][0], depend), (statements, best, second, dependent), token)
+        total, scores, _ = campaigne_blind.connective_scores(checked, "H")
         by_table = dict((table, true) for true, table in scores)
         self.assertEqual((by_table[campaigne.IMPLIES], total), (42, 44))
-        self.assertEqual(by_table[campaigne.IFF], 29)
+        self.assertEqual(by_table[campaigne.IFF], 27)
         for table in (campaigne.AND, "TFTF"):
             self.assertLess(by_table[table], by_table[campaigne.IFF])
+
+        # all four at once, H being one of the functions that series 3 to 17 allow
+        total, totals = campaigne_blind.joint_scores(checked)
+        self.assertEqual((total, len(totals)), (52, 16 ** 4))
+        allowed = (campaigne.IMPLIES, campaigne.IFF, campaigne.AND, "TFTF")
+        ranking = sorted(((true, tables) for tables, true in totals.items() if tables[0] in allowed), reverse=True)
+        self.assertEqual(ranking[0], (49, (campaigne.IMPLIES, campaigne.OR, campaigne.AND, campaigne.IFF)))
+        self.assertEqual(ranking[1][0], 48)
 
 
 if __name__ == "__main__":

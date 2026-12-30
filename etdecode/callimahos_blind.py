@@ -34,7 +34,7 @@ assigned fails, so it enumerates EVERY consistent key.
 Result
 ------
 Twelve keys are consistent. They agree on the base (10), on which word means
-"true", and on 19 of the 22 unknown symbols. They differ in three places:
+"true", and on 18 of the 21 unknown symbols. They differ in three places:
 
 * P, the division sign, can also be parsed as a prefix reciprocal sign,
   because "x times the reciprocal of y" is "x divided by y". This is the
@@ -45,16 +45,23 @@ Twelve keys are consistent. They agree on the base (10), on which word means
 Setting the notational variant aside leaves six keys, and exactly one of them
 is at least as strong as the other five: `callimahos.KEY`.
 
+That L is "=" and not "<=" or "approximately equal" rests on one statement,
+"the square root of 25 is -5", where an order relation compares the principal
+root, 5. `search(without=["BE Z B L M E"])` (about two minutes) shows what
+happens without it: 11,172 keys, none of them the strongest.
+
 Run:  python -m etdecode.callimahos_blind
 
 Author:  Etienne Lacoche
 Contact: etienne.lacoche@pm.me
 """
+import argparse
 import re
+import sys
 
-from . import corpus
+from . import corpus, prepare_output
 from .callimahos import (ADDITIVE, CONSTANTS, DIGITS, EvalError, KEY, MULTIPLICATIVE, POSTFIX, POWER,
-                         PREFIX, RELATIONS, evaluate, statements)
+                         PREFIX, RELATIONS, WORDS, evaluate, statements)
 
 MENU = ADDITIVE + MULTIPLICATIVE + POWER + RELATIONS + PREFIX + POSTFIX + tuple(sorted(CONSTANTS)) + (
     "open", "close", "point")
@@ -123,6 +130,13 @@ def holds(item, key, base):
     return False
 
 
+def violations(key, base=10):
+    """The statements that rule `key` out; its two verdict words are those of `callimahos.WORDS`."""
+    plain, labelled = constraints(corpus.callimahos())
+    return ([item for _, item in plain if not holds(item, key, base)]
+            + [item for _, item, word in labelled if judged(item, key, base) != (WORDS[word] == "TRUE")])
+
+
 def judged(item, key, base):
     """Truth value of a labelled statement, or None when it does not parse."""
     try:
@@ -164,12 +178,16 @@ def plan(plain, labelled, known):
     return order, schedule
 
 
-def search(echo=True):
-    """Enumerate every consistent key. Returns (survivors, history)."""
+def search(echo=True, without=()):
+    """Enumerate every consistent key. Returns (survivors, history).
+
+    `without` lists statements to leave out, to see what they contribute.
+    """
     text = corpus.callimahos()
     say = print if echo else (lambda *a: None)
     known = digits_from_counting(text[2])
     plain, labelled = constraints(text)
+    plain = [(n, item) for n, item in plain if item not in without]
     words = sorted(set(word for _, _, word in labelled))
     order, schedule = plan(plain, labelled, known)
     say("given by counting in (2): %s" % ", ".join(
@@ -237,7 +255,11 @@ def strongest(survivors):
     return [key for key in survivors if all(at_least_as_strong(key, other) for other in survivors)]
 
 
-def main():
+def main(argv=None):
+    """Print the report; the exit status is 1 unless the search returns `callimahos.KEY` alone."""
+    argparse.ArgumentParser(prog="python -m etdecode callimahos-blind",
+                            description=__doc__.split("\n")[0]).parse_args(argv)
+    prepare_output()
     print("BLIND SEARCH FOR THE CALLIMAHOS KEY")
     print("menu: %d roles per unknown symbol, plus the digit 0; bases %d to %d\n" % (len(MENU), BASES[0], BASES[-1]))
     survivors, _ = search()
@@ -252,16 +274,19 @@ def main():
     print("Keys with distinct meanings: %d" % len(canonical))
     best = strongest(canonical)
     print("Keys at least as strong as all the others: %d" % len(best))
+    agreed = len(best) == 1
     for found in best:
         reference = dict((s, r) for s, r in KEY.items() if s != "@")
         same = all(found.get(s) == r for s, r in reference.items())
+        agreed = agreed and same
         print("   base %s; the word meaning \"true\" is %s" % (found["base"], found["TRUE"]))
         print("   identical to callimahos.KEY, and so to the author's key (p. 109), on all %d symbols: %s"
               % (len(reference), "yes" if same else "NO"))
         if not same:
             print("   differences: %s" % ", ".join("%s: %s (KEY has %s)" % (s, found.get(s), r)
                                                    for s, r in sorted(reference.items()) if found.get(s) != r))
+    return 0 if agreed else 1
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

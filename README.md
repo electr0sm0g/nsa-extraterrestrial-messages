@@ -2,12 +2,14 @@
 
 In 1966 two NSA cryptologists, Lambros D. Callimahos and Howard H. Campaigne, published
 invented "messages from outer space" in the agency's *Technical Journal*. They are exercises
-in decipherment without a key and without a shared language. The journals were declassified
-decades later and are often passed around as intercepted alien signals.
+in decipherment without a key and without a shared language. The articles are marked
+"Unclassified", but they appeared in classified issues that NSA released decades later, and
+the messages in them are often passed around as intercepted alien signals.
 
-**They are not intercepted signals.** They are puzzles written by people, and the articles
-say so: Callimahos introduces his as transmissions that "could have come" from another
-planet, and Campaigne's key calls his own series "the exercise".
+**They are not intercepted signals.** They are puzzles written by people. Callimahos calls his
+"a message I have devised". Campaigne's article keeps up the fiction ("Recently a series of
+radio messages was heard coming from outer space"), and his key of 1969 calls the series "the
+exercise".
 
 This repository contains:
 
@@ -22,7 +24,7 @@ This repository contains:
 |---|---|---|
 | **Oliver's pictogram** (Callimahos 1966, Figs. 1–2) | 1271 bits = a raster of 41 × 31 cells | Decoded. The printed bit string contains 11 misprinted bits, located here. |
 | **Callimahos's transmissions** (1966, Fig. 3) | 30 transmissions in 32 symbols | 120 of 120 checks pass. The key agrees with the author's on all 32 symbols and 15 code words. A blind search recovers the same key. |
-| **Campaigne's series** (1966 and 1969) | 31 series in 21 letters, 260 statements | 256 statements are true, three of them once a one-letter garble is corrected; 3 are false as written; 1 cannot be decided. Five points that the author's own key leaves open or gets wrong are settled. |
+| **Campaigne's series** (1966 and 1969) | 31 series in 21 letters, with 260 statements in series 3 to 31 | 256 statements are true, three of them once a one-letter garble is corrected; 3 are false as written; 1 cannot be decided. Five points that the author's own key leaves open or gets wrong are settled. |
 
 ![Oliver's pictogram, decoded: 41 columns by 31 rows](results/pictogram.svg)
 
@@ -35,11 +37,11 @@ No installation and no dependencies. Python 3.9 or later. Where the interpreter 
 python3 -m etdecode pictogram          # the raster picture and the Fig. 1 misprints
 python3 -m etdecode callimahos         # the 30 transmissions, statement by statement
 python3 -m etdecode callimahos-blind   # key recovery by exhaustive search (about 35 s)
-python3 -m etdecode campaigne          # the 31 series, statement by statement (about 20 s)
-python3 -m etdecode campaigne-blind    # is Campaigne's key forced? (about 15 s)
+python3 -m etdecode campaigne          # the 31 series, statement by statement (about 30 s)
+python3 -m etdecode campaigne-blind    # is Campaigne's key forced? (about 20 s)
 python3 -m etdecode all                # everything
 python3 -m etdecode.solutions          # the section "The solutions in full" of this README
-python3 -m unittest discover -s tests  # asserts the main results quoted here and in docs/ (about a minute)
+python3 -m unittest discover -s tests  # asserts the main results quoted here and in docs/ (about two minutes)
 ```
 
 ## What the messages say
@@ -60,11 +62,11 @@ the diagonal and the fish-like shape are read by eye:
 | Four corner dots | corners | frame of the picture |
 | Circle, then eight dots below it | left edge | a star and its eight planets |
 | Marker dot + binary digits beside each planet | left edge | the numbers 1 to 8, least significant bit first |
-| Three "atoms" with 1, 6 and 8 electrons | top row | hydrogen, carbon, oxygen |
+| Three "atoms" with 1, 6 and 8 electrons | top, rows 1–7 | hydrogen, carbon, oxygen |
 | Wavy line joined to planet 3 by a diagonal, fish-like shape under it | rows 9–14 | the third planet has water and marine life |
 | Left-hand figure, arm on the row of planet 4 | rows 15–30 | "we live on the fourth planet" |
-| Numeral 6 above the raised hand of the right-hand figure | row 13 | six fingers (Callimahos infers base 12) |
-| Bracket spanning the tallest figure, numeral 11 in the middle | right edge | height = 11 units; with a 21 cm wavelength, about 2.3 m |
+| Numeral 6 above the raised hand of the right-hand figure | row 13 | six fingers on each hand, so perhaps base 12 (Callimahos) |
+| Bracket spanning the two adult figures, numeral 11 in the middle | right edge | height = 11 units; with a 21 cm wavelength, about 2.3 m |
 
 **New here:** the bit string printed as Fig. 1 does not decode to the drawing printed as
 Fig. 2. Fig. 1 has 261 ones, Fig. 2 has 250 dots. The 11 extra bits lie in raster rows 8 to
@@ -96,12 +98,13 @@ The key (`K` = +, `L` = =, `M` = −, `N` = 0, `O` = ×, `P` = ÷, `Q` = recipro
 was recovered from the cipher text and afterwards compared with the author's solution page.
 The two agree on every symbol and every code word.
 
-The author's solution is a one-page key. It does not read the transmissions. The program
-does: it reads all of them and passes **120 of 120 checks**. A separate
-program, given no key at all, tries each unknown symbol in 35 roles and each base from
-2 to 16. Twelve keys survive. They differ only where truth cannot decide (`>` against `≥`
-and `≠`, `<` against `≤`, and one way of writing division), and the strongest of them is the
-author's key. Details: [docs/callimahos-transmissions.md](docs/callimahos-transmissions.md).
+The author's solution is a one-page key. It does not read the transmissions. The program does:
+it reads all of them and passes **120 of 120 checks**. A separate program is given the digits
+that transmission 2 defines by counting and the use of `@`, but no key. It tries each of the 21
+other symbols in 35 roles, and each base from 2 to 16. Twelve keys survive. They differ only
+where truth cannot decide (`>` against `≥` and `≠`, `<` against `≤`, and one way of writing
+division), and the strongest of them is the author's key. Details:
+[docs/callimahos-transmissions.md](docs/callimahos-transmissions.md).
 
 ### 3. Campaigne's 31 series
 
@@ -122,9 +125,9 @@ notation with no separators between words: `LFKAKBC` is `= 6 + 1 + 2 3`, that is
 | 31 | the periodic table: 98 elements placed in 7 periods and 18 columns |
 
 Because nothing separates the words, a statement can have many syntactic readings (up to
-28 here). The program enumerates all of them and model-checks each one; series 29
-(sequences) and 31 (the periodic table) have checks of their own. Of the 260 statements of
-series 3 to 31, **253 are true as printed**, **3 are true once a one-letter garble is
+28 here). The program enumerates all of them, with words of any length, and model-checks each
+one; no statement has two true readings. Series 29 (sequences) and 31 (the periodic table)
+have checks of their own. Of the 260 statements of series 3 to 31, **253 are true as printed**, **3 are true once a one-letter garble is
 corrected** (one in series 30, two in series 31), **1 cannot be decided**, because its word
 `KSPV` occurs nowhere else, and **3 are false as written**:
 
@@ -140,7 +143,7 @@ computation the fifth:
 
 | Question | Answer | Evidence |
 |---|---|---|
-| `H p q`: "implies", "follows from" or "is equivalent to"? | p implies q | 125 of 128 true, against 112 and 112 |
+| `H p q`: "implies", "is a consequence of" or "is equivalent to"? | p implies q | 125 of 128 true, against 110 and 110 |
 | `U`: `<` or `≤`? | strict `<` | 125 against 124; `QUBB` says "not 2 < 2" |
 | `JNV`, `UV`, `TV` on sets | "is contained in", intersection, union | 37 of 37 true; the 1969 reading ("contains", union, intersection) gives 31 |
 | Is 0 a member of `JAV`? | yes: `JAV` is {0, 1, 2, …} | `NKVNJAV` states it; the 1969 key says "positive integers" |
@@ -205,10 +208,10 @@ Numerals are written least significant bit first, after a marker dot. Rows and c
 | row 26, columns 1–4: `1110` | 7 | planet 7 (marker dot in column 0, the planet itself in column 5) |
 | row 29, columns 1–4: `0001` | 8 | planet 8 (marker dot in column 0, the planet itself in column 5) |
 | row 13, above the right-hand figure: `011` | 6 | fingers of the raised hand |
-| row 22, beside the bracket: `1101` | 11 | height of the figure spanned by the bracket (rows 15–30), in wavelengths |
-| left atom, top rows | 1 | electrons around the nucleus: hydrogen |
-| middle atom, top rows | 6 | electrons around the nucleus: carbon |
-| right atom, top rows | 8 | electrons around the nucleus: oxygen |
+| row 22, beside the bracket: `1101` | 11 | height of the adult figures, spanned by the bracket (rows 15–30), in wavelengths |
+| left atom, at the top | 1 | electrons around the nucleus: hydrogen |
+| middle atom, at the top | 6 | electrons around the nucleus: carbon |
+| right atom, at the top | 8 | electrons around the nucleus: oxygen |
 
 The 11 bits to clear in Fig. 1 as printed (lines of 40 digits, counted from 1): line 9, columns 25–26; line 11, columns 1–2, 7–8, 13–14, 19, 25, 31.
 
@@ -768,13 +771,14 @@ so "new" below means "we found no earlier publication", not "certainly first".
 
 **Already published**
 
-- The interpretation of Oliver's picture: it is in Callimahos's article.
+- The interpretation of Oliver's picture: it is in Callimahos's article. We did not search
+  for earlier printed accounts of it.
 - Callimahos's key, his 15 code words and his two sample questions: journal p. 109, hosted
   by NSA. The compilation this work started from lacks that page, so the key here was
   found independently; it adds nothing to the author's key.
 - Campaigne's key (1969), including the garbles he flagged himself (the stray `A` in series
-  26; in series 31 a repeated `N`, which is the garble `BLANN`, and a dropped `V`) and his
-  doubt about `JNV`.
+  26; in series 31 a repeated `N`, which is the garble `BLANN`), his doubt about `JNV` and,
+  in section 22, the reading of `U` as strict `<`.
 - An independent reading of Campaigne's messages by Doug Webber (2013), who identified
   `JR` as the period and `JO` as the column of the periodic table, and the bound that stops
   at 17 instead of 18. He also lists the `BLANN` garble.
@@ -795,8 +799,9 @@ so "new" below means "we found no earlier publication", not "certainly first".
 ## Errors in the source documents
 
 All are listed with positions in [docs/errata.md](docs/errata.md). In brief: 11 misprinted
-bits in Callimahos's Fig. 1; three false statements and six garbles in Campaigne's
-messages; the five points of his 1969 key discussed above, and two smaller slips in it.
+bits and one word in Callimahos's article; in Campaigne's messages three false statements, four
+one-letter garbles (one of them in a false statement) and two looser points; in his 1969 key
+the five points discussed above and five smaller slips.
 
 ## How the checking works
 
@@ -839,7 +844,7 @@ author and with the same method:
   Journal*, Vol. XI, No. 1 (Winter 1966), pp. 79–86, solution on p. 109.
   [NSA copy](https://www.nsa.gov/portals/75/documents/news-features/declassified-documents/ufo/communication_with_et.pdf).
 - H. H. Campaigne, "Extraterrestrial Intelligence", *NSA Technical Journal*, Vol. XI, No. 2
-  (Spring 1966), from p. 101.
+  (Spring 1966), pp. 101–102.
 - H. H. Campaigne, "Key to the Extraterrestrial Messages", *NSA Technical Journal*,
   Vol. XIV, No. 1 (Winter 1969), pp. 13–23.
 - R. A. Freitas Jr., *Xenology* (1979), [section 24.2.4](https://www.xenology.info/Xeno/24.2.4.htm).

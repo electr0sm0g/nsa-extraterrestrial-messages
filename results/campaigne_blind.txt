@@ -25,15 +25,15 @@ the forced roles are those of campaigne.BASELINE: yes
 PART 2. H, UV, TV and HV as each of the 16 binary truth functions
 (statements of series 3 to 28 and 30 that contain the symbol; true statements out of the total)
 
-   H   in 44 statements
+   H   in 44 statements, of which 44 are true under some functions and false under others
         42 / 44   TTTT  always true            (excluded by Part 1: series 16 needs H false for a true p and a false q)
         42 / 44   TFTT  p implies q            <- campaigne.BASELINE
-        29 / 44   TTFT  q implies p            (excluded by Part 1: series 16 needs H false for a true p and a false q)
-        29 / 44   TFFT  p if and only if q  
-         7 / 44   TTTF  p or q                 (excluded by Part 1: series 16 needs H false for a true p and a false q)
+        27 / 44   TTFT  q implies p            (excluded by Part 1: series 16 needs H false for a true p and a false q)
+        27 / 44   TFFT  p if and only if q  
+         4 / 44   TTTF  p or q                 (excluded by Part 1: series 16 needs H false for a true p and a false q)
        best of the 4 admissible functions: p implies q; unique: yes; it is the meaning in BASELINE: yes
 
-   UV  in 15 statements
+   UV  in 15 statements, of which 8 are true under some functions and false under others
         14 / 15   TTTF  p or q                 <- campaigne.BASELINE
         13 / 15   TTTT  always true         
         12 / 15   FTTF  exclusive or        
@@ -41,20 +41,29 @@ PART 2. H, UV, TV and HV as each of the 16 binary truth functions
          9 / 15   TTFF  p (ignores q)       
        best of the 16 admissible functions: p or q; unique: yes; it is the meaning in BASELINE: yes
 
-   TV  in 27 statements
+   TV  in 27 statements, of which 12 are true under some functions and false under others
         27 / 27   TFFF  p and q                <- campaigne.BASELINE
         23 / 27   FFFF  always false        
-        22 / 27   TFFT  p if and only if q  
-        19 / 27   TFTT  p implies q         
-        19 / 27   TFTF  q (ignores p)       
+        21 / 27   TFFT  p if and only if q  
+        18 / 27   TTTT  always true         
+        18 / 27   TTTF  p or q              
        best of the 16 admissible functions: p and q; unique: yes; it is the meaning in BASELINE: yes
 
-   HV  in 3 statements
+   HV  in 3 statements, of which 3 are true under some functions and false under others
          3 / 3    TFFT  p if and only if q     <- campaigne.BASELINE
          2 / 3    TTTT  always true         
          2 / 3    TTFT  q implies p         
          1 / 3    TTTF  p or q              
          1 / 3    TFTT  p implies q         
        best of the 16 admissible functions: p if and only if q; unique: yes; it is the meaning in BASELINE: yes
+
+PART 3. H, UV, TV and HV varied together
+(the 52 statements in which at least one of them joins two statements; 4 x 16 x 16 x 16 = 16384 combinations)
+     49 / 52   H: p implies q; UV: p or q; TV: p and q; HV: p if and only if q
+     48 / 52   H: p implies q; UV: p or q; TV: p and q; HV: always true
+     48 / 52   H: p implies q; UV: p or q; TV: p and q; HV: q implies p
+     47 / 52   H: p implies q; UV: always true; TV: p and q; HV: p if and only if q
+     47 / 52   H: p implies q; UV: p or q; TV: p and q; HV: p or q
+    best: 1 combination; it is the published one: yes; runner-up: 48 true
 
 etdecode 1.0.0 -- Etienne Lacoche <etienne.lacoche@pm.me>

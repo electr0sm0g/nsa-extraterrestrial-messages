@@ -19,12 +19,14 @@ Run:  python -m etdecode.callimahos
 Author:  Etienne Lacoche
 Contact: etienne.lacoche@pm.me
 """
+import argparse
 import cmath
 import math
 import re
+import sys
 from fractions import Fraction
 
-from . import corpus
+from . import corpus, prepare_output
 
 # ---------------------------------------------------------------------------
 # The key
@@ -276,8 +278,18 @@ UNARY = {
 }
 
 
+def _close(x, y):
+    return abs(complex(x) - complex(y)) < 1e-9
+
+
 def _equal(a, b):
-    return any(abs(complex(x) - complex(y)) < 1e-9 for x in _as_list(a) for y in _as_list(b))
+    """A single number may be one of several values ("the square root of 25 is -5");
+    two lists of values ("the square root of 25 is plus or minus 5") must be the same list."""
+    xs, ys = _as_list(a), _as_list(b)
+    if len(xs) > 1 and len(ys) > 1:
+        return (all(any(_close(x, y) for y in ys) for x in xs)
+                and all(any(_close(x, y) for x in xs) for y in ys))
+    return any(_close(x, y) for x in xs for y in ys)
 
 
 def _first_real(a):
@@ -464,6 +476,24 @@ def is_prime(n):
     return n > 1 and all(n % d for d in range(2, int(n ** 0.5) + 1))
 
 
+def brackets_match(statement):
+    """Is every "(" closed by ")" and every "[" by "]"? The evaluator itself knows only "open" and "close"."""
+    waiting = []
+    for symbol in statement:
+        if symbol in "W¢":
+            waiting.append({"W": "X", "¢": "#"}[symbol])
+        elif symbol in "X#" and (not waiting or waiting.pop() != symbol):
+            return False
+    return not waiting
+
+
+def rounds_to(statement, constant):
+    """Is the decimal that ends `statement` the constant, correct to the last digit printed?"""
+    decimal = statement.split()[-1]
+    places = len(decimal.partition("R")[2])
+    return places > 0 and abs(float(tokenize(decimal)[0][1]) - constant) <= 0.5 * 10.0 ** -places
+
+
 # ---------------------------------------------------------------------------
 # Verification, transmission by transmission
 # ---------------------------------------------------------------------------
@@ -481,9 +511,14 @@ class Report(object):
         self.checks.append((transmission, what, bool(passed)))
         return passed
 
-    def statement(self, transmission, statement, env=None, expect=True, note=""):
-        truth, values, open_ended = evaluate(statement, KEY, env)
-        passed = self.record(transmission, statement, truth == expect)
+    def statement(self, transmission, statement, env=None, expect=True, note="", also=True):
+        """Record one statement. `env` may be a list: the statement must then hold with each set of
+        values. `also` is a further condition that the check has to meet."""
+        outcomes = [evaluate(statement, KEY, values) for values in (env if isinstance(env, list) else [env])]
+        truth, values, open_ended = outcomes[0]
+        passed = self.record(transmission, statement,
+                             also and brackets_match(statement)
+                             and all(outcome[0] == expect for outcome in outcomes))
         self.say("   %-44s %-42s %s%s" % (statement, translate(statement), "ok" if passed else "FAILED",
                                           ("   " + note) if note else ""))
         return truth, values, open_ended
@@ -508,7 +543,7 @@ def verify(echo=True):
     for item in statements(text[2]):
         strokes, symbol = [part.strip() for part in item.split(",")]
         count, value = len(strokes.split()), tokenize(symbol)[0][1]
-        ok = report.record(2, item, count == value)
+        ok = report.record(2, item, count == value and set(strokes.split()) == {"A"})
         say("   %-24s %2d strokes -> %s = %d   %s" % (item, count, symbol, value, "ok" if ok else "FAILED"))
 
     titles = {3: "addition and equality", 4: "subtraction, negative numbers", 5: "zero",
@@ -538,7 +573,7 @@ def verify(echo=True):
     ok = report.record(18, series, open_ended and first_five and abs(limit - announced) < 1e-6)
     say("      1 - 1/3 + 1/5 - 1/7 + ... over 2,000,000 terms = %.7f; pi/4 = %.7f   %s"
         % (limit, math.pi / 4, "ok" if ok else "FAILED"))
-    report.statement(18, value)
+    report.statement(18, value, note="(π to the last digit printed)", also=rounds_to(value, math.pi))
 
     say("\n(19) the series for e")
     series, value = statements(text[19])
@@ -549,9 +584,10 @@ def verify(echo=True):
     say("   %s" % series)
     say("      %s ..." % translate(series))
     say("      the terms sent are the first five of 1 + 1/1! + 1/2! + ...: %s" % ("yes" if first_five else "NO"))
-    ok = report.record(19, series, open_ended and first_five and abs(limit - announced) < 1e-9)
+    ok = report.record(19, series, open_ended and first_five and brackets_match(series)
+                       and abs(limit - announced) < 1e-9)
     say("      1 + 1/1! + 1/2! + 1/3! + 1/4! + ... = %.7f; e = %.7f   %s" % (limit, math.e, "ok" if ok else "FAILED"))
-    report.statement(19, value)
+    report.statement(19, value, note="(e to the last digit printed)", also=rounds_to(value, math.e))
 
     say("\n(20) a second pair of brackets, ¢ ... #")
     for item in statements(text[20]):
@@ -567,16 +603,18 @@ def verify(echo=True):
     for question, answer in zip(items[0::2], items[1::2]):
         _, values, _ = evaluate(answer)
         say("   %-44s %s" % (question, translate(question)))
-        report.statement(22, answer, note="-> here [001] stands for %s" % show_number(_as_list(values[1])[0]))
+        report.statement(22, answer, note="-> here [001] stands for %s" % show_number(_as_list(values[1])[0]),
+                         also=question == answer.rpartition(" L ")[0] + " L ¢ @NNA #")     # the same left side
 
     say("\n(23) words 002 and 003: each statement is followed by a verdict")
     items = statements(text[23])
     verdicts = {}
     for item, verdict in zip(items[0::2], items[1::2]):
-        word = re.search(r"@(\w+)", verdict).group(1)
+        label = re.match(r"^¢ @(\w+) #$", verdict)
+        word = label.group(1) if label else verdict
         truth, _, _ = evaluate(item)
         verdicts.setdefault(word, set()).add(truth)
-        say("   %-26s %-28s computed: %-5s   message says: [%s]" % (item, translate(item), truth, WORDS[word]))
+        say("   %-26s %-28s computed: %-5s   message says: [%s]" % (item, translate(item), truth, WORDS.get(word, word)))
     ok = report.record(23, "verdicts", verdicts == {"NNB": {True}, "NNC": {False}})
     say("   002 always follows a true statement and 003 a false one: %s" % ("ok" if ok else "FAILED"))
 
@@ -584,14 +622,21 @@ def verify(echo=True):
     bare = re.sub(r"¢ @\w+ #", " ", text[24])
     numbers = [int(tok[1]) for tok in tokenize(bare.replace(".", " ").replace("L", " ").replace(",", " "))]
     first_primes = [n for n in range(2, 100) if is_prime(n)][:len(numbers) - 1]
-    ok = report.record(24, "primes", numbers[:-1] == first_primes and is_prime(numbers[-1]))
+    labelled = all(re.match(r"^[^@]+ ¢ @NND #$", item) for item in statements(text[24]))
+    ok = report.record(24, "primes", labelled and numbers[:-1] == first_primes and is_prime(numbers[-1]))
     say("   numbers called [004]: %s" % numbers)
     say("   the first %d primes in order, then one more prime, %d: %s"
         % (len(first_primes), numbers[-1], "ok" if ok else "FAILED"))
 
-    say("\n(25)-(26) words 005 to 008: the formulas hold numerically (checked with radius 3)")
-    r = Fraction(3)
-    env = {"A": r, "NNG": r, "NNE": 2 * math.pi * 3, "NNF": math.pi * 9, "NNH": 4.0 / 3 * math.pi * 27}
+    # Two radii that make no two of the formulas coincide (with r = 3, for example, 4/3 πr³ = 4πr²)
+    radii = (Fraction(7, 3), Fraction(11, 5))
+
+    def circle(variable, r):
+        return {variable: r, "NNG": r, "NNE": 2 * math.pi * r, "NNF": math.pi * r ** 2,
+                "NNH": 4.0 / 3 * math.pi * r ** 3}
+
+    say("\n(25)-(26) words 005 to 008: the formulas hold numerically (checked with radius 7/3 and 11/5)")
+    env = [circle("A", r) for r in radii]
     for item in statements(text[25]) + statements(text[26]):
         report.statement(25, item, env)
 
@@ -609,23 +654,25 @@ def verify(echo=True):
     say("\n(28) @A, @B, @C: variables")
     items = statements(text[28])
     for equation, solution in zip(items[0:6:2], items[1:6:2]):
-        value = tokenize(solution)[-1][1]
-        report.statement(28, equation, {"A": value}, note="with the announced value [a] = %s" % show_number(value))
+        name, value = re.search(r"@(\w+)", equation).group(1), tokenize(solution)[-1][1]
+        report.statement(28, equation, {name: value}, note="with the announced value [a] = %s" % show_number(value),
+                         also=solution.startswith("¢ @%s # L " % name))        # the same variable
     for item in items[6:]:
         say("   %s\n      %s" % (item, translate(item)))
     lists = [re.match(r"^¢ @(\w) # L (.*)$", item).groups() for item in items[6:]]
     entries = [entry.strip() for entry in lists[0][1].split(",")]
     sample = [_as_list(evaluate("%s L %s" % (entry, entry))[1][0])[0] for entry in entries[:5]]
     ok = report.record(28, "lists", [name for name, _ in lists] == ["A", "B", "C"]
-                       and len(set(body for _, body in lists)) == 1 and sample[2] == -sample[1]
+                       and len(set(body for _, body in lists)) == 1
+                       and sample == [1, Fraction(77, 100), Fraction(-77, 100), Fraction(10, 3), math.pi]
                        and entries[5:] == ["K", "M", "¢ @NNI #"])
     say("      -> a variable may be 1, .77, -.77, 10/3, pi, positive, negative, and so on")
-    say("      the three lists are the same, and name a number, its negative, both signs and \"etc.\": %s"
+    say("      the three lists are the same, and name exactly these values, both signs and \"etc.\": %s"
         % ("ok" if ok else "FAILED"))
 
-    say("\n(29) the same formulas with another variable, then the rectangle (checked with c = 3, d = 5)")
-    env = {"B": r, "NNE": 2 * math.pi * 3, "NNF": math.pi * 9, "C": Fraction(3), "D": Fraction(5),
-           "NAN": Fraction(16), "NAA": Fraction(15)}
+    say("\n(29) the same formulas with another variable, then the rectangle (checked with two sets of values)")
+    env = [dict(circle("B", r), C=c, D=d, NAN=2 * (c + d), NAA=c * d)
+           for r, c, d in zip(radii, (Fraction(3), Fraction(13, 7)), (Fraction(5), Fraction(8, 3)))]
     for item in statements(text[29]):
         report.statement(29, item, env)
 
@@ -633,8 +680,8 @@ def verify(echo=True):
     read = set()
     for item in statements(text[30]):
         say("   %-44s %s" % (item, translate(item)))
-        names = re.findall(r"@(\w+)", item)
-        read.add((names[0], (names[1], names[2])))
+        names = re.match(r"^¢ @(\w+) # L ¢ @(\w+) #, ¢ @(\w+) #$", item)
+        read.add((names.group(1), names.groups()[1:]) if names else item)
     grid = {("NNE", ("NAB", "NAC")), ("NNF", ("NAD", "NAC")), ("NAN", ("NAB", "NAE")), ("NAA", ("NAD", "NAE"))}
     ok = report.record(30, "grid", read == grid)
     say("      the 2 x 2 grid {perimeter, area} x {circle, rectangle} agrees with (25) and (29): %s"
@@ -771,7 +818,11 @@ def author_formulations(echo=True):
     return ok
 
 
-def main():
+def main(argv=None):
+    """Print the report; the exit status is 1 when a check fails."""
+    argparse.ArgumentParser(prog="python -m etdecode callimahos",
+                            description=__doc__.split("\n")[0]).parse_args(argv)
+    prepare_output()
     line = "=" * 100
     print(line + "\nKEY TO THE 32 SYMBOLS\n" + line)
     for symbol in "ABCDEFGHIJKLMNOPQRSTUVWXYZ*&$¢#@":
@@ -796,6 +847,7 @@ def main():
     print("\n" + line + "\nCOMPARISON WITH THE AUTHOR'S SOLUTION (journal p. 109)\n" + line)
     print("The key above was recovered from the cipher text before p. 109 was consulted.")
     symbols, words = compare_with_author()
+    agreement = all(row[3] for row in symbols)
     print("   symbol   this key          p. 109")
     for symbol, ours, theirs, agree in symbols:
         print("   %-8s %-17s %-17s %s" % (symbol, ours, theirs, "same" if agree else "DIFFERENT"))
@@ -808,12 +860,13 @@ def main():
 
     print("\n" + line + "\nFOOTNOTE 5 OF THE ARTICLE: two questions \"for transmission to them\"\n" + line)
     print("A. The author's formulations\n")
-    author_formulations()
+    author = author_formulations()
     print("\nB. Ours, written before p. 109 was consulted. They use only idioms taught by the message:")
     print("a variable's range as a list ending in \"etc.\" (transmission 28), \"X = [004]\" for")
     print("\"X is prime\" (24), and a final [001] asking for the answer (22-23).\n")
-    fermat_goldbach()
+    ours = fermat_goldbach()
+    return 0 if not report.failures and agreement and author and ours else 1
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

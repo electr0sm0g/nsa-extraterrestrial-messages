@@ -4,9 +4,9 @@ The language is prefix (Polish) notation written without any separator, so
 even the division into words is ambiguous. This module
 
 1. enumerates EVERY syntactic reading of each statement,
-2. model-checks each reading: exact rationals, a few surds, booleans and
-   small sets are substituted for the variables, under every assignment of
-   types to variables,
+2. model-checks each reading: exact rationals, a few square roots, booleans
+   and small sets are substituted for the variables, under every assignment
+   of types to variables,
 3. keeps the reading that makes the statement true, or reports the statement
    as false with a counterexample and, when one exists, the one-symbol
    correction that would make it true. A statement that the source garbles by
@@ -34,7 +34,7 @@ import re
 import sys
 from fractions import Fraction
 
-from . import corpus
+from . import corpus, prepare_output
 
 sys.setrecursionlimit(10000)
 
@@ -105,7 +105,7 @@ def arity(role):
 # Values
 # ---------------------------------------------------------------------------
 class Skip(Exception):
-    """This assignment lies outside what can be computed exactly (0/0, a surd in a sum ...)."""
+    """This assignment lies outside what can be computed exactly (0/0, √2 + √3, 2^(1/2) ...)."""
 
 
 class TypeMismatch(Exception):
@@ -121,19 +121,27 @@ UNDEFINED = Undefined()
 
 
 class Surd(object):
-    """A square root of k, for k not a rational square (irrational) or k < 0 (imaginary)."""
+    """a + b√k with a, b rational, b not 0 and k one of 2, 3, 5 (irrational) or -1 (imaginary).
 
-    def __init__(self, k, sign=1):
-        self.k, self.sign = Fraction(k), sign
+    Sums, products and quotients within one k are exact; two different k are not mixed.
+    """
+
+    def __init__(self, k, b=1, a=0):
+        self.k, self.b, self.a = k, Fraction(b), Fraction(a)
+        self.hash = hash((self.k, self.b, self.a))
 
     def __eq__(self, other):
-        return isinstance(other, Surd) and (self.k, self.sign) == (other.k, other.sign)
+        return isinstance(other, Surd) and (self.k, self.b, self.a) == (other.k, other.b, other.a)
 
     def __hash__(self):
-        return hash((self.k, self.sign))
+        return self.hash
+
+    def __float__(self):
+        return float(self.a) + float(self.b) * self.k ** 0.5
 
     def __repr__(self):
-        return "%s√(%s)" % ("-" if self.sign < 0 else "", self.k)
+        root = "%s√(%s)" % ({1: "", -1: "-"}.get(self.b, "%s×" % self.b), self.k)
+        return root if self.a == 0 else "%s + %s" % (self.a, root)
 
 
 class Listing(frozenset):
@@ -155,8 +163,11 @@ class NumberSet(object):
 
 
 SETS = {"JAV": NumberSet("JAV", 0), "JOV": NumberSet("JOV", 1), "JEV": NumberSet("JEV", 2)}
-UNIVERSE = frozenset([1, 2, 3])
-SUBSETS = [frozenset(c) for r in range(4) for c in itertools.combinations([1, 2, 3], r)]
+# Set variables range over the subsets of a universe with one natural, one other rational and one
+# irrational member, so that no set variable is contained in ℕ or in ℚ by accident.
+MEMBERS = (Fraction(1), Fraction(1, 2), Surd(2))
+UNIVERSE = frozenset(MEMBERS)
+SUBSETS = [frozenset(c) for r in range(4) for c in itertools.combinations(MEMBERS, r)]
 DOMAIN = {
     "num": [Fraction(x) for x in (-3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9)] + [Fraction(1, 2), Fraction(-1, 2)]
            + [Surd(2), Surd(3), Surd(5), Surd(-1)],
@@ -174,6 +185,48 @@ def is_number(x):
     return isinstance(x, (Fraction, Surd, Undefined))
 
 
+@functools.lru_cache(maxsize=1 << 16)
+def _surd_arithmetic(role, a, b):
+    """add, sub, mul, div and natural powers in the field of the numbers x + y√k, for one k."""
+    if role == "pow":
+        if isinstance(b, Surd) or b.denominator != 1 or not 0 <= b <= 64:
+            raise Skip()
+        power = Fraction(1)
+        for _ in range(int(b)):
+            power = arithmetic("mul", power, a)
+        return power
+    if isinstance(a, Surd) and isinstance(b, Surd) and a.k != b.k:
+        raise Skip()
+    k = a.k if isinstance(a, Surd) else b.k
+    (p, q), (r, s) = [(x.a, x.b) if isinstance(x, Surd) else (x, Fraction(0)) for x in (a, b)]
+    if role == "div":                                 # multiply by the conjugate of the divisor
+        norm = r * r - k * s * s
+        if norm == 0:
+            return UNDEFINED
+        role, r, s = "mul", r / norm, -s / norm
+    if role == "add":
+        x, y = p + r, q + s
+    elif role == "sub":
+        x, y = p - r, q - s
+    elif role == "mul":
+        x, y = p * r + k * q * s, p * s + q * r
+    else:
+        raise Skip()
+    return Surd(k, y, x) if y else x
+
+
+def _sign(x):
+    """The sign of a real number x + y√k, computed exactly."""
+    if isinstance(x, Surd):
+        if x.k < 0:
+            raise Skip()                              # imaginary numbers are not ordered
+        if x.a * x.b >= 0:
+            return 1 if x.b > 0 else -1
+        larger = x.a if x.a * x.a > x.k * x.b * x.b else x.b
+        return 1 if larger > 0 else -1
+    return (x > 0) - (x < 0)
+
+
 def arithmetic(role, a, b):
     if not (is_number(a) and is_number(b)):
         raise TypeMismatch()
@@ -182,9 +235,7 @@ def arithmetic(role, a, b):
     if role in ("rsub", "rdiv", "rpow"):
         role, a, b = role[1:], b, a
     if isinstance(a, Surd) or isinstance(b, Surd):
-        if role == "pow" and isinstance(a, Surd) and b == 2:
-            return a.k
-        raise Skip()
+        return _surd_arithmetic(role, a, b)
     if role == "add":
         return a + b
     if role == "sub":
@@ -217,9 +268,8 @@ def compare(role, a, b):
             raise Skip()
         if role in ("eq", "ne"):
             return (a == b) == (role == "eq")
-        if not (isinstance(a, Fraction) and isinstance(b, Fraction)):
-            raise Skip()
-        return {"lt": a < b, "gt": a > b, "le": a <= b, "ge": a >= b}[role]
+        difference = _sign(arithmetic("sub", a, b))
+        return {"lt": difference < 0, "gt": difference > 0, "le": difference <= 0, "ge": difference >= 0}[role]
     if role in ("eq", "ne") and ((isinstance(a, bool) and isinstance(b, bool))
                                  or (isinstance(a, frozenset) and isinstance(b, frozenset))):
         return (a == b) == (role == "eq")
@@ -362,11 +412,9 @@ def readings(text, sem=BASELINE, limit=4000):
                 items = tuple(("num", Fraction(symbol_value(d, sem)), d) for d in text[i:k])
                 out.append((("set", items), k + 3))
             out.append((("num", Fraction(value), symbol), i + 1))
-        for length in range(1, 5):                                  # word: 1 to 4 letters + V
-            if i + length < n and text[i + length] == "V" and "V" not in text[i:i + length]:
-                name = text[i:i + length + 1]
-                if name not in RESERVED:
-                    out.append((("var", name), i + length + 1))
+        end = text.find("V", i)                                     # word: the letters up to the next V
+        if end > i and text[i:end + 1] not in RESERVED:
+            out.append((("var", text[i:end + 1]), end + 1))
         return tuple(out[:limit])
 
     return [tree for tree, end in parse(0) if end == n]
@@ -578,7 +626,7 @@ def polish(node):
 def show_env(env):
     def one(value):
         if isinstance(value, frozenset):
-            return "{" + ",".join(str(x) for x in sorted(value)) + "}"
+            return "{" + ",".join(show_number(x) for x in sorted(value, key=float)) + "}"
         if isinstance(value, bool):
             return "true" if value else "false"
         return show_number(value)
@@ -709,8 +757,9 @@ def series_29(statements, say=print):
                 % (text, SET_NAME[name], announced, samples[0], samples[1], samples[2], "ok" if ok else "FAILED"))
         else:
             ok = abs(samples[2] - samples[1]) < 1e-3 and conforming
-            say("   %-28s (lim %s) ∈ ℝ   [n = 10^2, 10^4, 10^6: %.6f, %.6f, %.6f -> 1/e = %.6f]   %s"
-                % (text, SET_NAME[name], samples[0], samples[1], samples[2], math.exp(-1), "ok" if ok else "FAILED"))
+            limit = "1/e = %.6f" % math.exp(-1) if abs(samples[2] - math.exp(-1)) < 1e-6 else "not identified"
+            say("   %-28s (lim %s) ∈ ℝ   [n = 10^2, 10^4, 10^6: %.6f, %.6f, %.6f -> %s]   %s"
+                % (text, SET_NAME[name], samples[0], samples[1], samples[2], limit, "ok" if ok else "FAILED"))
         say("   %28s   all sample terms are instances of the general term: %s" % ("", "yes" if conforming else "NO"))
         results.append([text, ok])
     return [tuple(row) for row in results]
@@ -796,9 +845,12 @@ def series_31(statements, say=print):
             ok = rest == "" and numbers == list(range(1, size_of[words[0][0]] + 1))
             reading = "{%s%d ... %s%d} ⊆ CHA   (%d words, numbered 1 to %d without a gap)" % (
                 words[0][0], numbers[0], words[0][0], numbers[-1], len(numbers), numbers[-1])
-        elif text.startswith("HTVUNAVUAVBBT"):
-            ok = text == "HTVUNAVUAVBBTJNVJOAVVCHAV"
-            reading = "(0 < a and a < %d) ⇒ JO[a] ∈ CHA   (a variable index inside a word: JO·AV·V)" % octal("BB")
+        elif re.match(r"^HTVU[A-GN]AVUAV[A-GN]+TJNVJOAVVCHAV$", text):
+            match = re.match(r"^HTVU([A-GN])AVUAV([A-GN]+)TJNVJOAVVCHAV$", text)
+            low, high = octal(match.group(1)), octal(match.group(2))
+            covered = [a for a in range(1, 100) if low < a < high]
+            ok = bool(covered) and all(1 <= a <= size_of["JO"] for a in covered)
+            reading = "(%d < a and a < %d) ⇒ JO[a] ∈ CHA   (a variable index inside a word: JO·AV·V)" % (low, high)
             note = "strict bound: the rule covers JO1 to JO17; JO18 is asserted separately (JNVJOBBVCHAV)"
         elif text.startswith("HVTV"):
             match = re.match(r"^HVTVQ(U?)AV([A-GN]+?)(T?)QU([A-GN]+)TAVJNVBLAVVJR([A-G])V$", text)
@@ -990,25 +1042,27 @@ def score(checked, sem, series_list):
 LOGIC_SERIES = list(range(15, 29)) + [30]
 
 
+def has_numeral(tree):
+    """Does the reading contain a numeral ending in T? (The letter T also occurs in the word TV.)"""
+    if tree[0] == "num":
+        return tree[2].endswith("T")
+    return any(has_numeral(child) for child in tree[1:] if isinstance(child, tuple))
+
+
 def base_test(base):
-    """Statements containing a T-numeral (series 18-20, 24, 25) that are true when numerals are read in `base`."""
+    """Statements with a T-numeral (series 18-20, 24, 25) that are true when numerals are read in `base`.
+
+    Returns (true statements, statements with a T-numeral).
+    """
     text = corpus.campaigne()
     sem = dict(BASELINE, base=base)
-    true = total = 0
-    for series in (18, 19, 20, 24, 25):
-        for statement in text[series]:
-            if "T" in statement:
-                total += 1
-                _, outcome, _ = best_reading(statement, sem)
-                true += bool(outcome and outcome["true"])
-    return true, total
+    using = [statement for series in (18, 19, 20, 24, 25) for statement in text[series]
+             if "T" in statement and has_numeral(best_reading(statement)[0])]
+    outcomes = [best_reading(statement, sem)[1] for statement in using]
+    return sum(1 for outcome in outcomes if outcome and outcome["true"]), len(using)
 
 
 def report(with_repairs=True):
-    try:
-        sys.stdout.reconfigure(line_buffering=True)
-    except AttributeError:
-        pass
     line = "=" * 110
     text = corpus.campaigne()
     print(line + "\nKEY\n" + line)
@@ -1125,10 +1179,11 @@ def report(with_repairs=True):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser = argparse.ArgumentParser(prog="python -m etdecode campaigne", description=__doc__.split("\n")[0])
     parser.add_argument("--no-repairs", action="store_true",
                         help="skip the search for one-symbol corrections (the slowest part)")
     args = parser.parse_args(argv)
+    prepare_output()
     report(with_repairs=not args.no_repairs)
 
 
