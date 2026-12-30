@@ -27,7 +27,7 @@ This repository contains:
 
 ## Quick start
 
-No installation and no dependencies. Python 3.8 or later.
+No installation and no dependencies. Python 3.9 or later.
 
 ```bash
 python -m etdecode pictogram          # the raster picture and the Fig. 1 misprints
