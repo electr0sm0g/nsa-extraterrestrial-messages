@@ -99,6 +99,8 @@ partial sum is within 10 per cent of the other side.
 Every figure quoted in the README and in these documents is produced by the programs and
 asserted in `tests/test_etdecode.py`. The programs use the Python standard library only
 and run in about a minute in total. The files in `results/` are their unedited output.
+The section "The solutions in full" of the README is written by `etdecode/solutions.py`, and
+`tests/test_readme.py` fails if the two ever differ.
 
 ---
 
